@@ -2,7 +2,7 @@
 (function (G) {
   'use strict';
   const SN = G.SN = G.SN || {};
-  function flags(f) { const p = (f && f.profile) || {}; return { all: true, pension: !!p.pension, salary: !!p.salary, medical: p.medical !== false, housing: !!p.housing }; }
+  function flags(f) { const p = (f && f.profile) || {}; return { all: true, pension: !!p.pension, salary: !!p.salary, medical: p.medical !== false, housing: !!p.housing, business: !!(p.business || (f && f.business)) }; }
   function items(v, year, filerId, today) {
     today = today || SN.util.todayISO();
     const rs = SN.rules.get(year); if (!rs) return { missing: SN.rules.missing(year), items: [] };

@@ -5,14 +5,14 @@
   const ROLE_LABEL = { pension: '年金をもらっている', employee: '会社員', business: '個人事業', helper: '親の分を手伝う' };
   const ROLE_HELP = { pension: '年金の源泉徴収票と医療費をまとめます', employee: '会社の年末調整で済むか、確定申告が要るかを確かめます', business: '売上と経費をまとめ、収支内訳書の数字を出します', helper: '親の書類と医療費をまとめ、手伝う人用の手順書を出します' };
   const TABS = [
-    ['home', 'はじめに'], ['medical', '医療費'], ['pension', '年金'], ['business', '売上・経費'], ['flow', '年末調整で済む？'],
-    ['docs', '書類の置き場所'], ['schedule', '届く時期'], ['kc', '作成コーナーの入力'], ['forms', '国の様式'], ['guides', '手順書'], ['result', '出したあと'], ['settings', '設定']
+    ['home', 'はじめに'], ['nencho', '年末調整'], ['medical', '医療費'], ['pension', '年金'], ['business', '売上・経費'], ['flow', '年末調整で済む？'],
+    ['docs', '書類の置き場所'], ['schedule', '届く時期'], ['kc', '作成コーナーの入力'], ['forms', '国の様式'], ['guides', '手順書'], ['tebiki', '手引き'], ['result', '出したあと'], ['settings', '設定']
   ];
   const BY_ROLE = {
-    pension: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'result', 'settings'],
-    helper: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'result', 'settings'],
-    employee: ['home', 'medical', 'flow', 'docs', 'schedule', 'kc', 'forms', 'result', 'settings'],
-    business: ['home', 'business', 'medical', 'docs', 'schedule', 'kc', 'forms', 'result', 'settings']
+    pension: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'tebiki', 'result', 'settings'],
+    helper: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'tebiki', 'result', 'settings'],
+    employee: ['home', 'nencho', 'medical', 'flow', 'docs', 'schedule', 'kc', 'forms', 'tebiki', 'result', 'settings'],
+    business: ['home', 'business', 'medical', 'docs', 'schedule', 'kc', 'forms', 'tebiki', 'result', 'settings']
   };
   function visibleTabs(v, f) {
     const s = v.settings || {}; if (s.showAll || !s.role) return TABS.map((t) => t[0]);
@@ -27,6 +27,8 @@
     const f = SN.model.filing(v, year, filerId, false); const role = (v.settings && v.settings.role) || 'pension';
     if (!f) return [{ id: 'start', label: SN.util.wareki(year) + '分を始める', tab: 'home', act: 'newyear', done: false }];
     const st = [];
+    // 会社員は、年末に勤務先へ出す年末調整の書類が先（期限が早い）
+    if (role === 'employee') st.push({ id: 'nencho', label: '年末調整の書類を確かめて出す', hint: '質問に答えると、出す申告書と証明書が分かります', tab: 'nencho', done: !!(f.nencho && f.nencho.done) });
     const docsDone = f.documents.length > 0 && f.documents.every((d) => d.location);
     const docsLeft = f.documents.filter((d) => !d.location).length;
     st.push({ id: 'docs', label: '書類の置き場所を決める', hint: docsLeft && docsLeft < f.documents.length ? '置き場所が空いている書類が、あと' + docsLeft + 'つ' : '届く書類を入れておく場所を決めます', tab: 'docs', done: docsDone });
@@ -55,6 +57,7 @@
     patient: ['だれの分', '医療を受けた人'],
     kc: ['国の申告書作成ページ', '確定申告書等作成コーナー'],
     nencho: ['会社でする年末の手続き', '年末調整'],
+    kiso: ['だれでも引ける額', '基礎控除'],
     shushi: ['売上と経費のまとめ', '収支内訳書']
   };
   function term(key) { const t = TERMS[key]; if (!t) return ''; return SN.util.esc(t[0]) + '<small class="off" title="国の書類での言い方">（' + SN.util.esc(t[1]) + '）</small>'; }

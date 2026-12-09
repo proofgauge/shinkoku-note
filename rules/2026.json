@@ -183,6 +183,113 @@
   "EGOV-MYNUMBER-CD": {
    "title": "個人番号、個人番号カード、特定個人情報の提供等に関する命令 第5条（検査用数字を算出する算式）e-Gov法令検索",
    "url": "https://laws.e-gov.go.jp/law/426M60000008085"
+  },
+  "NTA-1199": {
+   "title": "No.1199 基礎控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-1410": {
+   "title": "No.1410 給与所得控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-1177": {
+   "title": "No.1177 特定親族特別控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-1180": {
+   "title": "No.1180 扶養控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-1191": {
+   "title": "No.1191 配偶者控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm",
+   "via": "web.archive.org の写し（2026-12-06）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-1195": {
+   "title": "No.1195 配偶者特別控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1195.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-1411": {
+   "title": "No.1411 所得金額調整控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1411.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-2090": {
+   "title": "No.2090 新たに事業を始めたときの届出など",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm",
+   "via": "web.archive.org の写し（2026-08-20）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-2070": {
+   "title": "No.2070 青色申告制度",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-2072": {
+   "title": "No.2072 青色申告特別控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm",
+   "via": "web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-2080": {
+   "title": "No.2080 白色申告者の記帳・帳簿等保存制度",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+   "via": "web.archive.org の写し（2026-10-27）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NTA-2665": {
+   "title": "No.2665 年末調整の対象となる人",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2665.htm",
+   "via": "web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NENCHO-R8": {
+   "title": "令和8年分 年末調整のしかた（目次・各種申告書の記載例）",
+   "url": "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm",
+   "via": "web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NENCHO-R8-CHANGES": {
+   "title": "令和8年分 年末調整のしかた Ⅰ 昨年と比べて変わった点（基礎控除の引上げ等）",
+   "url": "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf",
+   "via": "web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NENCHO-R8-KOJO": {
+   "title": "令和8年分 各種控除について（給与所得者用）",
+   "url": "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/302.pdf",
+   "via": "web.archive.org の写し（2026-11-10）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NENCHO-R8-CHUI": {
+   "title": "年末調整を受ける際の注意事項（令和8年分）",
+   "url": "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/303.pdf",
+   "via": "web.archive.org の写し（2026-12-04）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NENCHO-R8-KISO-REI": {
+   "title": "令和8年分 給与所得者の基礎控除申告書兼配偶者控除等申告書兼特定親族特別控除申告書兼所得金額調整控除申告書の記載例",
+   "url": "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/305.pdf",
+   "via": "web.archive.org の写し（2026-12-05）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "NENCHO-TOP": {
+   "title": "年末調整がよくわかるページ（令和8年分）",
+   "url": "https://www.nta.go.jp/users/gensen/nencho/index.htm",
+   "via": "web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "KISO-R8-QA": {
+   "title": "令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&A（令和8年5月）",
+   "url": "https://www.nta.go.jp/users/gensen/2026kiso/pdf/0026005-024.pdf",
+   "via": "web.archive.org の写し（2026-11-24）で確認。国税庁サイトが確認時に応答しなかったため"
+  },
+  "KC-R7-BIZ": {
+   "title": "決算書・収支内訳書を作成した後に所得税の確定申告書を作成する場合の操作手順（確定申告書等作成コーナー、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku02.pdf"
+  },
+  "KC-R7-SHUSHI": {
+   "title": "収支内訳書作成（白色申告）編 操作手順（確定申告書等作成コーナー、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan02.pdf"
+  },
+  "KC-R7-AO": {
+   "title": "決算書作成（青色申告）編 操作手順（確定申告書等作成コーナー、令和7年分）",
+   "url": "https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan01.pdf"
   }
  },
  "rules": [
@@ -715,6 +822,146 @@
      "タ"
     ]
    }
+  },
+  {
+   "id": "N-001",
+   "title": "基礎控除（令和8年分）",
+   "status": "verified",
+   "sources": [
+    "NTA-1199",
+    "NENCHO-R8-CHANGES"
+   ],
+   "params": {
+    "brackets": [
+     [
+      4890000,
+      1040000
+     ],
+     [
+      6550000,
+      670000
+     ],
+     [
+      23500000,
+      620000
+     ],
+     [
+      24000000,
+      480000
+     ],
+     [
+      24500000,
+      320000
+     ],
+     [
+      25000000,
+      160000
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "salaryOnly": [
+     [
+      6655556,
+      1040000
+     ],
+     [
+      8500000,
+      670000
+     ],
+     [
+      25450000,
+      620000
+     ]
+    ]
+   },
+   "text": "合計所得金額489万円以下は104万円、655万円以下は67万円、2,350万円以下は62万円。令和8年12月1日施行、令和8年分から（令和10年分以後は変わります）。"
+  },
+  {
+   "id": "N-002",
+   "title": "給与所得控除の最低額（令和8年分）",
+   "status": "verified",
+   "sources": [
+    "NTA-1410",
+    "NENCHO-R8-CHANGES"
+   ],
+   "params": {
+    "minimum": 740000
+   },
+   "text": "給与の収入が少ない人の給与所得控除は最低74万円（令和7年分は65万円）。"
+  },
+  {
+   "id": "N-003",
+   "title": "扶養親族などの所得の条件（令和8年分）",
+   "status": "verified",
+   "sources": [
+    "NTA-1180",
+    "NENCHO-R8-CHANGES",
+    "NENCHO-R8-KOJO"
+   ],
+   "params": {
+    "dependent": 620000,
+    "dependentSalary": 1360000,
+    "tokuteiMin": 620000,
+    "tokuteiMax": 1230000,
+    "spouseSpecialMax": 1330000,
+    "student": 890000
+   },
+   "text": "扶養親族・同一生計配偶者は合計所得金額62万円以下（給与だけなら収入136万円以下）。特定親族（19歳以上23歳未満）は62万円超123万円以下。"
+  },
+  {
+   "id": "N-004",
+   "title": "特定親族特別控除",
+   "status": "verified",
+   "sources": [
+    "NTA-1177",
+    "NENCHO-R8-KOJO"
+   ],
+   "params": {
+    "max": 630000
+   },
+   "text": "生計を一にする19歳以上23歳未満の親族で、合計所得金額が62万円超123万円以下の人がいるとき。控除額は最高63万円で、その人の所得で決まります。"
+  },
+  {
+   "id": "N-005",
+   "title": "年末調整の対象",
+   "status": "verified",
+   "sources": [
+    "NTA-2665"
+   ],
+   "text": "扶養控除等（異動）申告書を年末調整の日までに勤務先へ出している人が対象。給与が2,000万円を超える人などは対象外。"
+  },
+  {
+   "id": "N-006",
+   "title": "給与所得者で確定申告が必要な人",
+   "status": "verified",
+   "sources": [
+    "NTA-1900",
+    "NTA-NENCHO-KAKUTEI"
+   ],
+   "text": "給与が2,000万円超、給与以外の所得が20万円超、2か所以上から給与 など。"
+  },
+  {
+   "id": "N-007",
+   "title": "開業の届出と青色申告の申請",
+   "status": "verified",
+   "sources": [
+    "NTA-2090",
+    "NTA-2070"
+   ],
+   "text": "個人事業の開廃業等届出書は、開業した年分の確定申告期限まで。青色申告承認申請書は、青色にしたい年の3月15日まで（1月16日以後に開業したときは開業から2か月以内）。"
+  },
+  {
+   "id": "N-008",
+   "title": "青色申告特別控除と白色の記帳",
+   "status": "verified",
+   "sources": [
+    "NTA-2072",
+    "NTA-2080"
+   ],
+   "text": "青色: 複式簿記などの条件で55万円（e-Taxか電子帳簿でさらに65万円）、それ以外は10万円。白色も記帳と保存が必要（帳簿7年、書類5年）。"
   }
  ],
  "dates": [
@@ -870,6 +1117,61 @@
    ],
    "source": "NTA-1120",
    "note": "確定申告期限等から5年。期限後に出した場合などの起点は要確認。迷ったら長めに保管。"
+  },
+  {
+   "id": "nencho-certs",
+   "title": "年末調整に使う控除証明書（生命保険・地震保険・国民年金など）が届きそろう",
+   "date": "2026-11-10",
+   "kind": "目安",
+   "for": [
+    "salary"
+   ],
+   "source": "NENCHO-R8-KOJO",
+   "note": "届いたら、勤務先に出す保険料控除申告書に添えます"
+  },
+  {
+   "id": "nencho-submit",
+   "title": "年末調整の申告書を勤務先へ出す",
+   "date": null,
+   "kind": "要確認",
+   "for": [
+    "salary"
+   ],
+   "source": "NENCHO-R8",
+   "note": "締め切りは勤務先が決めます。勤務先の案内で確かめてください"
+  },
+  {
+   "id": "nencho-dec",
+   "title": "年末調整（その年最後の給与などで1年分の税金を精算）",
+   "date": "2026-12-01",
+   "dateEnd": "2026-12-31",
+   "kind": "目安",
+   "for": [
+    "salary"
+   ],
+   "source": "NENCHO-R8-CHANGES"
+  },
+  {
+   "id": "kaigyo-deadline",
+   "title": "令和8年に開業した人の開業届（個人事業の開廃業等届出書）の期限",
+   "date": "2027-03-15",
+   "kind": "公式",
+   "for": [
+    "business"
+   ],
+   "source": "NTA-2090",
+   "note": "開業した年分の確定申告期限まで"
+  },
+  {
+   "id": "aoiro-deadline",
+   "title": "令和9年分から青色申告にしたい人の申請（青色申告承認申請書）の期限",
+   "date": "2027-03-15",
+   "kind": "公式",
+   "for": [
+    "business"
+   ],
+   "source": "NTA-2090",
+   "note": "1月16日以後に開業した人は、開業から2か月以内"
   }
  ],
  "flow": [

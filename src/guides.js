@@ -45,10 +45,12 @@
     return { title: (p.name || p.label) + 'さんへ：届いたら入れておいてほしい物（' + (rs ? rs.label : year + '年分') + '）', items: kinds.map((d) => ({ kind: d.kind, issuer: d.issuer || '', location: d.location || '' })), footer: 'マイナンバーカードの暗証番号は、紙に書かないでください。だれにも教えないでください。' };
   }
   function srcHTML(s) { return s.length ? '<div class="g-src">出典: ' + s.map((x) => E(x.title) + ' ' + E(x.url)).join(' ／ ') + '</div>' : ''; }
-  function toHTML(g) {
+  function toHTML(g, mode) {
     if (g.missing) return '<p class="yo">' + E(g.missing.text) + '</p>';
     return '<h2>' + E(g.title) + '</h2><p>対象: ' + E(g.audience) + '。このノートは国税庁などの公表している決まりを、あなたが入れた内容に当てはめるだけの道具です。個別の相談には答えません。</p><ol class="guide">' +
-      g.steps.map((s) => '<li><div class="g-when">' + E(s.when) + (s.level === '要確認' ? ' <span class="yo">要確認</span>' : '') + '</div><div>' + E(s.text) + '</div>' + srcHTML(s.sources) + '</li>').join('') + '</ol>';
+      g.steps.map((s) => '<li><div class="g-when">' + E(s.when) + (s.level === '要確認' ? ' <span class="yo">要確認</span>' : '') + '</div><div>' + E(mode === 'short' ? shortText(s.text) : s.text) + '</div>' + srcHTML(s.sources) + '</li>').join('') + '</ol>';
+  }
+  function shortText(t) { const a = String(t).split('。').filter(Boolean); return a.slice(0, 1).join('。') + '。';
   }
   function memoHTML(m) { return '<h2>' + E(m.title) + '</h2><table class="memo"><tr><th>届く物</th><th>どこから</th><th>入れる場所</th><th>届いたら✓</th></tr>' + m.items.map((i) => '<tr><td>' + E(i.kind) + '</td><td>' + E(i.issuer) + '</td><td>' + E(i.location || '　') + '</td><td>□</td></tr>').join('') + '</table><p class="warn">' + E(m.footer) + '</p>'; }
   SN.guides = { pensioner, helper, prepMemo, toHTML, memoHTML };

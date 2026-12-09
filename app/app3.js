@@ -93,8 +93,8 @@
   function guides() {
     const { V, Y, P } = S(); const k = A.getGuideKind() || (V.settings.role === 'helper' ? 'helper' : 'pensioner');
     const g0 = 0; const g = k === 'helper' ? SN.guides.helper(V, Y, P) : k === 'memo' ? null : SN.guides.pensioner(V, Y, P);
-    const body = k === 'memo' ? SN.guides.memoHTML(SN.guides.prepMemo(V, Y, P)) : SN.guides.toHTML(g);
-    return '<div class="noprint"><h2>手順書（印刷して手元に）</h2><div class="row"><label><input type="radio" name="gk" value="pensioner"' + (k === 'pensioner' ? ' checked' : '') + '>本人用（年金をもらっている人）</label><label><input type="radio" name="gk" value="helper"' + (k === 'helper' ? ' checked' : '') + '>手伝う人用（子ども・家族）</label><label><input type="radio" name="gk" value="memo"' + (k === 'memo' ? ' checked' : '') + '>親に渡す準備メモ</label></div><p><button class="btn" data-act="print">印刷する</button></p></div><div class="card" id="guide">' + body + '</div>';
+    const body = k === 'memo' ? SN.guides.memoHTML(SN.guides.prepMemo(V, Y, P)) : SN.guides.toHTML(g, SN.app5 ? SN.app5.modeOf() : 'long');
+    return '<div class="noprint"><h2>手順書（印刷して手元に）</h2><div class="row"><label><input type="radio" name="gk" value="pensioner"' + (k === 'pensioner' ? ' checked' : '') + '>本人用（年金をもらっている人）</label><label><input type="radio" name="gk" value="helper"' + (k === 'helper' ? ' checked' : '') + '>手伝う人用（子ども・家族）</label><label><input type="radio" name="gk" value="memo"' + (k === 'memo' ? ' checked' : '') + '>親に渡す準備メモ</label></div>' + (SN.app5 ? SN.app5.modeBarHTML() : '') + '<p><button class="btn" data-act="print">印刷する</button></p></div><div class="card" id="guide">' + body + '</div>';
   }
   function result() {
     const { V, Y, P } = S(); const f = A.F(true); const r = f.result;

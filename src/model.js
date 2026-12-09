@@ -13,9 +13,9 @@
   }
   // 使う人の立場（最初の質問）: pension 年金をもらっている / employee 会社員 / business 個人事業 / helper 親の分を手伝う
   const ROLES = ['pension', 'employee', 'business', 'helper'];
-  function defaultSettings() { return { year: null, filer: null, role: null, mask: Object.assign({}, SN.guard.DEFAULTS), bigText: false, showAll: false, warnedShared: false }; }
+  function defaultSettings() { return { year: null, filer: null, role: null, mask: Object.assign({}, SN.guard.DEFAULTS), bigText: false, showAll: false, warnedShared: false, guideDetail: 'short' }; }
   function blankFiling() {
-    return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, sogoManual: false, salaryIncome: null, otherIncome: null, medical: [], transport: [], selfmed: [], selfmedEffort: { kinds: [], issuer: '' }, pension: [], socialIns: [], documents: [], business: null, result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '', locked: false, guidePrinted: false };
+    return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, sogoManual: false, nencho: null, salaryIncome: null, otherIncome: null, medical: [], transport: [], selfmed: [], selfmedEffort: { kinds: [], issuer: '' }, pension: [], socialIns: [], documents: [], business: null, result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '', locked: false, guidePrinted: false };
   }
   // 番号の伏せ方（ノートの設定）。記録を作るときに使う
   let MASK = null;

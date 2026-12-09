@@ -2,7 +2,7 @@
 'use strict';
 const path = require('path');
 const fs = require('fs');
-const ORDER = ['util', 'zip', 'guard', 'xlsx', 'rules', 'model', 'medical', 'importer', 'tax', 'ocr', 'steps', 'forms', 'history', 'checklist', 'flow', 'guides', 'demo'];
+const ORDER = ['util', 'zip', 'guard', 'xlsx', 'rules', 'model', 'medical', 'importer', 'tax', 'ocr', 'steps', 'forms', 'history', 'checklist', 'flow', 'guides', 'tebiki', 'demo'];
 for (const m of ORDER) require(path.join(__dirname, m + '.js'));
 const SN = globalThis.SN;
 const rulesDir = path.join(__dirname, '..', 'rules');
