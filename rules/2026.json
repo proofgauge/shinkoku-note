@@ -1,0 +1,527 @@
+{
+ "ruleSetId": "2026",
+ "taxYear": 2026,
+ "label": "令和8年分",
+ "filingSeason": "2027年（令和9年）2月16日〜3月15日",
+ "verifiedOn": "2026-12-09",
+ "note": "令和8年分の確定申告書等作成コーナー・医療費集計フォームの新版は2027年1月以降に国税庁が公開します。公開後に見直します。",
+ "sources": {
+  "NTA-1120": {
+   "title": "No.1120 医療費を支払ったとき（医療費控除）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
+   "asOf": "令和8年4月1日現在法令等"
+  },
+  "NTA-1122": {
+   "title": "No.1122 医療費控除の対象となる医療費",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm",
+   "asOf": "令和8年4月1日現在法令等"
+  },
+  "NTA-1127": {
+   "title": "No.1127 医療費控除の対象となる介護保険制度下での居宅サービス等の対価",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1127.htm"
+  },
+  "NTA-1130": {
+   "title": "No.1130 社会保険料控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm",
+   "asOf": "令和8年4月1日現在法令等"
+  },
+  "NTA-2030": {
+   "title": "No.2030 還付申告",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm",
+   "asOf": "令和8年4月1日現在法令等"
+  },
+  "NTA-1155": {
+   "title": "No.1155 ふるさと納税（寄附金控除）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"
+  },
+  "NTA-1210": {
+   "title": "No.1210 マイホームの取得等と所得税の税額控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1210.htm"
+  },
+  "NTA-1900": {
+   "title": "No.1900 給与所得者で確定申告が必要な人",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm"
+  },
+  "NTA-1140": {
+   "title": "No.1140 生命保険料控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm"
+  },
+  "NTA-1145": {
+   "title": "No.1145 地震保険料控除",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1145.htm"
+  },
+  "NTA-NENCHO-KAKUTEI": {
+   "title": "年末調整のしかた 第13 給与所得者の確定申告（令和8年版）",
+   "url": "https://www.nta.go.jp/publication/pamph/gensen/aramashi2026/pdf/15.pdf"
+  },
+  "NTA-NENCHO-FORMS": {
+   "title": "各種申告書・記載例（扶養控除等申告書など）",
+   "url": "https://www.nta.go.jp/users/gensen/nencho/shinkokusyo/"
+  },
+  "NTA-KOUREI": {
+   "title": "高齢者と税（年金と税）",
+   "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/03_1.htm"
+  },
+  "NTA-FUYOU": {
+   "title": "公的年金等に係る申告不要制度について（確定申告書等作成コーナー）",
+   "url": "https://www.keisan.nta.go.jp/r1yokuaru/cat2/cat21/cat214/cid049.html"
+  },
+  "NTA-R8-PENSION": {
+   "title": "公的年金等を受給されている方へ（令和8年分）",
+   "url": "https://www.nta.go.jp/publication/pamph/koho/campaign/r8/Dec/02.htm"
+  },
+  "NTA-IRYOU-INPUT": {
+   "title": "入力方法の選択（医療費控除）（確定申告書等作成コーナー）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru/ocat2/ocat22/cid102.html"
+  },
+  "NTA-SHUKEI": {
+   "title": "医療費集計フォームのダウンロード（令和8年分 確定申告特集）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-shuukei.htm"
+  },
+  "NTA-IRYOU-TOKUSHU": {
+   "title": "医療費控除を受ける方へ（令和8年分 確定申告特集）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-koujo.htm"
+  },
+  "NTA-MNP": {
+   "title": "マイナポータルと連携した所得税確定申告手続",
+   "url": "https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/mnp_junbi/kakutei.htm"
+  },
+  "NTA-KAIJO": {
+   "title": "令和8年分確定申告期の確定申告会場のお知らせ",
+   "url": "https://www.nta.go.jp/information/other/data/r08/kakushin_kaijo/index.htm"
+  },
+  "NTA-PC-GUIDE": {
+   "title": "パソコンご利用ガイド 確定申告書等作成コーナー（令和7年分）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/kakutei/pdf/r07/sakukonatebiki/pc.pdf"
+  },
+  "NTA-PREV-DATA": {
+   "title": "昨年作成コーナーを利用した際に保存したデータを利用する方法",
+   "url": "https://www.keisan.nta.go.jp/r6yokuaru/cat1/cat15/cid119.html"
+  },
+  "ETAX-PIN": {
+   "title": "マイナンバーカードのパスワードはコンビニ等で初期化できます（e-Tax）",
+   "url": "https://www.e-tax.nta.go.jp/topics/2025/topics_20250226.htm"
+  },
+  "NTA-GENSEN-FAQ": {
+   "title": "源泉所得税関係に関するFAQ（マイナンバー）",
+   "url": "https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/FAQ/gensen_qa.htm"
+  },
+  "NENKIN-MNP": {
+   "title": "確定申告・年末調整に必要な通知書をマイナポータルで受け取る（日本年金機構）",
+   "url": "https://www.nenkin.go.jp/denshibenri_kojin/denshisofu_kojin/mynaportal.html"
+  },
+  "NENKIN-KOJO": {
+   "title": "控除証明書の送付時期はいつですか（日本年金機構）",
+   "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kojoshomei/20141031-02.html"
+  },
+  "MYNA-4998": {
+   "title": "医療費通知情報データ（XMLファイル）はどのように取得できますか（マイナポータル）",
+   "url": "https://faq.myna.go.jp/faq/show/4998?category_id=200&site_domain=default"
+  },
+  "MYNA-4997": {
+   "title": "画面やPDFの医療費通知情報を医療費控除の添付書類として使えるか（マイナポータル）",
+   "url": "https://faq.myna.go.jp/faq/show/4997?category_id=18&site_domain=default"
+  },
+  "MYNA-7116": {
+   "title": "マイナポータル連携で家族の医療費通知情報を取得する方法（マイナポータル）",
+   "url": "https://faq.myna.go.jp/faq/show/7116?category_id=8&site_domain=default"
+  },
+  "SHOTOKU-226": {
+   "title": "所得税法 第226条（源泉徴収票）e-Gov法令検索",
+   "url": "https://laws.e-gov.go.jp/law/340AC0000000033"
+  },
+  "GUIDE-OYA": {
+   "title": "親の確定申告を子どもが代わりに頼むとき（小松公認会計士・税理士事務所、令和8年10月28日）",
+   "url": "https://komatsu-taxoffice.com/blog/article-oya-kakutei-shinkoku-dairi.html"
+  },
+  "INS-DATES": {
+   "title": "保険料控除証明書はいつ届く？（民間の解説・目安）",
+   "url": "https://nen-cho.com/guide/koujo-shoumeisho/"
+  }
+ },
+ "rules": [
+  {
+   "id": "M-001",
+   "title": "医療費控除の額",
+   "status": "verified",
+   "sources": [
+    "NTA-1120"
+   ],
+   "params": {
+    "floor": 100000,
+    "lowIncomeLimit": 2000000,
+    "lowIncomeRate": 0.05,
+    "max": 2000000
+   },
+   "text": "（支払った医療費−保険金などで補填される金額）−10万円。ただし、その年の総所得金額等が200万円未満の人は10万円の代わりに総所得金額等の5%。上限200万円。",
+   "unsure": "総所得金額等が分からないときは、引く額を決められないので『要確認』と表示します。5%の1円未満の扱いは国税庁のページに記載がないため、1円未満を切り捨てた参考値として表示します。"
+  },
+  {
+   "id": "M-002",
+   "title": "補填される金額は、その給付の目的となった医療費が限度",
+   "status": "verified",
+   "sources": [
+    "NTA-1120"
+   ],
+   "text": "引ききれない金額が生じても、他の医療費からは差し引きません。そのため、補填のある領収書は他とまとめずに1行で書き出します。"
+  },
+  {
+   "id": "M-003",
+   "title": "セルフメディケーション税制は選択制で、医療費集計フォームは使えない",
+   "status": "verified",
+   "sources": [
+    "NTA-1120",
+    "NTA-SHUKEI"
+   ],
+   "text": "通常の医療費控除との選択適用。セルフメディケーション税制を使う場合、医療費集計フォームは利用できません。"
+  },
+  {
+   "id": "M-004",
+   "title": "通院の交通費は公共交通機関が原則",
+   "status": "verified",
+   "sources": [
+    "NTA-1122"
+   ],
+   "text": "電車やバスなどの公共交通機関が利用できない場合を除き、タクシー代は対象外。自家用車のガソリン代・駐車場代は対象外。"
+  },
+  {
+   "id": "M-005",
+   "title": "おむつ代は医師の『おむつ使用証明書』が必要",
+   "status": "verified",
+   "sources": [
+    "NTA-1122"
+   ],
+   "text": "傷病でおおむね6か月以上寝たきりで医師の治療を受けている場合。要介護認定を受けている一定の人は市町村長等の確認書等で代えられます。"
+  },
+  {
+   "id": "M-006",
+   "title": "介護保険の居宅サービスは医療系などの部分が対象",
+   "status": "verified",
+   "sources": [
+    "NTA-1127"
+   ],
+   "text": "事業者の領収証に、医療費控除の対象となる金額が記載されます。その金額を入力します。"
+  },
+  {
+   "id": "M-007",
+   "title": "領収書の保管",
+   "status": "unverified",
+   "sources": [
+    "NTA-1120",
+    "NTA-IRYOU-INPUT"
+   ],
+   "text": "医療費通知（xmlデータ）を使った分を除き、領収書は自宅等で5年間保管します。確定申告期限等から5年を経過する日まで提示を求められる場合があります。",
+   "unsure": "期限後に提出した場合の起点はこのツールでは判定しません。保管期限は『目安』として長めに表示します。"
+  },
+  {
+   "id": "M-008",
+   "title": "マイナポータルの医療費通知情報は、ファイルとして取り出せない",
+   "status": "verified",
+   "sources": [
+    "MYNA-4998",
+    "MYNA-4997",
+    "NTA-MNP"
+   ],
+   "text": "原本のxmlは作成コーナーの手続きの中で自動取得されます。画面やPDFは原本ではなく、その分の領収書の5年保管が必要です。はり・きゅう、整骨院などは載らない場合があります。"
+  },
+  {
+   "id": "F-001",
+   "title": "医療費集計フォーム Ver.3.1 の入力ルール",
+   "status": "verified",
+   "sources": [
+    "NTA-SHUKEI"
+   ],
+   "params": {
+    "version": "3.1",
+    "maxRows": 995,
+    "nameMax": 10,
+    "payeeMax": 20,
+    "amountMax": 999999999
+   },
+   "text": "医療を受けた人は全角10文字以内、病院・薬局などの名称は全角20文字以内、金額は半角数字9桁以内、995件まで。領収書1件ずつ、または『医療を受けた人』『病院・薬局などの名称』ごとにまとめて入力できます。"
+  },
+  {
+   "id": "P-001",
+   "title": "公的年金等に係る確定申告不要制度",
+   "status": "verified",
+   "sources": [
+    "NTA-FUYOU",
+    "NTA-R8-PENSION"
+   ],
+   "params": {
+    "pensionMax": 4000000,
+    "otherIncomeMax": 200000
+   },
+   "text": "公的年金等の収入金額が400万円以下（全部が源泉徴収の対象）で、それ以外の所得金額が20万円以下なら、所得税の確定申告は不要。ただし還付を受けるには申告が必要。住民税の申告が必要な場合があります。"
+  },
+  {
+   "id": "P-002",
+   "title": "還付申告は翌年1月1日から5年間",
+   "status": "verified",
+   "sources": [
+    "NTA-2030"
+   ],
+   "text": "源泉徴収された税額がない（0円）人は、申告しても所得税の還付はありません。"
+  },
+  {
+   "id": "P-003",
+   "title": "公的年金には年末調整がない",
+   "status": "verified",
+   "sources": [
+    "NTA-KOUREI"
+   ],
+   "text": "公的年金等は年末調整が行われないため、確定申告で1年間の税金を精算します。"
+  }
+ ],
+ "dates": [
+  {
+   "id": "refund-start",
+   "title": "還付申告（税金が戻るだけの申告）を出せるようになる",
+   "date": "2027-01-01",
+   "kind": "公式",
+   "for": [
+    "all"
+   ],
+   "source": "NTA-2030"
+  },
+  {
+   "id": "nenkin-etax-reg",
+   "title": "ねんきんネットで源泉徴収票の『電子送付』を登録しておく（マイナポータル連携で自動入力したい人）",
+   "date": "2027-01-08",
+   "kind": "目安",
+   "for": [
+    "pension"
+   ],
+   "source": "NTA-MNP",
+   "note": "国税庁の案内は『申告する年の1月上旬まで』。間に合わなければ、ねんきんネットで再交付申請（3〜5営業日）。"
+  },
+  {
+   "id": "pension-slip",
+   "title": "公的年金等の源泉徴収票が届く",
+   "date": "2027-01-31",
+   "kind": "目安",
+   "for": [
+    "pension"
+   ],
+   "docKind": "公的年金等の源泉徴収票",
+   "source": "SHOTOKU-226",
+   "note": "法律上の交付期限は翌年1月31日。届く日は発行元によって違います。"
+  },
+  {
+   "id": "salary-slip",
+   "title": "給与の源泉徴収票が届く",
+   "date": "2027-01-31",
+   "kind": "目安",
+   "for": [
+    "salary"
+   ],
+   "docKind": "給与所得の源泉徴収票",
+   "source": "SHOTOKU-226",
+   "note": "法律上の交付期限は翌年1月31日。"
+  },
+  {
+   "id": "socins-notice",
+   "title": "介護保険料・後期高齢者医療保険料・国民健康保険料の『納付済額』の通知",
+   "date": null,
+   "kind": "要確認",
+   "for": [
+    "pension"
+   ],
+   "docKind": "社会保険料の納付済額のお知らせ",
+   "source": "NTA-1130",
+   "note": "送られる時期・方法は市区町村によって違います。年金から引かれた分は源泉徴収票に載り、口座振替・納付書で払った分は別に集めます。"
+  },
+  {
+   "id": "iryou-notice",
+   "title": "健康保険の『医療費のお知らせ』（医療費通知）",
+   "date": null,
+   "kind": "要確認",
+   "for": [
+    "medical"
+   ],
+   "docKind": "医療費のお知らせ",
+   "source": "NTA-IRYOU-INPUT",
+   "note": "送られる時期は健康保険（保険者）によって違います。"
+  },
+  {
+   "id": "mnp-iryou",
+   "title": "マイナポータルで1年分の医療費通知情報が取れるようになる",
+   "date": "2027-02-09",
+   "kind": "公式",
+   "for": [
+    "medical"
+   ],
+   "source": "NTA-MNP",
+   "note": "毎年2月9日以降。自費・市販薬・交通費・整骨院などは載らない場合があります。"
+  },
+  {
+   "id": "filing-period",
+   "title": "令和8年分の確定申告の期間（相談と受付）",
+   "date": "2027-02-16",
+   "dateEnd": "2027-03-15",
+   "kind": "公式",
+   "for": [
+    "all"
+   ],
+   "source": "NTA-KAIJO",
+   "note": "会場で相談する場合はLINEで事前予約。還付申告だけなら1月1日から出せます。"
+  },
+  {
+   "id": "life-ins",
+   "title": "生命保険料控除証明書が届く（年末調整・確定申告用）",
+   "date": "2026-10-20",
+   "kind": "目安",
+   "for": [
+    "salary",
+    "pension"
+   ],
+   "docKind": "生命保険料控除証明書",
+   "source": "INS-DATES",
+   "note": "保険会社によって違います（10月中旬〜下旬が多い）。来年分の目安。"
+  },
+  {
+   "id": "quake-ins",
+   "title": "地震保険料控除証明書が届く",
+   "date": "2026-10-15",
+   "kind": "目安",
+   "for": [
+    "salary",
+    "pension"
+   ],
+   "docKind": "地震保険料控除証明書",
+   "source": "INS-DATES",
+   "note": "損害保険会社によって違います。"
+  },
+  {
+   "id": "kokunen",
+   "title": "国民年金保険料の控除証明書が届く",
+   "date": "2026-11-05",
+   "kind": "目安",
+   "for": [
+    "salary"
+   ],
+   "docKind": "社会保険料（国民年金保険料）控除証明書",
+   "source": "NENKIN-KOJO",
+   "note": "1〜9月に納付した人は10月下旬〜11月上旬に順次（日本年金機構）。"
+  },
+  {
+   "id": "housing-2nd",
+   "title": "住宅ローン控除（2年目以降）の申告書が税務署から届く",
+   "date": "2026-11-20",
+   "kind": "目安",
+   "for": [
+    "housing"
+   ],
+   "docKind": "給与所得者の住宅借入金等特別控除申告書",
+   "source": "NTA-NENCHO-FORMS",
+   "note": "書面は入居2年目の11月下旬頃（証明書方式は10月下旬頃）、e-Taxは毎年11月中旬頃。"
+  },
+  {
+   "id": "receipts-keep",
+   "title": "令和8年分の医療費の領収書を保管しておく期間のめやす",
+   "date": "2032-03-15",
+   "kind": "目安",
+   "for": [
+    "medical"
+   ],
+   "source": "NTA-1120",
+   "note": "確定申告期限等から5年。期限後に出した場合などの起点は要確認。迷ったら長めに保管。"
+  }
+ ],
+ "flow": [
+  {
+   "id": "iryou",
+   "label": "医療費控除",
+   "route": "kakutei",
+   "sources": [
+    "NTA-NENCHO-KAKUTEI",
+    "NTA-1120"
+   ],
+   "text": "年末調整では受けられません。確定申告（還付申告）が必要です。"
+  },
+  {
+   "id": "furusato",
+   "label": "ふるさと納税（寄附金控除）",
+   "route": "depends",
+   "sources": [
+    "NTA-1155"
+   ],
+   "text": "確定申告をしない会社員で、寄附先が5団体以内ならワンストップ特例で済みます。6団体以上、または医療費控除などで確定申告をする場合は、ワンストップ分も含めて全額を確定申告に書きます（ワンストップの申請は無効になります）。"
+  },
+  {
+   "id": "housing1",
+   "label": "住宅ローン控除（1年目）",
+   "route": "kakutei",
+   "sources": [
+    "NTA-1210",
+    "NTA-NENCHO-FORMS"
+   ],
+   "text": "最初の年は確定申告で受けます。"
+  },
+  {
+   "id": "housing2",
+   "label": "住宅ローン控除（2年目以降）",
+   "route": "nencho",
+   "sources": [
+    "NTA-NENCHO-FORMS"
+   ],
+   "text": "会社員は、税務署から届く申告書（と年末残高等証明書など）を会社に出して年末調整で受けます。"
+  },
+  {
+   "id": "hoken",
+   "label": "生命保険料・地震保険料・社会保険料・小規模企業共済等掛金（iDeCoなど）",
+   "route": "nencho",
+   "sources": [
+    "NTA-1140",
+    "NTA-1145",
+    "NTA-1130"
+   ],
+   "text": "会社員は保険料控除申告書で年末調整に入れられます（出し忘れたら確定申告で受けられます）。"
+  },
+  {
+   "id": "fuyou",
+   "label": "配偶者・扶養・障害者などの控除",
+   "route": "nencho",
+   "sources": [
+    "NTA-NENCHO-FORMS"
+   ],
+   "text": "会社員は扶養控除等（異動）申告書・基礎控除申告書兼配偶者控除等申告書などで年末調整に入れます。"
+  },
+  {
+   "id": "other20",
+   "label": "給与の収入が2,000万円を超える／給与以外の所得が20万円を超える など",
+   "route": "kakutei",
+   "sources": [
+    "NTA-1900"
+   ],
+   "text": "確定申告が必要です（No.1900の条件）。"
+  },
+  {
+   "id": "pension",
+   "label": "公的年金（年末調整はありません）",
+   "route": "pension",
+   "sources": [
+    "NTA-KOUREI",
+    "NTA-FUYOU"
+   ],
+   "text": "年金には年末調整がありません。申告不要制度の条件に当てはまれば申告は不要ですが、医療費控除などで税金を戻すには確定申告が必要です。"
+  }
+ ],
+ "docKinds": [
+  "公的年金等の源泉徴収票",
+  "給与所得の源泉徴収票",
+  "医療費の領収書",
+  "医療費のお知らせ",
+  "通院の交通費メモ",
+  "社会保険料の納付済額のお知らせ",
+  "生命保険料控除証明書",
+  "地震保険料控除証明書",
+  "社会保険料（国民年金保険料）控除証明書",
+  "給与所得者の住宅借入金等特別控除申告書",
+  "おむつ使用証明書",
+  "障害者控除対象者認定書",
+  "寄附金受領証明書",
+  "去年の申告書の控え",
+  "その他"
+ ]
+}

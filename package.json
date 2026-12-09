@@ -1,0 +1,21 @@
+{
+  "name": "shinkoku-note",
+  "version": "0.1.0",
+  "private": true,
+  "description": "申告ノート — 確定申告の準備（医療費・書類の置き場所・届く時期・手順書）を1ファイルにまとめ、毎年引き継ぐ。通信なし。",
+  "license": "MIT",
+  "author": "proofgauge",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js",
+    "check-build": "node scripts/build.js --check",
+    "demo": "node scripts/demo.js",
+    "release": "node scripts/release.js",
+    "e2e": "node scripts/e2e.mjs",
+    "sources": "node scripts/sources.js",
+    "verify-xlsx": "python3 scripts/verify_xlsx.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

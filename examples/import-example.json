@@ -1,0 +1,51 @@
+{
+ "format": "shinkoku-note-import",
+ "version": 1,
+ "year": 2026,
+ "generator": "example",
+ "medical": [
+  {
+   "patient": "母",
+   "payee": "みどり整形外科（架空）",
+   "category": "treat",
+   "paid": 3200,
+   "date": "2026-01-15"
+  },
+  {
+   "patient": "父",
+   "payee": "ひかり薬局（架空）",
+   "category": "drug",
+   "paid": 6400,
+   "date": "2026-06-20"
+  },
+  {
+   "patient": "父",
+   "payee": "みどり市民病院（架空）",
+   "category": "treat",
+   "paid": 54000,
+   "reimbursed": 20000,
+   "date": "2026-08-05",
+   "note": "入院"
+  }
+ ],
+ "transport": [
+  {
+   "patient": "母",
+   "facility": "みどり整形外科（架空）",
+   "carrier": "みどりバス（架空）",
+   "mode": "bus",
+   "fare": 230,
+   "roundTrip": true,
+   "times": 3
+  }
+ ],
+ "documents": [
+  {
+   "kind": "生命保険料控除証明書",
+   "owner": "母",
+   "issuer": "さくら生命（架空）",
+   "form": "paper",
+   "location": "居間の棚・青いファイル"
+  }
+ ]
+}

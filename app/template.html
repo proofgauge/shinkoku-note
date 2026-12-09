@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 外部への通信をブラウザに禁止させる（connect-src 'none'）。規則・医療費集計フォームのひな形・画面はすべてこのファイルの中にある。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>申告ノート — 確定申告の準備を毎年かんたんに（データはこのパソコンの外に出ません）</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top noprint">
+  <div class="brand"><span class="logo" aria-hidden="true">申</span><div><h1>申告ノート</h1><p class="sub">確定申告の準備を、毎年かんたんに</p></div></div>
+  <div class="who" id="who"></div>
+  <div class="row"><p class="lock" title="このアプリは外部と通信しません">通信なし・このパソコンだけ</p><button class="btn small" data-act="savejson">ファイルに保存</button><button class="btn small" data-act="open">ファイルを開く</button></div>
+</header>
+<nav class="tabs noprint" id="tabs" aria-label="画面">
+  <button data-tab="home">はじめに</button><button data-tab="medical">医療費</button><button data-tab="pension">年金・保険料</button><button data-tab="docs">書類の置き場所</button><button data-tab="schedule">届く時期</button><button data-tab="flow">年末調整か確定申告か</button><button data-tab="guides">手順書</button><button data-tab="result">出したあと</button><button data-tab="people">人・設定</button>
+</nav>
+<main id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="f-json" accept=".json,application/json" hidden>
+<input type="file" id="f-any" accept=".csv,.txt,.tsv,.xlsx,.json,text/csv,text/plain" hidden>
+<input type="file" id="f-prev" accept=".xlsx" hidden>
+<footer class="foot noprint">申告ノート v0.1.0 · MIT License · proofgauge · 規則: <span id="ruleinfo"></span> · <span id="savestate"></span></footer>
+<script>/*SCRIPTS*/</script>
+</body>
+</html>
