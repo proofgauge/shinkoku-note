@@ -18,6 +18,8 @@ const files = [
   { name: dir + 'examples/練習用の家族（架空）.json', data: rd('examples/demo-household.json') },
   { name: dir + 'examples/取り込み用JSONの例.json', data: rd('examples/import-example.json') },
   { name: dir + 'examples/貼り付けの例.txt', data: crlf(rd('examples/paste-example.txt').toString('utf8')) },
+  { name: dir + 'examples/写真の読み取り結果の例.json', data: rd('examples/ocr-example.json') },
+  { name: dir + 'examples/事業の取り込みの例.json', data: rd('examples/business-example.json') },
   { name: dir + 'grok/SKILL.md', data: rd('skills/shinkoku-import/SKILL.md') },
   { name: dir + 'grok/import.schema.json', data: rd('schema/import.schema.json') }
 ];

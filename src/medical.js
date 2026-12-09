@@ -47,11 +47,11 @@
   function deduction(year, net, sogo) {
     const rule = SN.rules.rule(year, 'M-001'); if (!rule) return SN.rules.missing(year);
     const P = rule.params; const src = rule.sources.map((k) => SN.rules.source(year, k));
-    if (sogo == null || sogo === '') return { level: '要確認', net, text: '引く額は「10万円」か「総所得金額等の5%」のどちらか小さい方です。総所得金額等を入れると計算します（年金だけの人は、年金の収入から公的年金等控除を引いた額）。', sources: src, rule };
+    if (sogo == null || sogo === '') return { level: '要確認', net, text: '引く額は「10万円」か「所得の5%」のどちらか小さい方です。所得を入れると計算します（年金だけの人は、年金の収入から決まった額を引いた「年金の所得」）。', sources: src, rule };
     const s = SN.util.parseYen(sogo); if (s == null) return { level: '要確認', net, text: '総所得金額等が数字ではありません', sources: src, rule };
     const floor = s < P.lowIncomeLimit ? Math.floor(s * P.lowIncomeRate) : P.floor;
     const ded = Math.max(0, Math.min(P.max, net - floor));
-    return { level: s < P.lowIncomeLimit ? '目安' : '確定', net, floor, deduction: ded, text: '（医療費 ' + SN.util.yen(net) + '）−（' + (s < P.lowIncomeLimit ? '総所得金額等の5% ' : '') + SN.util.yen(floor) + '）＝ 医療費控除 ' + SN.util.yen(ded) + (s < P.lowIncomeLimit ? '（5%の1円未満は切り捨てた参考値）' : ''), sources: src, rule };
+    return { level: s < P.lowIncomeLimit ? '目安' : '確定', net, floor, deduction: ded, text: '（医療費 ' + SN.util.yen(net) + '）−（' + (s < P.lowIncomeLimit ? '所得の5% ' : '') + SN.util.yen(floor) + '）＝ 医療費控除 ' + SN.util.yen(ded) + (s < P.lowIncomeLimit ? '（5%の1円未満は切り捨てた参考値）' : ''), sources: src, rule };
   }
   // ---- xlsx 書き出し（国税庁のひな形の入力欄だけを書き換える）
   const b64 = (s) => { const bin = (typeof atob === 'function') ? atob(s) : Buffer.from(s, 'base64').toString('binary'); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };

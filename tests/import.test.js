@@ -25,10 +25,13 @@ test('見出しつきCSV（Shift_JIS）とタブ区切り', () => {
 });
 test('貼り付け: 年が違う・番号が混ざる・分からない人は取り込まない', () => {
   const { v, a } = setup();
-  const p = I.previewText(v, 2026, a.id, '2025/12/30 A内科 1000円\n1234-5678-9012 1000円\n3/1 B内科 500円（祖母）\n暗証 1234');
-  assert.deepEqual(p.items.map((i) => i.ok), [false, false, false, false]);
-  assert.match(p.items[0].error, /2026年ではありません/); assert.match(p.items[1].error, /12桁/); assert.match(p.items[2].error, /だれか/); assert.match(p.items[3].error, /暗証/);
-  assert.equal(JSON.stringify(p).includes('1234-5678-9012'), false, '番号は画面用の結果にも残さない');
+  const p = I.previewText(v, 2026, a.id, '2025/12/30 A内科 1000円\n1234-5678-9018 C薬局 1000円\n3/1 B内科 500円（祖母）\n暗証 1234');
+  assert.deepEqual(p.items.map((i) => i.ok), [false, true, false, false]);
+  assert.match(p.items[0].error, /2026年ではありません/); assert.match(p.items[2].error, /だれか/); assert.match(p.items[3].error, /数字/);
+  assert.equal(p.masked, 2); assert.equal(JSON.stringify(p).includes('5678'), false, '番号は伏せてから読み取る（画面用の結果にも残さない）');
+  assert.match(p.items[1].rec.payee, /＊＊＊＊-＊＊＊＊-＊＊＊＊/);
+  // 「伏せない」を選んだノートでは、そのまま
+  v.settings.mask.mynumber = 'none'; const q = I.previewText(v, 2026, a.id, '1234-5678-9018 C薬局 1000円'); assert.match(q.items[0].rec.payee, /1234-5678-9018/);
 });
 test('取り込み用JSON（Grok スキルの出力）を確かめる', () => {
   const { v, a } = setup(); const ex = fs.readFileSync(path.join(__dirname, '..', 'examples', 'import-example.json'), 'utf8');
@@ -37,12 +40,13 @@ test('取り込み用JSON（Grok スキルの出力）を確かめる', () => {
   assert.equal(I.commit(v, 2026, a.id, p).added, 5);
   assert.match(I.previewJSON(v, 2025, a.id, ex).error, /2026年分/);
   assert.match(I.previewJSON(v, 2026, a.id, { format: 'shinkoku-note-import', version: 1, medical: [], mynumber: '1' }).error, /知らない項目|mynumber/);
-  assert.match(I.previewJSON(v, 2026, a.id, { format: 'shinkoku-note-import', version: 1, medical: [{ payee: 'A', paid: 1, note: '4111 1111 1111 1111' }] }).error, /12桁/);
+  const c = I.previewJSON(v, 2026, a.id, { format: 'shinkoku-note-import', version: 1, medical: [{ payee: 'A', paid: 1, date: '2026-01-02', note: 'カード 4111 1111 1111 1111' }] });
+  assert.ok(!c.error); assert.equal(c.items[0].rec.note, 'カード ＊＊＊＊ ＊＊＊＊ ＊＊＊＊ 1111'); assert.equal(c.masked, 1);
   assert.match(I.previewJSON(v, 2026, a.id, '{oops').error, /JSON/);
 });
 test('JSON Schema とアプリの確かめが一致する（項目の一覧）', () => {
   const s = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'schema', 'import.schema.json'), 'utf8'));
-  assert.deepEqual(Object.keys(s.properties).sort(), ['documents', 'format', 'generator', 'medical', 'note', 'transport', 'version', 'year']);
+  assert.deepEqual(Object.keys(s.properties).sort(), ['business', 'documents', 'format', 'generator', 'medical', 'note', 'transport', 'version', 'year']);
   assert.equal(s.properties.format.const, I.IMPORT_FORMAT);
 });
 test('去年の医療費集計フォームから読み込む・支払先を覚える', async () => {
@@ -54,4 +58,8 @@ test('去年の医療費集計フォームから読み込む・支払先を覚�
   const v2 = setup().v; assert.equal(I.learnPayees(v2, parsed), 1); assert.deepEqual(v2.payees, ['みどり整形外科']);
   const p3 = I.previewForm(v, 2025, a.id, parsed); assert.ok(p3.items[0].ok);
   await assert.rejects(SN.medical.parseForm(SN.zip.zip([{ name: 'x', data: 'y' }])), /xlsx|Excel/);
+});
+test('貼り付け: 「2月12日」の形の日付も読む', () => {
+  const r = I.parseFreeLine('2月12日 あおば歯科医院 12,400円（父）', 2026); assert.equal(r.date, '2026-02-12'); assert.equal(r.payee, 'あおば歯科医院');
+  assert.equal(I.parseFreeLine('令和8年3月4日 A内科 500円', 2026).date, '2026-03-04');
 });

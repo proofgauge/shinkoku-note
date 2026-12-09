@@ -39,6 +39,9 @@
      "submit": "etax"
     },
     "sogo": null,
+    "sogoManual": false,
+    "salaryIncome": null,
+    "otherIncome": null,
     "medical": [
      {
       "id": "m5",
@@ -84,6 +87,11 @@
      }
     ],
     "transport": [],
+    "selfmed": [],
+    "selfmedEffort": {
+     "kinds": [],
+     "issuer": ""
+    },
     "pension": [
      {
       "id": "n8",
@@ -138,13 +146,16 @@
       "note": ""
      }
     ],
+    "business": null,
     "result": {
      "method": "e-Tax（作成コーナー）",
      "filedOn": "2026-02-20",
      "refund": 11800,
      "memo": "3月下旬に振り込まれた"
     },
-    "memo": ""
+    "memo": "",
+    "locked": false,
+    "guidePrinted": false
    }
   },
   "2026": {
@@ -160,6 +171,9 @@
      "submit": "etax"
     },
     "sogo": 890000,
+    "sogoManual": false,
+    "salaryIncome": null,
+    "otherIncome": 0,
     "medical": [
      {
       "id": "m13",
@@ -329,9 +343,37 @@
       "note": "雨で"
      }
     ],
+    "selfmed": [
+     {
+      "id": "q25",
+      "patient": null,
+      "payee": "ひかり薬局（架空）",
+      "drug": "かぜ薬（架空）",
+      "paid": 2980,
+      "reimbursed": 0,
+      "date": "2026-01-20",
+      "note": ""
+     },
+     {
+      "id": "q26",
+      "patient": null,
+      "payee": "ひかり薬局（架空）",
+      "drug": "湿布（架空）",
+      "paid": 1480,
+      "reimbursed": 0,
+      "date": "2026-03-02",
+      "note": ""
+     }
+    ],
+    "selfmedEffort": {
+     "kinds": [
+      "tokutei"
+     ],
+     "issuer": "みどり市（架空）"
+    },
     "pension": [
      {
-      "id": "n25",
+      "id": "n27",
       "issuer": "日本年金機構",
       "paid": 1990000,
       "withheld": 12500,
@@ -343,7 +385,7 @@
     ],
     "socialIns": [
      {
-      "id": "s26",
+      "id": "s28",
       "kind": "koki",
       "how": "direct",
       "amount": 42000,
@@ -352,7 +394,7 @@
     ],
     "documents": [
      {
-      "id": "d27",
+      "id": "d29",
       "kind": "公的年金等の源泉徴収票",
       "owner": "p2",
       "issuer": "日本年金機構",
@@ -363,7 +405,7 @@
       "fromLastYear": true
      },
      {
-      "id": "d28",
+      "id": "d30",
       "kind": "医療費の領収書",
       "owner": "p2",
       "issuer": "病院・薬局",
@@ -374,7 +416,7 @@
       "fromLastYear": true
      },
      {
-      "id": "d29",
+      "id": "d31",
       "kind": "社会保険料の納付済額のお知らせ",
       "owner": "p2",
       "issuer": "みどり市（架空）",
@@ -385,7 +427,7 @@
       "fromLastYear": true
      },
      {
-      "id": "d30",
+      "id": "d32",
       "kind": "生命保険料控除証明書",
       "owner": "p2",
       "issuer": "さくら生命（架空）",
@@ -396,6 +438,7 @@
       "fromLastYear": true
      }
     ],
+    "business": null,
     "result": {
      "method": null,
      "filedOn": null,
@@ -403,6 +446,8 @@
      "memo": ""
     },
     "memo": "さくらが2月に一緒に作成コーナーで入力する",
+    "locked": false,
+    "guidePrinted": false,
     "lastYear": {
      "result": {
       "method": "e-Tax（作成コーナー）",
@@ -412,8 +457,7 @@
      },
      "memo": "",
      "medicalTotal": 136300
-    },
-    "otherIncome": 0
+    }
    }
   }
  },
@@ -424,10 +468,18 @@
   "ひかり薬局（架空）",
   "あおば歯科医院（架空）"
  ],
+ "trash": [],
  "settings": {
   "year": 2026,
   "filer": "p2",
-  "mode": "pension",
+  "role": "pension",
+  "mask": {
+   "mynumber": "all",
+   "secret": "all",
+   "card": "keep4"
+  },
+  "bigText": false,
+  "showAll": false,
   "warnedShared": false
  }
 }

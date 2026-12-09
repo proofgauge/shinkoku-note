@@ -1,0 +1,46 @@
+{
+ "format": "shinkoku-note-import",
+ "version": 1,
+ "year": 2026,
+ "generator": "example（架空）",
+ "business": {
+  "year": 2026,
+  "income": [
+   {
+    "account": "売上",
+    "amount": 3600000
+   },
+   {
+    "account": "雑収入",
+    "amount": 12000
+   }
+  ],
+  "expenses": [
+   {
+    "account": "通信費",
+    "amount": 84000
+   },
+   {
+    "account": "地代家賃",
+    "amount": 360000
+   },
+   {
+    "account": "外注費",
+    "amount": 450000
+   },
+   {
+    "account": "消耗品費",
+    "amount": 96000
+   },
+   {
+    "account": "旅費交通費",
+    "amount": 58000
+   },
+   {
+    "account": "ソフトウェア利用料",
+    "amount": 66000
+   }
+  ],
+  "allocation_note": "家賃は仕事部屋の分として30%（架空の例）"
+ }
+}

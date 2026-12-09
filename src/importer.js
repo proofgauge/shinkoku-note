@@ -68,7 +68,7 @@
     const idx = []; let k = 0; half.forEach((h, n) => { for (let q = 0; q < h.length; q++) idx[k++] = n; }); idx[k] = orig.length;
     const cut = new Array(orig.length).fill(false); const mark = (a, b) => { for (let n = idx[a]; n < idx[b]; n++) cut[n] = true; };
     const out = {};
-    const dm = s.match(/(令和|R|平成|H)?\s*\d{1,4}\s*[\/\-.年]\s*\d{1,2}\s*[\/\-.月]?\s*(\d{1,2}\s*日?)?/);
+    const dm = s.match(/(令和|R|平成|H)?\s*(\d{1,4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日/) || s.match(/(令和|R|平成|H)?\s*\d{1,4}\s*[\/\-.年]\s*\d{1,2}\s*[\/\-.月]?\s*(\d{1,2}\s*日?)?/);
     if (dm) { const d = U().parseDate(dm[0].trim(), defYear); if (d) { out.date = d; mark(dm.index, dm.index + dm[0].length); } }
     const rest = s.split('').map((c, n) => cut[idx[n]] ? ' ' : c).join('');
     const am = rest.match(/(?:[¥￥]\s*)?(\d[\d,]*)\s*円?(?!.*\d)/);
@@ -96,7 +96,6 @@
   }
   // 候補を1件ずつ確かめる → { ok, rec, error, warns, src }
   function check(v, year, filerId, cand, defPatient) {
-    if (cand.raw != null) { const g = SN.guard.checkText(cand.raw); if (!g.ok) return { ok: false, error: g.reason, cand: { raw: '（表示しません）' } }; }
     const warns = []; const pid = resolvePatient(v, cand.patientName, defPatient);
     if (!pid) return { ok: false, error: '「' + cand.patientName + '」がだれか分かりません。先に「人」に追加するか、名前をそろえてください', cand };
     let cats = cand.cats && Object.keys(cand.cats).length ? cand.cats : null;
@@ -113,7 +112,9 @@
   }
   function previewText(v, year, filerId, text, opts) {
     opts = opts || {}; const defPatient = opts.patient || filerId;
-    const { delim, rows } = splitRows(text);
+    // 番号らしきものは、読み取る前にノートの設定どおりに伏せる
+    const masked = SN.guard.apply(text, v.settings && v.settings.mask);
+    const { delim, rows } = splitRows(masked.text);
     let cands = [];
     if (delim) {
       const hm = mapHeader(rows[0]);
@@ -122,7 +123,7 @@
       cands = body.map((r) => Object.assign(rowObj(r, map), { raw: r.join(' ') }));
     } else cands = rows.map((r) => Object.assign(parseFreeLine(r[0], year), { raw: r[0] }));
     const items = cands.map((c) => check(v, year, filerId, c, defPatient));
-    return { items, mode: delim || 'lines' };
+    return { items, mode: delim || 'lines', masked: masked.hits.length };
   }
   function isDup(f, rec) { return f.medical.some((m) => m.patient === rec.patient && m.payee === rec.payee && m.paid === rec.paid && (m.date || '') === (rec.date || '')); }
   function commit(v, year, filerId, preview) {
@@ -130,6 +131,7 @@
     for (const it of preview.items) { if (!it.ok) continue; if (isDup(f, it.rec)) { dup++; it.dup = true; continue; } f.medical.push(it.rec); SN.model.rememberPayee(v, it.rec.payee); added++; }
     for (const t of preview.transport || []) { if (!t.ok) continue; f.transport.push(t.rec); added++; }
     for (const d of preview.documents || []) { if (!d.ok) continue; f.documents.push(d.rec); added++; }
+    if (preview.business && preview.business.ok) { const old = f.business; f.business = Object.assign({}, preview.business.rec, { map: Object.assign({}, old && old.map) }); f.profile.business = true; added++; }
     return { added, dup, skipped: preview.items.filter((i) => !i.ok).length + (preview.transport || []).filter((i) => !i.ok).length + (preview.documents || []).filter((i) => !i.ok).length };
   }
   // 国税庁の医療費集計フォーム（去年の分など）→ 候補
@@ -147,19 +149,31 @@
     if (obj && obj.version !== 1) errs.push('version は 1 だけに対応しています');
     if (obj && obj.year != null && !(Number.isInteger(obj.year) && obj.year >= 2000 && obj.year <= 2100)) errs.push('year が年（例 2026）ではありません');
     for (const k of ['medical', 'transport', 'documents']) if (obj && obj[k] != null && !Array.isArray(obj[k])) errs.push(k + ' は配列にしてください');
-    if (obj) for (const k of Object.keys(obj)) if (!['format', 'version', 'year', 'medical', 'transport', 'documents', 'note', 'generator'].includes(k)) errs.push('知らない項目: ' + k);
-    if (obj) for (const g of SN.guard.scan(obj)) errs.push('入れられない内容: ' + g.path + ' — ' + g.reason);
+    if (obj) for (const k of Object.keys(obj)) if (!['format', 'version', 'year', 'medical', 'transport', 'documents', 'business', 'note', 'generator'].includes(k)) errs.push('知らない項目: ' + k);
+    if (obj && obj.business != null) {
+      const b = obj.business;
+      if (typeof b !== 'object' || Array.isArray(b)) errs.push('business は { year, income, expenses } の形にしてください');
+      else {
+        if (!Number.isInteger(b.year)) errs.push('business.year は年（例 2026）にしてください');
+        for (const k of ['income', 'expenses']) if (!Array.isArray(b[k])) errs.push('business.' + k + ' は配列にしてください'); else b[k].forEach((x, i) => { if (!x || typeof x.account !== 'string' || !Number.isInteger(x.amount)) errs.push('business.' + k + '[' + i + '] は { account: 文字, amount: 整数 } にしてください'); });
+        for (const k of Object.keys(b)) if (!['year', 'income', 'expenses', 'allocation_note'].includes(k)) errs.push('business の知らない項目: ' + k);
+        if (b.allocation_note != null && typeof b.allocation_note !== 'string') errs.push('business.allocation_note は文字にしてください');
+      }
+    }
     return errs;
   }
   function previewJSON(v, year, filerId, obj) {
     if (typeof obj === 'string') { try { obj = JSON.parse(obj); } catch (e) { return { items: [], error: 'JSON として読めません: ' + e.message }; } }
     const errs = validateImport(obj);
     if (errs.length) return { items: [], error: errs.slice(0, 6).join('\n'), errors: errs };
+    obj = JSON.parse(JSON.stringify(obj)); const maskedN = SN.guard.applyDeep(obj, v.settings && v.settings.mask);
     if (obj.year && obj.year !== +year) return { items: [], error: 'このデータは ' + obj.year + '年分です。上で ' + obj.year + '年を選んでから読み込んでください' };
     const items = (obj.medical || []).map((m) => check(v, year, filerId, { patientName: m.patient, payee: m.payee, cats: m.category ? (Array.isArray(m.category) ? m.category : [m.category]) : null, paid: m.paid, reimbursed: m.reimbursed, date: m.date, note: m.note }, filerId));
     const transport = (obj.transport || []).map((t) => { const pid = resolvePatient(v, t.patient, filerId); if (!pid) return { ok: false, error: '「' + t.patient + '」がだれか分かりません', cand: t }; try { return { ok: true, rec: SN.model.transportRecord(v, year, Object.assign({}, t, { patient: pid })), warns: t.mode === 'taxi' ? ['タクシー代は原則として対象外です（M-004）'] : [], cand: t }; } catch (e) { return { ok: false, error: e.message, cand: t }; } });
     const documents = (obj.documents || []).map((d) => { try { const owner = d.owner ? resolvePatient(v, d.owner, filerId) : filerId; return { ok: true, rec: SN.model.docRecord(Object.assign({}, d, { owner })), cand: d }; } catch (e) { return { ok: false, error: e.message, cand: d }; } });
-    return { items, transport, documents, mode: 'json' };
+    let business = null;
+    if (obj.business) { const r = SN.model.businessBlock(obj.business, obj.business.year); business = r.errs.length ? { ok: false, error: r.errs.join(' / ') } : { ok: true, rec: r.block }; if (business.ok && obj.business.year !== +year) business = { ok: false, error: '事業の数字は ' + obj.business.year + '年分です。上で ' + obj.business.year + '年を選んでから読み込んでください' }; }
+    return { items, transport, documents, business, mode: 'json', masked: maskedN };
   }
   SN.importer = { decodeText, guessCategory, catFromText, splitRows, parseCSVLine, mapHeader, guessColumns, parseFreeLine, resolvePatient, check, previewText, previewForm, previewJSON, validateImport, commit, learnPayees, IMPORT_FORMAT };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

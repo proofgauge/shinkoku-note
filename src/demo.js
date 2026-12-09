@@ -37,7 +37,10 @@
     f26.sogo = 890000; // 架空の値（実際の総所得金額等は源泉徴収票・作成コーナーで確かめる）
     f26.otherIncome = 0;
     f26.memo = 'さくらが2月に一緒に作成コーナーで入力する';
-    v.settings = { year: 2026, filer: ume.id, mode: 'pension', warnedShared: false };
+    f26.selfmed.push(M.selfmedRecord(v, 2026, { payee: 'ひかり薬局（架空）', drug: 'かぜ薬（架空）', paid: 2980, date: '2026-01-20' }));
+    f26.selfmed.push(M.selfmedRecord(v, 2026, { payee: 'ひかり薬局（架空）', drug: '湿布（架空）', paid: 1480, date: '2026-03-02' }));
+    f26.selfmedEffort = { kinds: ['tokutei'], issuer: 'みどり市（架空）' };
+    v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: ume.id, role: 'pension' });
     return v;
   }
   SN.demo = { build };

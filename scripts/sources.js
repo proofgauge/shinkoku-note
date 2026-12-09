@@ -12,10 +12,12 @@ for (const y of SN.rules.years()) {
   for (const d of rs.dates) L.push('| ' + d.id + ' | ' + d.title + ' | ' + (d.date ? d.date + (d.dateEnd ? '〜' + d.dateEnd : '') : '—') + ' | ' + d.kind + ' | ' + d.source + ' |');
   L.push('', '### 年末調整か確定申告か', '', '| ID | 行き先 | 出典 |', '|---|---|---|');
   for (const f of rs.flow) L.push('| ' + f.id + '（' + f.label + '） | ' + f.route + ' | ' + f.sources.join(', ') + ' |');
+  if (rs.forms) { L.push('', '### 国の様式（同梱かリンクか）', '', '| 様式 | 扱い | 理由 | 出典 |', '|---|---|---|---|'); for (const f of rs.forms) L.push('| ' + f.name + ' | ' + (f.kind === 'bundled' ? '加工して同梱' : 'リンクだけ') + ' | ' + f.why + ' | ' + f.source + ' |'); }
+  if (rs.kcGuide) { L.push('', '### 作成コーナーの入力順ガイド', '', '基にした物: ' + rs.kcGuide.basisYear + '（' + rs.kcGuide.basis + '）。' + (rs.kcGuide.note || ''), '', '| 画面 | 出典 |', '|---|---|'); for (const sc of rs.kcGuide.screens) L.push('| ' + sc.title + ' | ' + (sc.source || rs.kcGuide.basis) + ' |'); }
   L.push('', '### 出典の一覧', '', '| キー | 題名 | URL |', '|---|---|---|');
   for (const [k, s] of Object.entries(rs.sources)) L.push('| ' + k + ' | ' + s.title + (s.asOf ? '（' + s.asOf + '）' : '') + ' | ' + s.url + ' |');
   L.push('');
 }
-L.push('## 同梱している様式', '', '- 国税庁「医療費集計フォーム」Ver.3.1 を加工して同梱（公共データ利用規約 第1.0版）。加工の内容は NOTICE.md。', '  - ' + SN.template.meta.source, '  - ' + SN.template.meta.file + '（取得 ' + SN.template.meta.retrievedOn + '、SHA-256 ' + SN.template.meta.originalSha256 + '）', '- 国税庁ホームページ 利用規約: https://www.nta.go.jp/chuijiko/copy.htm', '- 公共データ利用規約（第1.0版）: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0', '');
+L.push('## 同梱している様式', '', '- 国税庁「医療費集計フォーム」Ver.3.1 と「セルフメディケーション税制の明細書」を加工して同梱（公共データ利用規約 第1.0版）。加工の内容は NOTICE.md。', '  - ' + SN.template.meta.source, '  - ' + SN.template.meta.file + '（取得 ' + SN.template.meta.retrievedOn + '、SHA-256 ' + SN.template.meta.originalSha256 + '）', '- 国税庁ホームページ 利用規約: https://www.nta.go.jp/chuijiko/copy.htm', '- 公共データ利用規約（第1.0版）: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0', '');
 fs.writeFileSync(path.join(root, 'SOURCES.md'), L.join('\n'));
 console.log('書き出しました: SOURCES.md');

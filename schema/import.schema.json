@@ -197,7 +197,73 @@
      }
     }
    }
+  },
+  "business": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "year",
+    "income",
+    "expenses"
+   ],
+   "description": "個人事業の1年分の科目ごとの合計（任意）。明細ノートなどの書き出しから作る。科目名は収支内訳書の科目（売上、仕入、地代家賃、通信費など）に近い名前にすると、ノートが欄に振り分ける。",
+   "properties": {
+    "year": {
+     "type": "integer",
+     "minimum": 2000,
+     "maximum": 2100
+    },
+    "income": {
+     "type": "array",
+     "maxItems": 50,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "account",
+       "amount"
+      ],
+      "properties": {
+       "account": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30
+       },
+       "amount": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "expenses": {
+     "type": "array",
+     "maxItems": 100,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "account",
+       "amount"
+      ],
+      "properties": {
+       "account": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30
+       },
+       "amount": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "allocation_note": {
+     "type": "string",
+     "maxLength": 500,
+     "description": "家事按分などのメモ（例: 家賃の30%を事業分にした）"
+    }
+   }
   }
  },
- "description": "マイナンバー・暗証番号・口座・カード・保険・年金の番号は入れない。12桁以上の数字の並びや『暗証』『パスワード』などの言葉があると、申告ノートは取り込みを拒否する。"
+ "description": "マイナンバー・暗証番号・カード番号などは入れないでください。もし混ざっていても、申告ノートは取り込みを止めずに、ノートの設定（伏せない／全部伏せる／下2桁を残す／下4桁を残す。既定はマイナンバーと暗証番号が全部、カード番号が下4桁を残す）どおりに伏せてから見せます。"
 }

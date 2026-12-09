@@ -2,12 +2,13 @@
 const test = require('node:test'); const assert = require('node:assert/strict');
 const SN = require('../src/index.js'); const M = SN.model;
 function setup() { const v = M.newVault(); const a = M.addPerson(v, { label: '母', name: '国税 花子' }); const b = M.addPerson(v, { label: '父', name: '国税 太郎' }); return { v, a, b }; }
-test('医療費の記録: 年・金額・番号を確かめる', () => {
-  const { v, a } = setup();
+test('医療費の記録: 年・金額を確かめ、番号は伏せる', () => {
+  const { v, a } = setup(); let f0;
   assert.throws(() => M.addMedical(v, 2026, a.id, { patient: a.id, payee: 'A内科', paid: 'x' }), /数字/);
   assert.throws(() => M.addMedical(v, 2026, a.id, { patient: a.id, payee: 'A内科', paid: 100, date: '2025-12-31' }), /2026年ではありません/);
-  assert.throws(() => M.addMedical(v, 2026, a.id, { patient: a.id, payee: '1234 5678 9012', paid: 100 }), /12桁/);
-  assert.throws(() => M.addMedical(v, 2026, a.id, { patient: a.id, payee: 'A内科', paid: 100, note: '暗証番号メモ' }), /暗証/);
+  assert.equal(M.addMedical(v, 2026, a.id, { patient: a.id, payee: 'A内科', paid: 100, note: '診察券 マイナンバー 123456789018' }).note, '診察券 マイナンバー ＊＊＊＊＊＊＊＊＊＊＊＊', '止めずに伏せる');
+  v.settings.mask.mynumber = 'keep4'; assert.equal(M.addMedical(v, 2026, a.id, { patient: a.id, payee: 'A内科', paid: 100, note: '個人番号 123456789018' }).note, '個人番号 ＊＊＊＊＊＊＊＊9018', 'ノートの設定どおり');
+  f0 = M.filing(v, 2026, a.id); f0.medical.length = 0; v.payees = []; v.settings.mask = Object.assign({}, SN.guard.DEFAULTS);
   const m = M.addMedical(v, 2026, a.id, { patient: a.id, payee: 'B薬局', paid: '1,000', date: '3/5' }); assert.equal(m.date, '2026-03-05'); assert.deepEqual(m.cats, { drug: true });
   assert.deepEqual(v.payees, ['B薬局']);
 });
@@ -74,6 +75,7 @@ test('去年から引き継ぐ: 書類の置き場所・支払者・あてはま
 test('JSON の保存と読み込み: 形と番号を確かめる', () => {
   const v = SN.demo.build(); const s = JSON.stringify(v); const v2 = M.load(s); assert.equal(v2.people.length, 3);
   assert.throws(() => M.load({ app: 'other' }), /申告ノート/);
-  const bad = JSON.parse(s); bad.people[0].name = '1234 5678 9012'; assert.throws(() => M.load(bad), /12桁/);
-  const bad2 = JSON.parse(s); bad2.filings['2026'][v.settings.filer].pin = '1234'; assert.throws(() => M.load(bad2), /pin/);
+  const bad = JSON.parse(s); bad.people[0].name = 'マイナンバー 123456789018'; const l = M.load(bad); assert.equal(l.people[0].name, 'マイナンバー ＊＊＊＊＊＊＊＊＊＊＊＊'); assert.equal(l.maskedOnLoad, 1);
+  const bad2 = JSON.parse(s); bad2.settings.mask = { mynumber: 'none', secret: 'all', card: 'keep4' }; bad2.people[0].name = 'マイナンバー 123456789018'; assert.equal(M.load(bad2).people[0].name, 'マイナンバー 123456789018', 'ファイルの設定（伏せない）を使う');
+  const bad3 = JSON.parse(s); bad3.filings['2026'][v.settings.filer].pin = '1234'; assert.equal(M.load(bad3).filings['2026'][v.settings.filer].pin, '＊＊＊＊');
 });

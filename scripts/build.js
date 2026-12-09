@@ -4,17 +4,18 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const SRC = ['src/util.js', 'src/zip.js', 'src/guard.js', 'src/xlsx.js', 'src/rules.js', 'src/model.js', 'src/medical.js', 'src/importer.js', 'src/checklist.js', 'src/flow.js', 'src/guides.js', 'src/demo.js'];
-const APP = ['app/app.js', 'app/app2.js'];
+const SRC = ['src/util.js', 'src/zip.js', 'src/guard.js', 'src/xlsx.js', 'src/rules.js', 'src/model.js', 'src/medical.js', 'src/importer.js', 'src/tax.js', 'src/ocr.js', 'src/steps.js', 'src/forms.js', 'src/history.js', 'src/checklist.js', 'src/flow.js', 'src/guides.js', 'src/demo.js'];
+const APP = fs.readdirSync(path.join(root, 'app')).filter((x) => /^app\d*\.js$/.test(x)).sort((a, b) => (parseInt(a.slice(3)) || 1) - (parseInt(b.slice(3)) || 1)).map((x) => 'app/' + x);
 const safe = (s) => s.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 const rules = fs.readdirSync(path.join(root, 'rules')).filter((x) => /^\d{4}\.json$/.test(x)).sort();
 const data = rules.map((r) => '/* ---- rules/' + r + ' ---- */\nSN.rules.register(' + JSON.stringify(JSON.parse(read('rules/' + r))) + ');').join('\n') +
-  '\n/* ---- templates/iryouhi_form_v3.1.json（国税庁 医療費集計フォーム Ver.3.1 を加工。NOTICE.md 参照） ---- */\nSN.template = ' + JSON.stringify(JSON.parse(read('templates/iryouhi_form_v3.1.json'))) + ';';
+  '\n/* ---- templates/iryouhi_form_v3.1.json（国税庁 医療費集計フォーム Ver.3.1 を加工。NOTICE.md 参照） ---- */\nSN.template = ' + JSON.stringify(JSON.parse(read('templates/iryouhi_form_v3.1.json'))) + ';' +
+  '\n/* ---- templates/selfmed_meisai_r04.jpg（国税庁 セルフメディケーション税制の明細書の画像を縮小。NOTICE.md 参照） ---- */\nSN.assets = { selfmed: "data:image/jpeg;base64,' + fs.readFileSync(path.join(root, 'templates', 'selfmed_meisai_r04.jpg')).toString('base64') + '" };';
 const code = SRC.map((p) => '/* ---- ' + p + ' ---- */\n' + read(p)).join('\n');
 const js = safe(code + '\n' + data + '\n' + APP.map((p) => '/* ---- ' + p + ' ---- */\n' + read(p)).join('\n'));
 const html = read('app/template.html').replace('/*STYLE*/', () => read('app/style.css')).replace('/*SCRIPTS*/', () => js);
 // module 読み込み・fetch・XHR は使わない（file:// で開いても動くように。通信もしない）
-if (/type=["']module["']/.test(html) || /\bfetch\s*\(|XMLHttpRequest|sendBeacon|importScripts|new\s+WebSocket|EventSource/.test(code + read('app/app.js') + read('app/app2.js'))) { console.error('通信や file:// で動かなくなるおそれのある記述があります（module / fetch / XHR / WebSocket）'); process.exit(1); }
+if (/type=["']module["']/.test(html) || /\bfetch\s*\(|XMLHttpRequest|sendBeacon|importScripts|new\s+WebSocket|EventSource/.test(code + APP.map(read).join('\n'))) { console.error('通信や file:// で動かなくなるおそれのある記述があります（module / fetch / XHR / WebSocket）'); process.exit(1); }
 if (/<(script|link|img|iframe|object|embed)[^>]+(src|href)=["']?https?:/i.test(html)) { console.error('外部リソースへの参照があります'); process.exit(1); }
 const out = path.join(root, 'site', 'shinkoku-note.html');
 if (process.argv.includes('--check')) {

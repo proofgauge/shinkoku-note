@@ -9,13 +9,20 @@
   const MODES = ['train', 'bus', 'taxi', 'other'];
   const MODE_LABEL = { train: '電車', bus: 'バス', taxi: 'タクシー', other: 'その他の公共交通機関' };
   function newVault() {
-    return { app: 'shinkoku-note', schemaVersion: SCHEMA, id: U().uid('v'), people: [], filings: {}, payees: [], settings: { year: null, filer: null, mode: null, warnedShared: false } };
+    return { app: 'shinkoku-note', schemaVersion: SCHEMA, id: U().uid('v'), people: [], filings: {}, payees: [], trash: [], settings: defaultSettings() };
   }
+  // 使う人の立場（最初の質問）: pension 年金をもらっている / employee 会社員 / business 個人事業 / helper 親の分を手伝う
+  const ROLES = ['pension', 'employee', 'business', 'helper'];
+  function defaultSettings() { return { year: null, filer: null, role: null, mask: Object.assign({}, SN.guard.DEFAULTS), bigText: false, showAll: false, warnedShared: false }; }
   function blankFiling() {
-    return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, medical: [], transport: [], pension: [], socialIns: [], documents: [], result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '' };
+    return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, sogoManual: false, salaryIncome: null, otherIncome: null, medical: [], transport: [], selfmed: [], selfmedEffort: { kinds: [], issuer: '' }, pension: [], socialIns: [], documents: [], business: null, result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '', locked: false, guidePrinted: false };
   }
-  function checkStr(s, what) { const r = SN.guard.checkText(s); if (!r.ok) throw new Error((what ? what + ': ' : '') + r.reason); return s == null ? '' : String(s); }
+  // 番号の伏せ方（ノートの設定）。記録を作るときに使う
+  let MASK = null;
+  function useMask(m) { MASK = SN.guard.settingsOf(m); }
+  function checkStr(s) { return s == null ? '' : SN.guard.clean(String(s), MASK || SN.guard.DEFAULTS); }
   function addPerson(v, p) {
+    useMask(v.settings && v.settings.mask);
     const person = { id: U().uid('p'), label: checkStr(p.label || p.name || '本人', '呼び名').slice(0, 20), name: checkStr(p.name || '', '氏名').slice(0, 30), relation: p.relation || 'self', birthYear: p.birthYear ? +p.birthYear : null };
     v.people.push(person); return person;
   }
@@ -36,6 +43,8 @@
     f.profile = Object.assign({}, prev.profile);
     f.documents = prev.documents.map((d) => ({ id: U().uid('d'), kind: d.kind, owner: d.owner, issuer: d.issuer, form: d.form, location: d.location, received: null, note: '', fromLastYear: true }));
     f.pension = prev.pension.map((p) => ({ id: U().uid('n'), issuer: p.issuer, paid: null, withheld: null, socIns: null, docId: null, note: '', fromLastYear: true }));
+    if (prev.business) f.business = { year: prev.business.year + 1, income: [], expenses: [], allocation_note: prev.business.allocation_note || '', map: Object.assign({}, prev.business.map), fromLastYear: true };
+    f.selfmedEffort = { kinds: (prev.selfmedEffort && prev.selfmedEffort.kinds || []).slice(), issuer: prev.selfmedEffort && prev.selfmedEffort.issuer || '' };
     f.socialIns = prev.socialIns.map((s) => ({ id: U().uid('s'), kind: s.kind, how: s.how, amount: null, note: '', fromLastYear: true }));
     f.lastYear = { result: Object.assign({}, prev.result), memo: prev.memo || '', medicalTotal: prev.medical.reduce((a, m) => a + (m.paid || 0) - Math.min(m.reimbursed || 0, m.paid || 0), 0) + prev.transport.reduce((a, t) => a + fareTotal(t), 0) };
   }
@@ -44,6 +53,7 @@
   function rememberPayee(v, name) { if (!name) return; v.payees = [name].concat((v.payees || []).filter((x) => x !== name)).slice(0, 200); }
   // 医療費の1件。year は申告する年（支払った日がその年か確かめる）
   function medicalRecord(v, year, r) {
+    useMask(v.settings && v.settings.mask);
     const paid = U().parseYen(r.paid); if (paid == null || paid === 0) throw new Error('支払った金額を数字で入れてください');
     const reimbursed = r.reimbursed == null || r.reimbursed === '' ? 0 : U().parseYen(r.reimbursed);
     if (reimbursed == null) throw new Error('補填される金額は数字で入れてください');
@@ -55,6 +65,7 @@
     return { id: r.id || U().uid('m'), patient: r.patient, payee: checkStr(String(r.payee || '').trim(), '病院・薬局などの名称'), cats, paid, reimbursed, date, docId: r.docId || null, note: checkStr(r.note || '', 'メモ'), catGuessed: !!r.catGuessed };
   }
   function transportRecord(v, year, r) {
+    useMask(v.settings && v.settings.mask);
     const fare = U().parseYen(r.fare); if (!fare) throw new Error('運賃（片道）を数字で入れてください');
     const date = r.date ? U().parseDate(r.date, year) : null;
     if (r.date && !date) throw new Error('日付が読めません: ' + r.date);
@@ -66,6 +77,72 @@
   function addMedical(v, year, filerId, r) { const f = filing(v, year, filerId, true); const m = medicalRecord(v, year, r); f.medical.push(m); rememberPayee(v, m.payee); return m; }
   function addTransport(v, year, filerId, r) { const f = filing(v, year, filerId, true); const t = transportRecord(v, year, r); f.transport.push(t); return t; }
   function remove(list, id) { const i = list.findIndex((x) => x.id === id); if (i >= 0) list.splice(i, 1); return i >= 0; }
+  // ---- ゴミ箱（消してもすぐには無くならない）
+  const LISTS = { medical: '医療費', transport: '交通費', selfmed: '市販薬', pension: '年金の源泉徴収票', socialIns: '保険料', documents: '書類', bizIncome: '事業の売上', bizExpense: '事業の経費' };
+  function getList(f, list) {
+    if (list === 'bizIncome' || list === 'bizExpense') { if (!f.business) f.business = { year: null, income: [], expenses: [], allocation_note: '', map: {} }; return list === 'bizIncome' ? f.business.income : f.business.expenses; }
+    return f[list] || null;
+  }
+  function softDelete(v, year, filerId, list, id) {
+    const f = filing(v, year, filerId, false); const arr = f && getList(f, list); if (!arr) return null;
+    const i = arr.findIndex((x) => x.id === id); if (i < 0) return null;
+    const item = arr.splice(i, 1)[0];
+    const t = { id: U().uid('x'), list, year: +year, filer: filerId, index: i, item, deletedAt: new Date().toISOString() };
+    v.trash = v.trash || []; v.trash.unshift(t); v.trash = v.trash.slice(0, 300); return t;
+  }
+  function restore(v, trashId) {
+    const i = (v.trash || []).findIndex((t) => t.id === trashId); if (i < 0) return null;
+    const t = v.trash.splice(i, 1)[0]; const f = filing(v, t.year, t.filer, true); const arr = getList(f, t.list);
+    arr.splice(Math.min(t.index, arr.length), 0, t.item); return t;
+  }
+  function describe(list, item) {
+    if (!item) return '';
+    if (list === 'medical') return (item.payee || '') + ' ' + U().yen(item.paid);
+    if (list === 'transport') return (item.carrier || '') + ' ' + U().yen(fareTotal(item));
+    if (list === 'selfmed') return (item.drug || item.payee || '') + ' ' + U().yen(item.paid);
+    if (list === 'pension') return (item.issuer || '') + (item.paid != null ? ' ' + U().yen(item.paid) : '');
+    if (list === 'socialIns') return (SOCINS[item.kind] || '') + ' ' + U().yen(item.amount);
+    if (list === 'documents') return item.kind || '';
+    if (list === 'bizIncome' || list === 'bizExpense') return (item.account || '') + ' ' + U().yen(item.amount);
+    return '';
+  }
+  function duplicate(v, year, filerId, list, id) {
+    const f = filing(v, year, filerId, false); const arr = f && getList(f, list); if (!arr) return null; const i = arr.findIndex((x) => x.id === id); if (i < 0) return null;
+    const c = JSON.parse(JSON.stringify(arr[i])); c.id = U().uid(list[0]); arr.splice(i + 1, 0, c); return c;
+  }
+  // ---- セルフメディケーション税制の対象の市販薬
+  function selfmedRecord(v, year, r) {
+    useMask(v.settings && v.settings.mask);
+    const paid = U().parseYen(r.paid); if (!paid) throw new Error('払った金額を数字で入れてください');
+    const reimbursed = r.reimbursed == null || r.reimbursed === '' ? 0 : U().parseYen(r.reimbursed); if (reimbursed == null) throw new Error('戻ってくるお金は数字で入れてください');
+    const date = r.date ? U().parseDate(r.date, year) : null; if (r.date && !date) throw new Error('日付が読めません: ' + r.date);
+    if (date && +date.slice(0, 4) !== +year) throw new Error('買った日（' + date + '）が' + year + '年ではありません');
+    return { id: r.id || U().uid('q'), patient: r.patient || null, payee: checkStr(String(r.payee || '').trim()), drug: checkStr(String(r.drug || '').trim()), paid, reimbursed, date, note: checkStr(r.note || '') };
+  }
+  // ---- 個人事業: 取り込んだ科目ごとの合計（business ブロック）
+  function businessBlock(b, year) {
+    const errs = [];
+    if (!b || typeof b !== 'object') return { errs: ['business が読めません'] };
+    if (b.year != null && b.year !== +year) errs.push('事業の数字は ' + b.year + '年分です（いま ' + year + '年分を開いています）');
+    const rows = (k) => (Array.isArray(b[k]) ? b[k] : []).map((x, i) => { const a = Number.isInteger(x && x.amount) ? x.amount : U().parseYen(x && x.amount); if (!x || typeof x.account !== 'string' || !x.account.trim() || a == null) { errs.push(k + ' の ' + (i + 1) + '件目が読めません'); return null; } return { id: U().uid('b'), account: checkStr(x.account.trim()).slice(0, 30), amount: a }; }).filter(Boolean);
+    const out = { year: b.year != null ? b.year : +year, income: rows('income'), expenses: rows('expenses'), allocation_note: checkStr(b.allocation_note || '').slice(0, 500), map: {}, importedAt: new Date().toISOString() };
+    return { errs, block: out };
+  }
+  // ---- 別のノートと合わせる（人は呼び名・氏名で同じ人とみなす。同じ id の記録は二重に入れない）
+  function merge(v, other) {
+    const idMap = {};
+    for (const p of other.people) { const same = v.people.find((q) => (p.name && q.name === p.name) || (!p.name && q.label === p.label)); if (same) idMap[p.id] = same.id; else { v.people.push(Object.assign({}, p)); idMap[p.id] = p.id; } }
+    const fix = (x) => { const c = JSON.parse(JSON.stringify(x)); for (const k of ['patient', 'owner']) if (c[k] && idMap[c[k]]) c[k] = idMap[c[k]]; return c; };
+    let added = 0;
+    for (const y of Object.keys(other.filings)) for (const fid of Object.keys(other.filings[y])) {
+      const src = Object.assign(blankFiling(), other.filings[y][fid]); const to = idMap[fid] || fid; const dst = filing(v, +y, to, true);
+      for (const k of Object.keys(LISTS)) for (const it of src[k] || []) if (!dst[k].some((d) => d.id === it.id)) { dst[k].push(fix(it)); added++; }
+      if (!dst.business && src.business) dst.business = src.business;
+      if (!dst.result.filedOn && src.result && src.result.filedOn) dst.result = src.result;
+    }
+    for (const p of other.payees || []) rememberPayee(v, p);
+    return { added, people: other.people.length };
+  }
   function pensionRecord(r) {
     const n = (x, w) => { if (x == null || x === '') return null; const y = U().parseYen(x); if (y == null) throw new Error(w + 'は数字で入れてください'); return y; };
     return { id: r.id || U().uid('n'), issuer: checkStr(r.issuer || '日本年金機構', '支払者'), paid: n(r.paid, '支払金額'), withheld: n(r.withheld, '源泉徴収税額'), socIns: n(r.socIns, '社会保険料の金額'), docId: r.docId || null, note: checkStr(r.note || '', 'メモ') };
@@ -81,17 +158,19 @@
       if (typeof v.schemaVersion !== 'number' || v.schemaVersion > SCHEMA) errs.push('新しい版で作られたファイルです（schemaVersion ' + v.schemaVersion + '）');
       if (!Array.isArray(v.people)) errs.push('people がありません');
       if (!v.filings || typeof v.filings !== 'object') errs.push('filings がありません');
-      for (const g of SN.guard.scan(v)) errs.push('保存できない内容: ' + g.path + ' — ' + g.reason);
     }
     return errs;
   }
   function load(json) {
     const v = typeof json === 'string' ? JSON.parse(json) : json;
     const errs = validate(v); if (errs.length) { const e = new Error(errs.slice(0, 5).join('\n')); e.errors = errs; throw e; }
-    v.payees = v.payees || []; v.settings = Object.assign({ year: null, filer: null, mode: null, warnedShared: false }, v.settings || {});
-    for (const y of Object.keys(v.filings)) for (const k of Object.keys(v.filings[y])) v.filings[y][k] = Object.assign(blankFiling(), v.filings[y][k]);
+    v.payees = v.payees || []; v.trash = v.trash || []; v.settings = Object.assign(defaultSettings(), v.settings || {}); v.settings.mask = SN.guard.settingsOf(v.settings.mask);
+    for (const y of Object.keys(v.filings)) for (const k of Object.keys(v.filings[y])) { const f = v.filings[y][k] = Object.assign(blankFiling(), v.filings[y][k]); f.profile = Object.assign(blankFiling().profile, f.profile); f.selfmedEffort = Object.assign({ kinds: [], issuer: '' }, f.selfmedEffort); }
+    // ファイルの中の番号も、このノートの設定どおりに伏せる
+    Object.defineProperty(v, 'maskedOnLoad', { value: 0, writable: true, enumerable: false, configurable: true }); v.maskedOnLoad = SN.guard.applyDeep({ people: v.people, filings: v.filings, payees: v.payees, trash: v.trash }, v.settings.mask);
+    useMask(v.settings.mask);
     return v;
   }
   function payeeList(v) { return (v.payees || []).slice(); }
-  SN.model = { SCHEMA, CATS, CAT_LABEL, MODES, MODE_LABEL, SOCINS, newVault, blankFiling, addPerson, person, filing, carryOver, fareTotal, normCats, medicalRecord, transportRecord, addMedical, addTransport, remove, pensionRecord, socInsRecord, docRecord, validate, load, payeeList, rememberPayee, checkStr };
+  SN.model = { ROLES, LISTS, getList, defaultSettings, useMask, softDelete, restore, describe, duplicate, selfmedRecord, businessBlock, merge, SCHEMA, CATS, CAT_LABEL, MODES, MODE_LABEL, SOCINS, newVault, blankFiling, addPerson, person, filing, carryOver, fareTotal, normCats, medicalRecord, transportRecord, addMedical, addTransport, remove, pensionRecord, socInsRecord, docRecord, validate, load, payeeList, rememberPayee, checkStr };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

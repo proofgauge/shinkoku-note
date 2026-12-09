@@ -23,6 +23,10 @@
 | P-001 | 公的年金等に係る確定申告不要制度（pensionMax=4000000, otherIncomeMax=200000） | 確認済み | NTA-FUYOU, NTA-R8-PENSION |
 | P-002 | 還付申告は翌年1月1日から5年間 | 確認済み | NTA-2030 |
 | P-003 | 公的年金には年末調整がない | 確認済み | NTA-KOUREI |
+| P-004 | 公的年金等控除額と、年金の雑所得（tables=[object Object], otherIncomeColumns=10000000,20000000, example=[object Object]） | 確認済み | NTA-1600, NTA-ARAMASHI-NENKIN |
+| P-005 | 総所得金額等（このノートで足し合わせる範囲） | 要確認: 株式・土地などの分離課税の所得、青色申告特別控除、損失の繰越しなどは入れていません。当てはまる人は作成コーナーの計算で確かめてください。 | NTA-1120, NTA-1600 |
+| S-001 | セルフメディケーション税制の控除額（floor=12000, max=88000） | 確認済み | NTA-1129, NTA-1131 |
+| B-001 | 収支内訳書（一般用）の欄（lines=1,①,売上（収入）金額,売上,売上高,売上金額,収入,事業収入,売上（収入）金額,2,②,家事消費,家事消費,自家消費,3,③,その他の収入,その他の収入,雑収入,雑収益,5,⑤,期首商品（製品）棚卸高,期首棚卸高,期首商品棚卸高,6,⑥,仕入金額（製品製造原価）,仕入,仕入高,仕入金額,製品製造原価,8,⑧,期末商品（製品）棚卸高,期末棚卸高,期末商品棚卸高,11,⑪,給料賃金,給料賃金,給料,給与,賃金,アルバイト代,12,⑫,外注工賃,外注工賃,外注費,外注,13,⑬,減価償却費,減価償却費,14,⑭,貸倒金,貸倒金,貸倒損失,15,⑮,地代家賃,地代家賃,家賃,地代,賃借料,16,⑯,利子割引料,利子割引料,支払利息,利息,i,イ,租税公課,租税公課,税金,印紙税,ro,ロ,荷造運賃,荷造運賃,送料,運賃,発送費,ha,ハ,水道光熱費,水道光熱費,光熱費,電気代,水道代,ガス代,ni,ニ,旅費交通費,旅費交通費,交通費,旅費,ho,ホ,通信費,通信費,電話代,インターネット代,he,ヘ,広告宣伝費,広告宣伝費,広告費,宣伝費,to,ト,接待交際費,接待交際費,交際費,接待費,chi,チ,損害保険料,損害保険料,保険料,ri,リ,修繕費,修繕費,修理代,nu,ヌ,消耗品費,消耗品費,消耗品,事務用品費,ru,ル,福利厚生費,福利厚生費,re,レ,雑費,雑費, freeSlots=ヲ,ワ,カ,ヨ,タ） | 確認済み | NTA-SHUSHI-FORM |
 
 ### 日付
 
@@ -54,6 +58,33 @@
 | fuyou（配偶者・扶養・障害者などの控除） | nencho | NTA-NENCHO-FORMS |
 | other20（給与の収入が2,000万円を超える／給与以外の所得が20万円を超える など） | kakutei | NTA-1900 |
 | pension（公的年金（年末調整はありません）） | pension | NTA-KOUREI, NTA-FUYOU |
+
+### 国の様式（同梱かリンクか）
+
+| 様式 | 扱い | 理由 | 出典 |
+|---|---|---|---|
+| 医療費集計フォーム（Ver.3.1） | 加工して同梱 | 公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。作成コーナーで読み込む様式。 | NTA-SHUKEI |
+| セルフメディケーション税制の明細書 | 加工して同梱 | 公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。PDFは様式の画像1枚で、変更の制限も無い。画像の上に入力した内容を重ねて印刷する。 | NTA-SELFMED-FORM |
+| 収支内訳書（一般用） | リンクだけ | 国税庁のPDFに『変更不可』の設定が付いているため、このノートでは様式そのものに書き込まない。公式ページから取得し、このノートの『転記メモ』を見ながら書くか、作成コーナーで作る。 | NTA-SHUSHI-FORM |
+| 医療費控除の明細書 | リンクだけ | 作成コーナーでは医療費集計フォームで足りるため同梱しない。書面で出す人は公式ページから取得する。 | NTA-YOSHIKI-R07 |
+
+### 作成コーナーの入力順ガイド
+
+基にした物: 令和7年分（NTA-R7-NENKIN-GUIDE）。令和8年分の作成コーナーは2027年1月以降に公開されます。画面の名前や順番が変わることがあります。
+
+| 画面 | 出典 |
+|---|---|
+| 作成開始 | NTA-R7-NENKIN-GUIDE |
+| 「申告する所得の選択等」画面 | NTA-R7-NENKIN-GUIDE |
+| 「収入・所得の入力」画面 | NTA-R7-NENKIN-GUIDE |
+| 「公的年金等の入力」画面 | NTA-R7-NENKIN-GUIDE |
+| 「控除の入力（1/2）」画面 | NTA-R7-NENKIN-GUIDE |
+| 「控除の入力（2/2）」画面 | NTA-R7-NENKIN-GUIDE |
+| 「計算結果の確認」画面 | NTA-R7-NENKIN-GUIDE |
+| 「財産債務調書、住民税等に関する事項」画面 | NTA-R7-NENKIN-GUIDE |
+| 「基本情報の入力」画面 | NTA-R7-NENKIN-GUIDE |
+| 「マイナンバーの入力」画面 | NTA-R7-NENKIN-GUIDE |
+| 送信または印刷 | NTA-R7-NENKIN-GUIDE |
 
 ### 出典の一覧
 
@@ -91,10 +122,21 @@
 | SHOTOKU-226 | 所得税法 第226条（源泉徴収票）e-Gov法令検索 | https://laws.e-gov.go.jp/law/340AC0000000033 |
 | GUIDE-OYA | 親の確定申告を子どもが代わりに頼むとき（小松公認会計士・税理士事務所、令和8年10月28日） | https://komatsu-taxoffice.com/blog/article-oya-kakutei-shinkoku-dairi.html |
 | INS-DATES | 保険料控除証明書はいつ届く？（民間の解説・目安） | https://nen-cho.com/guide/koujo-shoumeisho/ |
+| NTA-1600 | No.1600 公的年金等の課税関係（国税庁タックスアンサー）（令和8年4月1日現在法令等） | https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm |
+| NTA-ARAMASHI-NENKIN | 源泉徴収のあらまし（令和8年版）第4 公的年金等の源泉徴収事務（公的年金等控除額の表） | https://www.nta.go.jp/publication/pamph/gensen/aramashi2026/pdf/06.pdf |
+| NTA-1129 | No.1129 特定一般用医薬品等購入費を支払ったとき（セルフメディケーション税制）（令和8年4月1日現在法令等） | https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1129.htm |
+| NTA-1131 | No.1131 セルフメディケーション税制と通常の医療費控除との選択適用 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1131.htm |
+| NTA-YOSHIKI-R07 | 確定申告書等の様式・手引き等（令和7年分） | https://www.nta.go.jp/taxes/shiraberu/shinkoku/syotoku/r07.htm |
+| NTA-SELFMED-FORM | セルフメディケーション税制の明細書（様式） | https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/016.pdf |
+| NTA-SHUSHI-FORM | 収支内訳書（一般用）【令和5年分以降用】（様式） | https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/01/shinkokusho/pdf/r07/05.pdf |
+| NTA-SHUSHI-KC | 確定申告書等作成コーナーで収支内訳書が作れます（令和7年分の案内） | https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/034.pdf |
+| NTA-R7-NENKIN-GUIDE | 所得が「年金のみ」の方の場合の確定申告書作成の入力例（確定申告書等作成コーナー、令和7年分） | https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku01.pdf |
+| NTA-COPY | 国税庁 利用規約・免責事項・著作権（公共データ利用規約 第1.0版に準拠） | https://www.nta.go.jp/chuijiko/copy.htm |
+| EGOV-MYNUMBER-CD | 個人番号、個人番号カード、特定個人情報の提供等に関する命令 第5条（検査用数字を算出する算式）e-Gov法令検索 | https://laws.e-gov.go.jp/law/426M60000008085 |
 
 ## 同梱している様式
 
-- 国税庁「医療費集計フォーム」Ver.3.1 を加工して同梱（公共データ利用規約 第1.0版）。加工の内容は NOTICE.md。
+- 国税庁「医療費集計フォーム」Ver.3.1 と「セルフメディケーション税制の明細書」を加工して同梱（公共データ利用規約 第1.0版）。加工の内容は NOTICE.md。
   - https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-shuukei.htm
   - https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryouhi_form_v3.1.xlsx（取得 2026-12-09、SHA-256 7276785dcdcab5f2b642044980e778775c056663dffaa387b7104fbe3e721683）
 - 国税庁ホームページ 利用規約: https://www.nta.go.jp/chuijiko/copy.htm
