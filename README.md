@@ -63,7 +63,7 @@
 npm test              # 単体テスト（node --test）
 npm run release       # site/ と release/shinkoku-note-v0.3.0.zip を作る
 npm run e2e           # zip を日本語・空白入りのフォルダに展開し、ヘッドレス Chrome で file:// から操作（通信なしも確認）
-npm run e2e:personas  # 3人の使う人になって最初から使ってみる（docs/ux_trial/）
+npm run e2e:personas  # 使う人（4人）になって最初から使ってみる（docs/ux_trial/）
 npm run demo          # 練習用の家族（架空）の JSON を examples/ に作る
 npm run sources       # rules/*.json から SOURCES.md を作る
 ```
