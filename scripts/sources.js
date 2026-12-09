@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const P = require('./paths.js'); const SN = P.SN; const root = P.ROOT;
-const L = ['# 出典（SOURCES）', '', P.tool.name + 'の決まり・日付・振り分けは、すべて rules/<年>.json に出典つきで書いてあります。この一覧はそこから自動で作っています（' + "'npm run sources'" + '）。', '「要確認」の物は、出典に書かれていない・はっきりしない点があるため、ノートでは判定せず確かめる先を示します。', ''];
+const L = ['# 出典（SOURCES）', '', P.tool.name + 'の決まり・日付・振り分けは、すべて ' + (require('path').relative(P.ROOT, require('path').join(P.CORE, 'rules')).split(require('path').sep).join('/') || 'rules') + '/<年>.json に出典つきで書いてあります。この一覧はそこから自動で作っています（' + "'npm run sources'" + '）。', '「要確認」の物は、出典に書かれていない・はっきりしない点があるため、ノートでは判定せず確かめる先を示します。', ''];
 for (const y of SN.rules.years()) {
   const rs = SN.rules.get(y);
   L.push('## ' + rs.label + '（' + y + '年分） — 確認日 ' + rs.verifiedOn, '', rs.note || '', '', '### 決まり', '', '| ID | 内容 | 状態 | 出典 |', '|---|---|---|---|');
