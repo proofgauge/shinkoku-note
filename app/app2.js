@@ -5,17 +5,19 @@
   const S = () => A.state();
   // ---- 最初の画面（質問は1つだけ）
   function welcome() {
-    const role = A.getWelcomeRole(); const L = SN.steps.ROLE_LABEL, HLP = SN.steps.ROLE_HELP;
-    if (!role) return '<h2>ようこそ</h2><p class="big">確定申告の準備を1冊にまとめるノートです。<b>入れた内容は、このパソコンの中だけに残ります。</b></p>' +
+    const tool = SN.tool; const single = tool.roles.length === 1;
+    const role = A.getWelcomeRole() || (single ? tool.roles[0] : null); const L = SN.steps.ROLE_LABEL, HLP = SN.steps.ROLE_HELP;
+    const openRow = '<p class="row"><button class="btn sec" data-act="open">保存したファイルを開く</button><button class="btn sec" data-act="demo">練習用の' + (tool.id === 'nenmatsu' ? '会社員' : '家族') + '（架空）で見てみる</button></p>';
+    const lead = '<h2>ようこそ</h2><p class="big">' + E(tool.intro) + '<b>入れた内容は、このパソコンの中だけに残ります。</b></p>';
+    if (!role) return lead +
       '<div class="card hi"><h3 id="q-role">あなたに近いものを1つ選んでください</h3><p class="muted">あとで「設定」で変えられます。</p><div class="roles" role="group" aria-labelledby="q-role">' +
-      ['pension', 'employee', 'business', 'helper'].map((k) => '<button class="btn" data-role="' + k + '"><b>' + E(L[k]) + '</b><small>' + E(HLP[k]) + '</small></button>').join('') + '</div></div>' +
-      '<p class="row"><button class="btn sec" data-act="open">保存したファイルを開く</button><button class="btn sec" data-act="demo">練習用の家族（架空）で見てみる</button></p>';
-    const helper = role === 'helper';
-    return '<h2>' + E(L[role]) + '</h2><div class="card hi big">' +
+      tool.roles.map((k) => '<button class="btn" data-role="' + k + '"><b>' + E(L[k]) + '</b><small>' + E(HLP[k] || '') + '</small></button>').join('') + '</div></div>' + openRow;
+    const helper = role === 'helper'; const birth = tool.id === 'shinkoku' && (role === 'pension' || helper);
+    return (single ? lead : '<h2>' + E(L[role]) + '</h2>') + '<div class="card hi big">' + (single ? '<h3>はじめに、呼び名だけ教えてください</h3>' : '') +
       '<label><span class="l">' + (helper ? '手伝う相手の呼び名（例: 母）' : 'あなたの呼び名（例: わたし）') + '</span><input id="w-label" value="' + (helper ? '母' : 'わたし') + '"></label>' +
-      '<label><span class="l">氏名（なくても使えます。国の様式の氏名の欄に使います）</span><input id="w-name" placeholder="例: 国税 花子"></label>' +
-      (role === 'pension' || helper ? '<label><span class="l">生まれた年（西暦。なくても使えます。年金の計算で65歳以上かを見るのに使います）</span><input id="w-birth" class="short" inputmode="numeric" placeholder="例: 1952"></label>' : '') +
-      '<p class="row"><button class="btn" data-act="start">はじめる</button><button class="btn sec" data-role="">← 選び直す</button></p></div>';
+      '<label><span class="l">氏名（なくても使えます。' + (tool.id === 'iryouhi' ? '国の様式の氏名の欄に使います' : '印刷する紙の名前に使います') + '）</span><input id="w-name" placeholder="例: 国税 花子"></label>' +
+      (birth ? '<label><span class="l">生まれた年（西暦。なくても使えます。年金の計算で65歳以上かを見るのに使います）</span><input id="w-birth" class="short" inputmode="numeric" placeholder="例: 1952"></label>' : '') +
+      '<p class="row"><button class="btn" data-act="start">はじめる</button>' + (single ? '' : '<button class="btn sec" data-role="">← 選び直す</button>') + '</p></div>' + (single ? openRow : '');
   }
   // ---- はじめに: 大きな「次にやること」と、どこまで済んだか
   function home() {
@@ -24,9 +26,9 @@
     if (!rs) h += '<p class="warn">' + E(SN.rules.missing(Y).text) + '</p>';
     if (!f) return h + '<div class="card hi big"><p>' + U.wareki(Y) + '分は、まだ始めていません。</p>' + (prevF ? '<p>去年の分から、<b>書類の種類と置き場所・年金の支払者</b>を引き継ぎます（金額は引き継ぎません）。</p>' : '') + '<button class="btn huge" data-act="newyear">' + U.wareki(Y) + '分を始める</button></div>';
     const st = SN.steps.steps(V, Y, P); const nx = SN.steps.next(st); const done = st.filter((s) => s.done).length;
-    h += '<div class="card hi big">' + (nx ? '<button class="btn huge" id="next" data-tab-go="' + nx.tab + '">次にやること：' + E(nx.label) + '<small>' + E(nx.hint || '') + '</small></button>' : '<p class="okmsg big">' + U.wareki(Y) + '分は、やることが全部済みました。おつかれさまでした。</p>') +
+    h += '<div class="card hi big">' + (nx ? '<button class="btn huge" id="next" data-tab-go="' + nx.tab + '"' + (nx.anchor ? ' data-goto="' + nx.anchor + '"' : '') + '>次にやること：' + E(nx.label) + '<small>' + E(nx.hint || '') + '</small></button>' : '<p class="okmsg big">' + U.wareki(Y) + '分は、やることが全部済みました。おつかれさまでした。</p>') +
       '<p style="margin:.8rem 0 .2rem"><b>' + st.length + 'つのうち ' + done + 'つ 済み</b></p><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + st.length + '" aria-valuenow="' + done + '" aria-label="進み具合"><i style="width:' + Math.round(100 * done / st.length) + '%"></i></div>' +
-      '<ol class="todo">' + st.map((s) => '<li class="' + (s.done ? 'done' : '') + '"><span class="mk">' + (s.done ? '✓' : '□') + '</span><a href="#" data-tab-go="' + s.tab + '">' + E(s.label) + '</a>' + (s.done ? ' <span class="badge b-ok">済み</span>' : '') + '</li>').join('') + '</ol></div>';
+      '<ol class="todo">' + st.map((s) => '<li class="' + (s.done ? 'done' : '') + '"><span class="mk">' + (s.done ? '✓' : '□') + '</span><a href="#" data-tab-go="' + s.tab + '"' + (s.anchor ? ' data-goto="' + s.anchor + '"' : '') + '>' + E(s.label) + '</a>' + (s.done ? ' <span class="badge b-ok">済み</span>' : '') + '</li>').join('') + '</ol></div>';
     if (f.lastYear) h += '<div class="card"><h3>去年の結果</h3><p>' + (f.lastYear.result.filedOn ? E(f.lastYear.result.filedOn) + ' に ' + E(f.lastYear.result.method || '') + ' で出しました。' : '出した記録はありません。') + (f.lastYear.result.refund != null ? ' 戻った金額: <b>' + U.yen(f.lastYear.result.refund) + '</b>。' : '') + '</p>' + (f.lastYear.result.memo ? '<p class="muted">去年のメモ: ' + E(f.lastYear.result.memo) + '</p>' : '') + '</div>';
     const ck = SN.checklist.items(V, Y, P).items.filter((i) => ['now', 'late', 'future'].includes(i.status)).slice(0, 3);
     if (ck.length) h += '<div class="card"><h3>このあと届く物・期限</h3><ul class="steps">' + ck.map((i) => '<li>' + (i.date ? '<b>' + E(i.date) + (i.dateEnd ? '〜' + E(i.dateEnd) : '') + '</b> ' : '') + lvl(i.kind) + ' ' + E(i.title) + '</li>').join('') + '</ul><a href="#" data-tab-go="schedule">ぜんぶ見る</a></div>';

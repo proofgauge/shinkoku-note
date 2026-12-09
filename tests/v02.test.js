@@ -115,6 +115,6 @@ test('使う人の確認で直した所: 置き場所の残り・医療費の申
   assert.equal(d.done, false); assert.match(d.hint, /あと\d+つ/);
   for (const x of f.documents) x.location = x.location || '机';
   d = S.steps(v, 2026, a.id).find((s) => s.id === 'docs'); assert.equal(d.done, true);
-  assert.equal(S.steps(v, 2026, a.id).find((s) => s.id === 'medical').done, false);
-  f.noMedical = true; assert.equal(S.steps(v, 2026, a.id).find((s) => s.id === 'medical').done, true);
+  assert.equal(S.steps(v, 2026, a.id).find((s) => s.id === 'medin').done, false);
+  f.noMedical = true; assert.equal(S.steps(v, 2026, a.id).find((s) => s.id === 'medin').done, true);
 });

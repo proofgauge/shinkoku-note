@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   const SN = G.SN; const U = SN.util, M = SN.model, HI = SN.history; const E = U.esc;
-  const KEY = 'shinkoku-note.v1', SNAP = 'shinkoku-note.snapshots';
+  const KEY = SN.tool.key, SNAP = SN.tool.slug + '.snapshots'; const TN = SN.tool.name;
   let V = null, Y = null, P = null, TAB = 'home'; let preview = null, intake = null, guideKind = null, welcomeRole = null;
   let H = HI.create(60); let dirty = false; let lastFile = null; let fileHandle = null; let fileName = ''; let lastSnapAt = 0; let fileErr = '';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -49,8 +49,8 @@
   async function chooseFile() {
     if (!fsOK()) { toast('このブラウザでは自動でファイルに保存できません。「控えを保存」を使ってください'); return; }
     try {
-      const h = await G.showSaveFilePicker({ suggestedName: '申告ノート.json', types: [{ description: '申告ノート', accept: { 'application/json': ['.json'] } }] });
-      fileHandle = h; fileName = h.name || '申告ノート.json'; await idbSet('file', h).catch(() => {}); await writeFileHandle(); render(); toast('これからは「' + fileName + '」に自動で保存します');
+      const h = await G.showSaveFilePicker({ suggestedName: TN + '.json', types: [{ description: TN, accept: { 'application/json': ['.json'] } }] });
+      fileHandle = h; fileName = h.name || TN + '.json'; await idbSet('file', h).catch(() => {}); await writeFileHandle(); render(); toast('これからは「' + fileName + '」に自動で保存します');
     } catch (e) { if (e && e.name !== 'AbortError') toast('保存先を選べませんでした: ' + e.message); }
   }
   async function writeFileHandle() {
@@ -63,11 +63,11 @@
   }
   async function reconnectFile() { if (!fileHandle) return; try { if ((await fileHandle.requestPermission({ mode: 'readwrite' })) === 'granted') { fileErr = ''; await writeFileHandle(); toast('「' + fileName + '」につなぎ直しました'); } } catch (e) { toast(e.message); } }
   function stopFile() { fileHandle = null; fileName = ''; idbSet('file', null).catch(() => {}); render(); toast('ファイルへの自動保存をやめました'); }
-  function idb() { return new Promise((res, rej) => { if (!G.indexedDB) return rej(new Error('no idb')); const r = indexedDB.open('shinkoku-note', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+  function idb() { return new Promise((res, rej) => { if (!G.indexedDB) return rej(new Error('no idb')); const r = indexedDB.open(SN.tool.slug, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
   async function idbSet(k, v) { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
   async function idbGet(k) { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction('kv', 'readonly'); const q = tx.objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
   async function restoreHandle() { try { const h = await idbGet('file'); if (h && h.createWritable) { fileHandle = h; fileName = h.name; const p = h.queryPermission ? await h.queryPermission({ mode: 'readwrite' }) : 'granted'; if (p !== 'granted') fileErr = 'need'; updateTop(); } } catch (e) { /* 使えない環境 */ } }
-  function backup() { if (!V) return; dl('申告ノート_' + U.todayISO() + '.json', JSON.stringify(V, null, 1), 'application/json'); lastFile = new Date(); dirty = false; updateTop(); toast('控えを保存しました（ダウンロード）'); }
+  function backup() { if (!V) return; dl(TN + '_' + U.todayISO() + '.json', JSON.stringify(V, null, 1), 'application/json'); lastFile = new Date(); dirty = false; updateTop(); toast('控えを保存しました（ダウンロード）'); }
   function dl(name, data, mime) { const b = new Blob([data], { type: mime }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
   // 印刷用の別の画面（開けないときはファイルとして保存）
   function openDoc(html, name) { const b = new Blob([html], { type: 'text/html' }); const url = URL.createObjectURL(b); const w = G.open(url, '_blank'); if (!w) { dl(name, html, 'text/html'); toast('印刷用のファイルを保存しました。開いて印刷してください'); } else toast('印刷用の画面を開きました'); setTimeout(() => URL.revokeObjectURL(url), 60000); return !!w; }
@@ -102,7 +102,7 @@
     if (!V || !V.people.length) { w.innerHTML = ''; $('#tabs').innerHTML = ''; $('#tabs').style.display = 'none'; updateTop(); return; }
     const rs = SN.rules.get(Y);
     w.innerHTML = '<label class="row" style="margin:0"><span>だれの分</span><select id="sel-filer" aria-label="申告する人">' + peopleOptions(P) + '</select></label><label class="row" style="margin:0"><span>何年分</span><select id="sel-year" aria-label="年">' + yearsList().map((y) => '<option value="' + y + '"' + (y === Y ? ' selected' : '') + '>' + U.wareki(y) + '分（' + y + '）</option>').join('') + '</select></label>';
-    $('#ruleinfo').textContent = rs ? rs.label + '（確認日 ' + rs.verifiedOn + '）' : U.wareki(Y) + '分は未収録';
+    $('#ruleinfo').textContent = ' · 規則: ' + (rs ? rs.label + '（確認日 ' + rs.verifiedOn + '）' : U.wareki(Y) + '分は未収録');
     const tabs = SN.steps.visibleTabs(V, F(false)); const lab = Object.fromEntries(SN.steps.TABS);
     const nav = $('#tabs'); nav.style.display = ''; nav.innerHTML = tabs.map((t) => '<button data-tab="' + t + '"' + (t === TAB ? ' aria-current="page"' : '') + '>' + E(lab[t]) + '</button>').join('');
     updateTop();
@@ -111,12 +111,16 @@
   function render() {
     renderTop(); renderLock(); const m = $('#main');
     if (!V || !V.people.length) { m.innerHTML = SN.app.parts.welcome(); return; }
+    if (!SN.tools.hasTab(TAB)) TAB = 'home';
     const fn = SN.app.parts[TAB] || SN.app.parts.home;
     m.innerHTML = fn();
     if (locked()) $$('#main .yr input, #main .yr select, #main .yr textarea, #main .yr button:not([data-lockok])').forEach((el) => { el.disabled = true; });
     if (SN.app.after) SN.app.after();
   }
-  function setTab(t) { TAB = t; render(); G.scrollTo(0, 0); const h = $('#main h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  function setTab(t) {
+    const o = SN.tools.whereTab(t);
+    if (o) { ask('この画面は' + SN.tools.nm(o.id) + 'にあります', '<p>' + E(o.what) + 'は、別の道具' + E(SN.tools.nm(o.id)) + 'でします。このノートの中身はそのまま使えます（保存したファイルを' + E(SN.tools.nm(o.id)) + 'の「ファイルを開く」で開きます）。</p>', [{ label: '分かった', value: 'ok' }]); return; }
+    TAB = t; render(); G.scrollTo(0, 0); const h = $('#main h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   // ---- 小さな確認画面（3つ以上の選び方があるとき・まとめて消すとき）
   function ask(title, bodyHTML, buttons) {
     return new Promise((resolve) => {
@@ -130,6 +134,7 @@
   SN.app = {
     E, $, $$, toast, save, saveNow, dl, F, nameOf, short, srcLinks, ruleBox, lvl, peopleOptions, render, setTab, defaultYear, KEY, SNAP, T, rowAttrs, opsBtn, ask, openDoc,
     mutate, undo, redo, replaceAll, snapshot, snapshots, backup, chooseFile, reconnectFile, stopFile, restoreHandle, fsOK, locked, updateTop,
+    kcFlag: () => SN.tool.id === 'iryouhi' ? 'kcMedDone' : 'guidePrinted',
     state: () => ({ V, Y, P, TAB }), isDirty: () => dirty, fileInfo: () => ({ handle: !!fileHandle, name: fileName, lastFile, err: fileErr }),
     set: (o) => { if ('V' in o) V = o.V; if ('Y' in o) Y = o.Y; if ('P' in o) P = o.P; if ('preview' in o) preview = o.preview; if ('intake' in o) intake = o.intake; if ('guideKind' in o) guideKind = o.guideKind; if ('welcomeRole' in o) welcomeRole = o.welcomeRole; if ('TAB' in o) TAB = o.TAB; },
     getPreview: () => preview, getIntake: () => intake, getGuideKind: () => guideKind, getWelcomeRole: () => welcomeRole,

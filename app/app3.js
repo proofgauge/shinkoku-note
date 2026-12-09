@@ -67,8 +67,10 @@
     const d = SN.flow.decide(Y, a);
     let h = '<h2>' + T('nencho') + 'で済む？ 確定申告が要る？（' + U.wareki(Y) + '分）</h2><div class="yr"><div class="card"><h3>収入</h3><div class="row">' + ra('salary', '給与だけ（勤め先で年末調整）') + ra('pension', '年金だけ') + ra('both', '給与と年金の両方') + ra('none', 'どちらもない') + '</div>' +
       '<div class="grid"><label><span class="l">年金の収入（はがきの支払金額の合計）</span><input data-fln="pensionIncome" class="short" inputmode="numeric" value="' + (a.pensionIncome == null ? '' : a.pensionIncome) + '"></label><label><span class="l">年金以外の所得</span><input data-fln="otherIncome" class="short" inputmode="numeric" value="' + (a.otherIncome == null ? '' : a.otherIncome) + '"></label></div>' +
-      '<h3>あてはまる物</h3><div>' + cb('iryou', '医療費控除を受けたい') + cb('hoken', '生命保険料・地震保険料の控除') + cb('fuyou', '扶養している家族・配偶者がいる') + cb('other20', '給与・年金のほかに20万円を超える所得がある') + '</div><div class="grid"><label><span class="l">ふるさと納税をした団体の数</span><input data-fln="furusato" class="short" inputmode="numeric" value="' + (a.furusato || 0) + '"></label><label><span class="l">住宅ローン控除</span><select data-fls="housing"><option value=""' + (!a.housing ? ' selected' : '') + '>なし</option><option value="first"' + (a.housing === 'first' ? ' selected' : '') + '>1年目</option><option value="later"' + (a.housing === 'later' ? ' selected' : '') + '>2年目以降</option></select></label></div></div>';
+      '<h3>あてはまる物</h3><div>' + cb('iryou', '医療費控除を受けたい') + cb('hoken', '生命保険・地震保険の保険料を払った') + cb('fuyou', '扶養している家族・配偶者がいる') + cb('other20', '給与・年金のほかに20万円を超える所得がある') + '</div><div class="grid"><label><span class="l">ふるさと納税をした団体の数</span><input data-fln="furusato" class="short" inputmode="numeric" value="' + (a.furusato || 0) + '"></label><label><span class="l">住宅ローン控除</span><select data-fls="housing"><option value=""' + (!a.housing ? ' selected' : '') + '>なし</option><option value="first"' + (a.housing === 'first' ? ' selected' : '') + '>1年目</option><option value="later"' + (a.housing === 'later' ? ' selected' : '') + '>2年目以降</option></select></label></div></div>';
     h += '<div class="card hi big" id="flowres"><h3>結果: ' + E(d.verdict) + '</h3>' + (d.reasons || []).map((r) => '<p>' + E(r) + '</p>').join('') + (d.text ? '<p class="warn">' + E(d.text) + '</p>' : '') + '<table><tr><th>項目</th><th>どこで</th><th>説明</th></tr>' + (d.items || []).map((i) => '<tr><td>' + E(i.label) + '</td><td><b>' + E(i.routeLabel) + '</b></td><td>' + E(i.text) + A.srcLinks(i.sources) + '</td></tr>').join('') + '</table>' + A.srcLinks(d.sources) + '</div></div>';
+    const needK = /確定申告/.test(d.verdict || '') || (d.items || []).some((i) => /確定申告/.test(i.routeLabel || ''));
+    if (SN.tool.id === 'nenmatsu' && needK) h += '<div class="card" id="flow-next"><h3>確定申告をするときは</h3><p>このノートで保存したファイルは、ほかの道具でもそのまま開けます。</p><ul class="steps"><li>医療費控除を受けるとき: ' + E(SN.tools.nm('iryouhi')) + '（領収書をまとめて、国の様式に書き出す）</li><li>年金・個人事業などで確定申告をするとき: ' + E(SN.tools.nm('shinkoku')) + '（書類の置き場所・作成コーナーの入力順）</li></ul><p class="muted">申告書は、国税庁の「確定申告書等作成コーナー」で作ります。</p></div>';
     return h;
   }
   function kc() {
@@ -79,7 +81,7 @@
   function forms() {
     const { V, Y, P } = S(); const rs = SN.rules.get(Y) || SN.rules.get(SN.rules.years().slice(-1)[0]);
     let h = '<h2>国の様式</h2><p>国税庁の様式のうち、このノートの数字を<b>あらかじめ入れて</b>出せる物と、国税庁のページから取ってくる物です。</p>';
-    for (const fm of rs.forms) {
+    for (const fm of rs.forms.filter((x) => SN.tools.hasForm(x.id))) {
       const src = SN.rules.source(Y, fm.source);
       h += '<div class="card"><h3>' + E(fm.name) + ' <span class="badge b-ok">国税庁の様式</span>' + (fm.kind === 'bundled' ? ' <span class="badge b-mut">数字を入れて出せます</span>' : ' <span class="badge b-mut">国税庁のページから</span>') + '</h3>';
       if (fm.id === 'iryou-shukei') h += '<button class="btn" data-act="xlsx" data-lockok>医療費を入れて作る（Excel）</button><div id="xlsx-msg"></div>';
@@ -87,14 +89,14 @@
       if (fm.id === 'shushi') h += '<button class="btn sec" data-act="shushimemo" data-lockok>このノートの転記メモを開く</button>';
       h += '<p class="muted">' + E(fm.why) + '</p>' + (fm.kind === 'bundled' ? '<p class="src">出典：国税庁ホームページ（' + E(src.url) + '）を加工して作成。国税庁が作った物ではありません。</p>' : '<p class="src">国税庁のページ: <a href="' + E(src.url) + '" target="_blank" rel="noopener noreferrer">' + E(src.title) + '</a></p>') + '</div>';
     }
-    h += '<div class="card"><h3>このノートが作る物 <span class="badge b-mut">国税庁の様式ではありません</span></h3><ul class="steps"><li><a href="#" data-tab-go="kc">作成コーナーの入力順ガイド</a></li><li>収支内訳書の転記メモ（売上・経費を入れたとき）</li><li><a href="#" data-tab-go="guides">手順書・親に渡す準備メモ</a></li></ul>' + A.srcLinks([SN.rules.source(Y, 'NTA-COPY')]) + '</div>';
+    h += '<div class="card"><h3>このノートが作る物 <span class="badge b-mut">国税庁の様式ではありません</span></h3><ul class="steps"><li><a href="#" data-tab-go="kc">作成コーナーの入力順ガイド</a></li>' + (SN.tool.id === 'shinkoku' ? '<li>収支内訳書の転記メモ（売上・経費を入れたとき）</li>' : '') + '<li><a href="#" data-tab-go="guides">手順書・親に渡す準備メモ</a></li></ul>' + A.srcLinks([SN.rules.source(Y, 'NTA-COPY')]) + '</div>';
     return h;
   }
   function guides() {
     const { V, Y, P } = S(); const k = A.getGuideKind() || (V.settings.role === 'helper' ? 'helper' : 'pensioner');
     const g0 = 0; const g = k === 'helper' ? SN.guides.helper(V, Y, P) : k === 'memo' ? null : SN.guides.pensioner(V, Y, P);
     const body = k === 'memo' ? SN.guides.memoHTML(SN.guides.prepMemo(V, Y, P)) : SN.guides.toHTML(g, SN.app5 ? SN.app5.modeOf() : 'long');
-    return '<div class="noprint"><h2>手順書（印刷して手元に）</h2><div class="row"><label><input type="radio" name="gk" value="pensioner"' + (k === 'pensioner' ? ' checked' : '') + '>本人用（年金をもらっている人）</label><label><input type="radio" name="gk" value="helper"' + (k === 'helper' ? ' checked' : '') + '>手伝う人用（子ども・家族）</label><label><input type="radio" name="gk" value="memo"' + (k === 'memo' ? ' checked' : '') + '>親に渡す準備メモ</label></div>' + (SN.app5 ? SN.app5.modeBarHTML() : '') + '<p><button class="btn" data-act="print">印刷する</button></p></div><div class="card" id="guide">' + body + '</div>';
+    return '<div class="noprint"><h2>手順書（印刷して手元に）</h2><div class="row"><label><input type="radio" name="gk" value="pensioner"' + (k === 'pensioner' ? ' checked' : '') + '>本人用（' + (SN.tool.id === 'iryouhi' ? '医療費をまとめる本人' : '年金をもらっている人') + '）</label><label><input type="radio" name="gk" value="helper"' + (k === 'helper' ? ' checked' : '') + '>手伝う人用（子ども・家族）</label><label><input type="radio" name="gk" value="memo"' + (k === 'memo' ? ' checked' : '') + '>親に渡す準備メモ</label></div>' + (SN.app5 ? SN.app5.modeBarHTML() : '') + '<p><button class="btn" data-act="print">印刷する</button></p></div><div class="card" id="guide">' + body + '</div>';
   }
   function result() {
     const { V, Y, P } = S(); const f = A.F(true); const r = f.result;
@@ -107,7 +109,10 @@
     const rel = { self: '本人', spouse: '配偶者', parent: '親', child: '子', other: 'その他' };
     const cb = (k, l) => '<label><input type="checkbox" data-prof="' + k + '"' + (f.profile[k] ? ' checked' : '') + '>' + l + '</label>';
     let h = '<h2>設定</h2>';
-    h += '<div class="card"><h3>使う人</h3><div class="row" role="radiogroup" aria-label="使う人">' + Object.entries(SN.steps.ROLE_LABEL).map(([k, l]) => '<label><input type="radio" name="role" value="' + k + '"' + (st.role === k ? ' checked' : '') + '>' + E(l) + '</label>').join('') + '</div><p class="muted">これに合わせて、上の画面の数を減らしています。</p><label><input type="checkbox" id="showall"' + (st.showAll ? ' checked' : '') + '>すべての画面を出す</label>' +
+    const roleBox = '<div class="row" role="radiogroup" aria-label="使う人">' + Object.entries(SN.steps.ROLE_LABEL).map(([k, l]) => '<label><input type="radio" name="role" value="' + k + '"' + (st.role === k ? ' checked' : '') + '>' + E(l) + '</label>').join('') + '</div>';
+    // 医療費ノートは立場（自分の分／手伝う）だけ。年末調整ノートは選ぶ物が無いので出さない
+    if (SN.tool.id === 'iryouhi') h += '<div class="card"><h3>使う人</h3>' + roleBox + '</div>';
+    if (SN.tool.id === 'shinkoku') h += '<div class="card"><h3>使う人</h3>' + roleBox + '<p class="muted">これに合わせて、上の画面の数を減らしています。</p><label><input type="checkbox" id="showall"' + (st.showAll ? ' checked' : '') + '>すべての画面を出す</label>' +
       '<h3>' + E(A.nameOf(P)) + 'さんの ' + U.wareki(Y) + '分にあてはまる物</h3><div class="row">' + cb('pension', '年金をもらっている') + cb('salary', '給与をもらっている') + cb('business', '個人事業をしている') + cb('medical', '医療費控除を受けたい') + cb('hasMyna', 'マイナンバーカードを持っている') + '</div></div>';
     h += '<div class="card" id="masking"><h3>番号を伏せる</h3><p class="muted">入れた文字の中に番号らしきものがあると、ここで選んだとおりに ＊ で伏せます。</p>' + G2.TYPES.map((t) => '<label><span class="l">' + E(G2.TYPE_LABEL[t]) + '</span><span class="muted">' + E(G2.TYPE_HELP[t]) + '</span><br><select data-mask-type="' + t + '" style="max-width:20rem">' + G2.MODES.map((m) => '<option value="' + m + '"' + (st.mask[t] === m ? ' selected' : '') + '>' + E(G2.MODE_LABEL[m]) + (G2.DEFAULTS[t] === m ? '（はじめの設定）' : '') + '</option>').join('') + '</select></label>').join('') + '<p class="muted">短い番号（暗証番号など）は、下を残す設定でも半分以上を伏せます。伏せた文字は元に戻せません（すぐなら「戻る」で戻せます）。</p><button class="btn sec small" data-act="remask">いま入っている物にも当てはめる</button></div>';
     h += '<div class="card"><h3>見やすさ</h3><label><input type="checkbox" id="bigtext"' + (st.bigText ? ' checked' : '') + '>文字を大きくする</label></div>';

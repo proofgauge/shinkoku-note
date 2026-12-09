@@ -258,6 +258,7 @@
     ['ワンストップ特例', 'ふるさと納税で確定申告をしなくてよい仕組み（5団体まで）。確定申告をすると使えない。', 'NTA-1155']
   ];
 
+  function yougo() { return YOUGO.filter(([w]) => SN.tools.hasTerm(w)); }
   // ---- 期限カレンダー（その人に関係する物）
   function calendar(v, year, filerId, today) {
     const c = SN.checklist.items(v, year, filerId, today); if (c.missing) return c;
@@ -269,10 +270,16 @@
     const c = ctx(v, year, filerId); const role = c.role;
     const all = CH.map((x) => x.id === 'kc-pension' ? Object.assign({}, x, { secs: kcPensionSecs(year) }) : x);
     const extra = [{ id: 'yougo', t: '用語集', roles: null, special: 'yougo' }, { id: 'karenda', t: '期限カレンダー', roles: null, special: 'karenda' }];
-    const list = all.concat(extra).filter((x) => x.id !== 'yomikata');
+    const list = all.concat(extra).filter((x) => x.id !== 'yomikata' && SN.tools.hasChapter(x.id));
+    if (SN.tool.id !== 'shinkoku') return { mine: list, others: [], yomikata: yomikata(all.find((x) => x.id === 'yomikata')) };
     const mine = list.filter((x) => !x.roles || x.roles.includes(role) || (role === 'employee' && x.id === 'nencho') || (c.f.profile.salary && x.id === 'nencho') || (c.f.business && x.id === 'jigyou') || (c.f.profile.pension && x.id === 'kc-pension'));
     const others = list.filter((x) => !mine.includes(x));
-    return { mine, others, yomikata: all.find((x) => x.id === 'yomikata') };
+    return { mine, others, yomikata: yomikata(all.find((x) => x.id === 'yomikata')) };
+  }
+  // この画面の読み方: この道具にある画面だけ。題は、この道具での画面の名前にする
+  function yomikata(y) {
+    const lab = Object.fromEntries(SN.steps.TABS);
+    return Object.assign({}, y, { secs: y.secs.filter((s) => SN.tools.hasTab(s.tab)).map((s) => Object.assign({}, s, { t: '「' + lab[s.tab] + '」の画面' })) });
   }
   function kcPensionSecs(year) {
     const rs = SN.rules.get(year) || SN.rules.get(SN.rules.years().slice(-1)[0]); const g = rs.kcGuide;
@@ -292,7 +299,7 @@
     for (const x of chs) for (const s of x.secs || []) if (s.id === id) return { ch: x, sec: s };
     return null;
   }
-  function forTab(tab) { const y = CH[0].secs.find((s) => s.tab === tab); return y ? y.id : 'y-home'; }
+  function forTab(tab) { const y = CH[0].secs.find((s) => s.tab === tab && SN.tools.hasTab(s.tab)); return y ? y.id : 'y-home'; }
 
   // ---- 文字にする
   const E = (s) => SN.util.esc(s);
@@ -333,7 +340,7 @@
     if (x.basis) h += '<p class="tb-basis">' + E(x.basis) + '</p>';
     if (x.special === 'yougo') {
       const q = (opt.query || '').trim();
-      const rows = YOUGO.filter(([w, d]) => !q || w.includes(q) || d.includes(q));
+      const rows = yougo().filter(([w, d]) => !q || w.includes(q) || d.includes(q));
       if (q) h += '<p class="noprint">「' + E(q) + '」でしぼっています。 <button type="button" class="btn sec small" data-act="tbclear">全部出す</button></p>';
       h += '<dl class="tb-yougo">' + rows.map(([w, d, s]) => '<dt>' + E(w) + '</dt><dd>' + E(d) + (mode === 'long' ? srcHTML(year, [s]) : '') + '</dd>').join('') + '</dl>';
       if (mode !== 'long') h += srcHTML(year, Array.from(new Set(rows.map((r) => r[2]))));
@@ -360,7 +367,7 @@
         if (words.every((w) => text.includes(w))) { const line = text.split('\n').find((l) => l.includes(words[0])) || s.t; out.push({ ch: x.id, chTitle: x.t, sec: s.id, title: s.t, snippet: line.slice(0, 80) }); }
       }
     }
-    for (const [w, d] of YOUGO) if (words.every((k) => (w + d).includes(k))) out.push({ ch: 'yougo', chTitle: '用語集', sec: null, title: w, snippet: d });
+    for (const [w, d] of yougo()) if (words.every((k) => (w + d).includes(k))) out.push({ ch: 'yougo', chTitle: '用語集', sec: null, title: w, snippet: d });
     return out;
   }
   // ---- 年末調整: 質問 → 出す申告書・そろえる証明書
@@ -393,5 +400,5 @@
     return { forms, certs };
   }
 
-  SN.tebiki = { CH, YOUGO, NQ, ctx, chapters, chapterHTML, secHTML, search, find, forTab, calendar, nenchoPlan, kisoBySalary, kisoByIncome, srcList };
+  SN.tebiki = { yougo, CH, YOUGO, NQ, ctx, chapters, chapterHTML, secHTML, search, find, forTab, calendar, nenchoPlan, kisoBySalary, kisoByIncome, srcList };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

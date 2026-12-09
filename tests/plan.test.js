@@ -35,22 +35,40 @@ test('年末調整か確定申告か', () => {
 });
 test('手順書: 本人用・手伝う人用・準備メモ。番号を書かせない', () => {
   const v = SN.demo.build(); const P = v.settings.filer;
-  const g1 = SN.guides.pensioner(v, 2026, P), g2 = SN.guides.helper(v, 2026, P), m = SN.guides.prepMemo(v, 2026, P);
-  assert.ok(g1.steps.length >= 8); assert.ok(g2.steps.length >= 6); assert.match(g1.title, /試験 梅子/);
+  // 申告ノート: 医療費の段は医療費ノートへの案内1つ
+  const s1 = SN.guides.pensioner(v, 2026, P); assert.ok(s1.steps.some((s) => s.k === 'med-pointer' && /医療費ノート/.test(s.text))); assert.ok(s1.steps.some((s) => s.k === 'pen-slip')); assert.ok(s1.steps.some((s) => /居間の棚/.test(s.text)), '置き場所が手順書に出る');
+  assert.ok(!s1.steps.some((s) => s.k === 'export'));
+  const m = SN.guides.prepMemo(v, 2026, P);
+  SN.useTool('iryouhi');
+  try {
+  const g1 = SN.guides.pensioner(v, 2026, P), g2 = SN.guides.helper(v, 2026, P);
+  assert.ok(!g1.steps.some((s) => s.k === 'pen-slip'), '医療費ノートの手順書に年金の段は無い'); assert.match(g1.title, /医療費控除/);
+  assert.ok(g1.steps.length >= 7); assert.ok(g2.steps.length >= 6); assert.match(g1.title, /試験 梅子/);
   assert.ok(g1.steps.some((s) => /2027年2月16日〜2027年3月15日/.test(s.when)));
-  assert.ok(g1.steps.some((s) => /居間の棚/.test(s.text)), '置き場所が手順書に出る');
   assert.ok(g1.steps.some((s) => s.level === '要確認' && /作成コーナー/.test(s.text)));
   assert.ok(g2.steps.some((s) => /暗証番号は本人が入力/.test(s.text)));
   for (const s of g1.steps.concat(g2.steps)) s.sources.forEach((x) => assert.match(x.url, /^https:/));
   assert.ok(m.items.length >= 3); assert.match(m.footer, /暗証番号/);
   const html = SN.guides.toHTML(g1); assert.ok(!/<script/i.test(html));
+  } finally { SN.useTool('shinkoku'); }
 });
 test('ビルドした HTML: 通信の記述なし・CSP・規則とひな形を埋め込み', () => {
   const fs = require('fs'), path = require('path'), cp = require('child_process');
-  cp.execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build.js')]);
-  const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'shinkoku-note.html'), 'utf8');
-  assert.match(html, /connect-src 'none'/); assert.match(html, /default-src 'none'/);
-  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon/.test(html));
-  assert.ok(html.includes('SN.rules.register(')); assert.ok(html.includes('SN.template = '));
-  assert.ok(!/<script[^>]+src=/i.test(html));
+  const os = require('os');
+  const build = (tool) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'build-' + tool + '-'));
+    fs.writeFileSync(path.join(dir, 'tool.json'), JSON.stringify({ tool })); fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ version: '9.9.9' }));
+    cp.execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build.js')], { env: Object.assign({}, process.env, { NOTE_ROOT: dir }) });
+    return fs.readFileSync(path.join(dir, 'site', SN.TOOLS[tool].slug + '.html'), 'utf8');
+  };
+  for (const tool of ['shinkoku', 'iryouhi', 'nenmatsu']) {
+    const html = build(tool);
+    assert.match(html, /connect-src 'none'/); assert.match(html, /default-src 'none'/);
+    assert.ok(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon/.test(html));
+    assert.ok(html.includes('SN.rules.register(')); assert.ok(!/<script[^>]+src=/i.test(html));
+    assert.match(html, new RegExp('<title>' + SN.TOOLS[tool].name)); assert.match(html, /v9\.9\.9/);
+    // 国税庁の様式（加工物）は医療費ノートにだけ入れる
+    assert.equal(html.includes('SN.template = '), tool === 'iryouhi', tool + ' の様式');
+    assert.equal(html.includes('data:image/jpeg;base64'), tool === 'iryouhi', tool + ' の明細書の画像');
+  }
 });

@@ -64,7 +64,7 @@
     h += '<h3>3. そろえる証明書</h3>' + (plan.certs.length ? '<ul class="ncerts">' + plan.certs.map((x) => '<li>□ ' + E(x) + '</li>').join('') + '</ul>' : '<p>今の答えでは、添える証明書はありません。</p>');
     h += '<p class="muted">締め切りは勤務先が決めます。勤務先の案内を確かめてください。</p>';
     h += '<div class="row noprint"><button class="btn" data-act="print" data-lockok>この一覧を印刷する</button>' + (n.done ? '<span class="badge b-ok">勤務先に出しました</span><button class="btn sec" data-act="tbnenchodone">「出した」を取り消す</button>' : '<button class="btn" data-act="tbnenchodone">勤務先に出した</button>') + '</div></div>';
-    h += '<div class="card noprint"><h3>年末調整で済まない人</h3><p>医療費控除・ふるさと納税（6団体以上など）・住宅ローン控除の1年目は、年末調整ではできず確定申告です。</p><div class="row"><button class="btn sec" data-act="tbhowsec" data-sec="nc-not">くわしく見る</button>' + (SN.steps.visibleTabs(V, f).includes('flow') ? '<button class="btn sec" data-tab="flow">「年末調整で済む？」で確かめる</button>' : '') + '</div></div>';
+    h += '<div class="card noprint"><h3>年末調整で済まない人</h3><p>医療費控除・ふるさと納税（6団体以上など）・住宅ローン控除の1年目は、年末調整ではできず確定申告です。</p>' + (SN.tool.id === 'nenmatsu' ? '<p>確定申告の準備は' + E(SN.tools.nm('shinkoku')) + '、医療費の集計は' + E(SN.tools.nm('iryouhi')) + '（どちらも別の道具）でできます。</p>' : '') + '<div class="row"><button class="btn sec" data-act="tbhowsec" data-sec="nc-not">くわしく見る</button>' + (SN.steps.visibleTabs(V, f).includes('flow') ? '<button class="btn sec" data-tab="flow">「' + E(Object.fromEntries(SN.steps.TABS).flow) + '」で確かめる</button>' : '') + '</div></div>';
     h += '<div class="card noprint"><h3>令和8年分で変わった点</h3><p>基礎控除が上がり（合計所得489万円以下は104万円）、扶養に入れられる家族の所得の条件が62万円以下（給与だけなら年収136万円以下）になりました。</p><button class="btn sec" data-act="tbhowsec" data-sec="nc-changes">くわしく見る</button></div>';
     return h + '</div>';
   }
@@ -72,11 +72,14 @@
   function kc() {
     const { V, Y, P } = S(); const f = A.F(true); const role = V.settings.role; const m = modeOf();
     const list = [];
-    if (role === 'pension' || role === 'helper' || f.profile.pension) list.push(['kc-pension', '年金']);
-    if (role === 'business' || f.profile.business || f.business) list.push(['kc-business', '個人事業']);
-    list.push(['kc-medical', '医療費控除']);
+    if (SN.tool.id === 'iryouhi') list.push(['kc-medical', '医療費控除']);
+    else {
+      if (role === 'pension' || role === 'helper' || f.profile.pension) list.push(['kc-pension', '年金']);
+      if (role === 'business' || f.profile.business || f.business) list.push(['kc-business', '個人事業']);
+      if (!list.length) list.push(['kc-pension', '年金']);
+    }
     if (!tb.kcCh || !list.some((x) => x[0] === tb.kcCh)) tb.kcCh = list[0][0];
-    let h = '<h2>' + A.T('kc') + 'の入力</h2><div class="noprint"><p>国の作成コーナーで、<b>どの画面で、何を押して、どの数字を入れるか</b>を順番に並べました。印刷して、横に置きながら進めてください。</p><div class="row"><button class="btn" data-act="printkc" data-lockok>印刷する</button>' + (f.guidePrinted ? '<span class="badge b-ok">印刷済み</span>' : '<button class="btn sec" data-act="kcdone" data-lockok>画面で見るので済みにする</button>') + '</div>' + modeBar();
+    let h = '<h2>' + A.T('kc') + 'の入力</h2><div class="noprint"><p>国の作成コーナーで、<b>どの画面で、何を押して、どの数字を入れるか</b>を順番に並べました。印刷して、横に置きながら進めてください。</p><div class="row"><button class="btn" data-act="printkc" data-lockok>印刷する</button>' + (f[A.kcFlag()] ? '<span class="badge b-ok">印刷済み</span>' : '<button class="btn sec" data-act="kcdone" data-lockok>画面で見るので済みにする</button>') + '</div>' + modeBar();
     if (list.length > 1) h += '<div class="row" role="group" aria-label="どの手順">' + list.map(([id, l]) => '<button type="button" class="btn ' + (id === tb.kcCh ? '' : 'sec') + '" data-act="tbkc" data-ch="' + id + '" aria-pressed="' + (id === tb.kcCh) + '">' + E(l) + '</button>').join('') + '</div>';
     h += '</div>';
     h += '<div id="guide" class="card">' + TB.chapterHTML(V, Y, P, tb.kcCh, m) + '</div>';

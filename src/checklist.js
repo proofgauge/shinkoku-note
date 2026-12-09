@@ -10,6 +10,7 @@
     const out = [];
     for (const d of rs.dates) {
       if (!d.for.some((k) => fl[k])) continue;
+      if (SN.tools && !SN.tools.hasDate(d.id)) continue;
       const doc = d.docKind ? docs.find((x) => x.kind === d.docKind) : null;
       let status;
       if (doc && doc.received) status = 'done';
@@ -37,12 +38,12 @@
   function nextDay(iso) { const [y, m, d] = iso.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, d + 1)); return t.getUTCFullYear() + SN.util.pad(t.getUTCMonth() + 1) + SN.util.pad(t.getUTCDate()); }
   function ics(list, year, who) {
     const rs = SN.rules.get(year); const stamp = ymd((rs && rs.verifiedOn) || '2026-12-09') + 'T000000Z';
-    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//shinkoku-note//v0.1//JA', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc('申告ノート ' + SN.util.wareki(year) + '分' + (who ? '（' + who + '）' : ''))];
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + (SN.tool ? SN.tool.slug : 'shinkoku-note') + '//JA', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc((SN.tool ? SN.tool.name : '申告ノート') + ' ' + SN.util.wareki(year) + '分' + (who ? '（' + who + '）' : ''))];
     let n = 0;
     for (const it of list) {
       if (!it.date || it.status === 'done') continue; n++;
       const desc = [it.kind === '公式' ? '国税庁などが公表している日付です。' : 'めやすの日付です（' + it.kind + '）。', it.note, it.source ? '出典: ' + it.source.title + ' ' + it.source.url : ''].filter(Boolean).join('\n');
-      L.push('BEGIN:VEVENT', 'UID:' + it.id + '-' + year + '@shinkoku-note.invalid', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(it.date), 'DTEND;VALUE=DATE:' + nextDay(it.dateEnd || it.date), 'SUMMARY:' + icsEsc((it.kind === '公式' ? '' : '［' + it.kind + '］') + it.title), 'DESCRIPTION:' + icsEsc(desc), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P1D', 'DESCRIPTION:' + icsEsc(it.title), 'END:VALARM', 'END:VEVENT');
+      L.push('BEGIN:VEVENT', 'UID:' + it.id + '-' + year + '@' + (SN.tool ? SN.tool.slug : 'shinkoku-note') + '.invalid', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(it.date), 'DTEND;VALUE=DATE:' + nextDay(it.dateEnd || it.date), 'SUMMARY:' + icsEsc((it.kind === '公式' ? '' : '［' + it.kind + '］') + it.title), 'DESCRIPTION:' + icsEsc(desc), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P1D', 'DESCRIPTION:' + icsEsc(it.title), 'END:VALARM', 'END:VEVENT');
     }
     L.push('END:VCALENDAR');
     return { text: L.map(fold).join('\r\n') + '\r\n', count: n };

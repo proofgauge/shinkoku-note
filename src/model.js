@@ -9,10 +9,10 @@
   const MODES = ['train', 'bus', 'taxi', 'other'];
   const MODE_LABEL = { train: '電車', bus: 'バス', taxi: 'タクシー', other: 'その他の公共交通機関' };
   function newVault() {
-    return { app: 'shinkoku-note', schemaVersion: SCHEMA, id: U().uid('v'), people: [], filings: {}, payees: [], trash: [], settings: defaultSettings() };
+    return { app: 'shinkoku-note', schemaVersion: SCHEMA, id: U().uid('v'), madeBy: SN.tool ? SN.tool.id : 'shinkoku', people: [], filings: {}, payees: [], trash: [], settings: Object.assign(defaultSettings(), { split04: true }) };
   }
   // 使う人の立場（最初の質問）: pension 年金をもらっている / employee 会社員 / business 個人事業 / helper 親の分を手伝う
-  const ROLES = ['pension', 'employee', 'business', 'helper'];
+  const ROLES = ['pension', 'employee', 'business', 'helper', 'self'];
   function defaultSettings() { return { year: null, filer: null, role: null, mask: Object.assign({}, SN.guard.DEFAULTS), bigText: false, showAll: false, warnedShared: false, guideDetail: 'short' }; }
   function blankFiling() {
     return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, sogoManual: false, nencho: null, salaryIncome: null, otherIncome: null, medical: [], transport: [], selfmed: [], selfmedEffort: { kinds: [], issuer: '' }, pension: [], socialIns: [], documents: [], business: null, result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '', locked: false, guidePrinted: false };
@@ -138,6 +138,10 @@
       const src = Object.assign(blankFiling(), other.filings[y][fid]); const to = idMap[fid] || fid; const dst = filing(v, +y, to, true);
       for (const k of Object.keys(LISTS)) for (const it of src[k] || []) if (!dst[k].some((d) => d.id === it.id)) { dst[k].push(fix(it)); added++; }
       if (!dst.business && src.business) dst.business = src.business;
+      if (!dst.nencho && src.nencho) dst.nencho = src.nencho;
+      if (!dst.flowAnswers && src.flowAnswers) dst.flowAnswers = src.flowAnswers;
+      if (src.noMedical && !dst.medical.length) dst.noMedical = true;
+      for (const k of ['medExported', 'kcMedDone', 'medGuidePrinted', 'guidePrinted']) if (src[k]) dst[k] = true;
       if (!dst.result.filedOn && src.result && src.result.filedOn) dst.result = src.result;
     }
     for (const p of other.payees || []) rememberPayee(v, p);
@@ -153,7 +157,7 @@
   // 読み込んだ JSON を確かめる（形と、番号が混ざっていないか）
   function validate(v) {
     const errs = [];
-    if (!v || v.app !== 'shinkoku-note') errs.push('申告ノートのファイルではありません');
+    if (!v || v.app !== 'shinkoku-note') errs.push('申告ノート・医療費ノート・年末調整ノートのファイルではありません');
     else {
       if (typeof v.schemaVersion !== 'number' || v.schemaVersion > SCHEMA) errs.push('新しい版で作られたファイルです（schemaVersion ' + v.schemaVersion + '）');
       if (!Array.isArray(v.people)) errs.push('people がありません');
@@ -171,6 +175,37 @@
     useMask(v.settings.mask);
     return v;
   }
+  // 医療費ノートのファイルから、その年の医療費（領収書・交通費・市販薬）を、いまの人の分として入れ替える（申告ノート用）
+  function importMedical(v, other, year, filerId) {
+    const fs = (other && other.filings && other.filings[String(year)]) || {};
+    let best = null, bestN = -1;
+    for (const [fid, f0] of Object.entries(fs)) { const f = Object.assign(blankFiling(), f0); const n = f.medical.length + f.transport.length + f.selfmed.length; if (n > bestN || (n === bestN && f.noMedical)) { best = [fid, f]; bestN = n; } }
+    if (!best || (bestN <= 0 && !best[1].noMedical)) return { count: 0, year, none: true };
+    const [ofid, of] = best; const idMap = { [ofid]: filerId };
+    for (const p of other.people || []) { if (idMap[p.id]) continue; const same = v.people.find((q) => (p.name && q.name === p.name) || (!p.name && q.label === p.label)); if (same) idMap[p.id] = same.id; }
+    const used = new Set(); for (const k of ['medical', 'transport', 'selfmed']) for (const it of of[k]) if (it.patient) used.add(it.patient);
+    let addedPeople = 0;
+    for (const p of other.people || []) if (!idMap[p.id] && used.has(p.id)) { const np = Object.assign({}, p, { id: U().uid('p'), relation: p.relation === 'self' ? 'other' : p.relation }); v.people.push(np); idMap[p.id] = np.id; addedPeople++; }
+    const fix = (x) => { const c = JSON.parse(JSON.stringify(x)); for (const k of ['patient', 'owner']) if (c[k] && idMap[c[k]]) c[k] = idMap[c[k]]; return c; };
+    const dst = filing(v, year, filerId, true);
+    dst.medical = of.medical.map(fix); dst.transport = of.transport.map(fix); dst.selfmed = of.selfmed.map(fix);
+    if (of.selfmedEffort) dst.selfmedEffort = JSON.parse(JSON.stringify(of.selfmedEffort));
+    dst.noMedical = bestN <= 0 && !!of.noMedical;
+    if (of.sogo != null && of.sogoManual && !dst.sogoManual) { dst.sogo = of.sogo; dst.sogoManual = true; }
+    for (const p of other.payees || []) rememberPayee(v, p);
+    const from = (other.people || []).find((p) => p.id === ofid);
+    return { count: bestN, year, fromLabel: from ? (from.name || from.label) : '', addedPeople, noMedical: dst.noMedical };
+  }
+  // ほかの道具で扱う記録が、このファイルにどれだけあるか（v0.3 のファイルを開いたときの案内に使う）
+  function contents(v) {
+    const o = { medical: 0, nencho: false, pension: false, business: false, years: [] };
+    for (const y of Object.keys(v.filings || {})) for (const k of Object.keys(v.filings[y])) {
+      const f = v.filings[y][k]; const n = (f.medical || []).length + (f.transport || []).length + (f.selfmed || []).length;
+      o.medical += n; if (f.nencho && (f.nencho.done || Object.values(f.nencho.answers || {}).some(Boolean))) o.nencho = true;
+      if ((f.pension || []).some((x) => x.paid != null)) o.pension = true; if (f.business && ((f.business.income || []).length || (f.business.expenses || []).length)) o.business = true;
+    }
+    return o;
+  }
   function payeeList(v) { return (v.payees || []).slice(); }
-  SN.model = { ROLES, LISTS, getList, defaultSettings, useMask, softDelete, restore, describe, duplicate, selfmedRecord, businessBlock, merge, SCHEMA, CATS, CAT_LABEL, MODES, MODE_LABEL, SOCINS, newVault, blankFiling, addPerson, person, filing, carryOver, fareTotal, normCats, medicalRecord, transportRecord, addMedical, addTransport, remove, pensionRecord, socInsRecord, docRecord, validate, load, payeeList, rememberPayee, checkStr };
+  SN.model = { importMedical, contents, ROLES, LISTS, getList, defaultSettings, useMask, softDelete, restore, describe, duplicate, selfmedRecord, businessBlock, merge, SCHEMA, CATS, CAT_LABEL, MODES, MODE_LABEL, SOCINS, newVault, blankFiling, addPerson, person, filing, carryOver, fareTotal, normCats, medicalRecord, transportRecord, addMedical, addTransport, remove, pensionRecord, socInsRecord, docRecord, validate, load, payeeList, rememberPayee, checkStr };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

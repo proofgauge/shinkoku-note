@@ -1,29 +1,21 @@
 #!/usr/bin/env node
-/* 配布用の zip を作る: release/shinkoku-note-v<version>.zip
- * 中身: 申告ノート.html（1ファイル・ダブルクリックで動く）、使い方.txt、LICENSE、NOTICE.md、練習用データ、Grok Bot 用スキル */
+/* 配布用の zip を作る: release/<道具>-v<version>.zip
+ * 中身: <道具の名前>.html（1ファイル・ダブルクリックで動く）、使い方.txt、LICENSE、（国税庁の様式を入れた道具だけ）NOTICE.md、tool.json の zip に書いた例など */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
-const root = path.join(__dirname, '..');
-const SN = require('../src/index.js');
-const ver = require('../package.json').version;
-cp.execFileSync(process.execPath, [path.join(__dirname, 'build.js')], { stdio: 'inherit' });
-const rd = (p) => fs.readFileSync(path.join(root, p));
+const P = require('./paths.js'); const { ROOT, SN, tool, conf } = P;
+cp.execFileSync(process.execPath, [path.join(__dirname, 'build.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { NOTE_ROOT: ROOT }) });
+const rd = (p) => fs.readFileSync(path.join(ROOT, p));
 const crlf = (s) => '\uFEFF' + s.replace(/\r?\n/g, '\r\n');
-const dir = 'shinkoku-note-v' + ver + '/';
+const dir = tool.slug + '-v' + P.version + '/';
 const files = [
-  { name: dir + '申告ノート.html', data: rd('site/shinkoku-note.html') },
+  { name: dir + tool.name + '.html', data: fs.readFileSync(P.htmlOut) },
   { name: dir + '使い方.txt', data: crlf(rd('docs/使い方.txt').toString('utf8')) },
-  { name: dir + 'LICENSE', data: rd('LICENSE') },
-  { name: dir + 'NOTICE.md', data: rd('NOTICE.md') },
-  { name: dir + 'examples/練習用の家族（架空）.json', data: rd('examples/demo-household.json') },
-  { name: dir + 'examples/取り込み用JSONの例.json', data: rd('examples/import-example.json') },
-  { name: dir + 'examples/貼り付けの例.txt', data: crlf(rd('examples/paste-example.txt').toString('utf8')) },
-  { name: dir + 'examples/写真の読み取り結果の例.json', data: rd('examples/ocr-example.json') },
-  { name: dir + 'examples/事業の取り込みの例.json', data: rd('examples/business-example.json') },
-  { name: dir + 'grok/SKILL.md', data: rd('skills/shinkoku-import/SKILL.md') },
-  { name: dir + 'grok/import.schema.json', data: rd('schema/import.schema.json') }
+  { name: dir + 'LICENSE', data: rd('LICENSE') }
 ];
-fs.mkdirSync(path.join(root, 'release'), { recursive: true });
-const out = path.join(root, 'release', 'shinkoku-note-v' + ver + '.zip');
+if (tool.nta) files.push({ name: dir + 'NOTICE.md', data: rd('NOTICE.md') });
+for (const [from, to] of conf.zip || []) files.push({ name: dir + to, data: /\.txt$/.test(from) ? crlf(rd(from).toString('utf8')) : rd(from) });
+fs.mkdirSync(path.join(ROOT, 'release'), { recursive: true });
+const out = path.join(ROOT, 'release', P.zipName);
 fs.writeFileSync(out, SN.zip.zip(files));
-console.log('書き出しました: release/shinkoku-note-v' + ver + '.zip（' + Math.round(fs.statSync(out).size / 1024) + 'KB）');
+console.log('書き出しました: release/' + P.zipName + '（' + Math.round(fs.statSync(out).size / 1024) + 'KB）');

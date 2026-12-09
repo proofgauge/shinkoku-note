@@ -2,6 +2,7 @@
 const test = require('node:test'); const assert = require('node:assert/strict');
 const SN = require('../src/index.js'); const T = SN.tebiki, M = SN.model;
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+function inTool(id, fn) { SN.useTool(id); try { return fn(); } finally { SN.useTool('shinkoku'); } }
 function demo() { const v = SN.demo.build(); return { v, Y: 2026, P: v.settings.filer }; }
 
 test('どの節にも出典があり、出典のキーはすべて規則ファイルにある', () => {
@@ -15,17 +16,23 @@ test('どの節にも出典があり、出典のキーはすべて規則ファ�
 });
 test('簡潔版と詳しい版: 詳しい版は手順・よくある間違い・こんなときはを持ち、どちらも同じ出典', () => {
   const { v, Y, P } = demo();
-  for (const id of ['kc-medical', 'kc-pension', 'kc-business', 'iryou', 'jigyou', 'nencho', 'yougo', 'karenda']) {
+  const where = { 'kc-medical': 'iryouhi', iryou: 'iryouhi', nencho: 'nenmatsu' };
+  for (const id of ['kc-medical', 'kc-pension', 'kc-business', 'iryou', 'jigyou', 'nencho', 'yougo', 'karenda']) inTool(where[id] || 'shinkoku', () => {
     const s = T.chapterHTML(v, Y, P, id, 'short'), l = T.chapterHTML(v, Y, P, id, 'long');
     assert.ok(s.length > 200 && l.length > s.length, id + ' の長さ');
     const src = (h) => (h.match(/class="url">[^<]+/g) || []).sort().join('|');
     if (id !== 'yougo') assert.equal(src(s), src(l), id + ' の出典が版で違う');
-  }
-  const l = strip(T.chapterHTML(v, Y, P, 'nencho', 'long')); assert.match(l, /よくある間違い/); assert.match(l, /こんなときは/);
-  assert.doesNotMatch(strip(T.chapterHTML(v, Y, P, 'nencho', 'short')), /よくある間違い/);
+  });
+  inTool('nenmatsu', () => {
+    const l = strip(T.chapterHTML(v, Y, P, 'nencho', 'long')); assert.match(l, /よくある間違い/); assert.match(l, /こんなときは/);
+    assert.doesNotMatch(strip(T.chapterHTML(v, Y, P, 'nencho', 'short')), /よくある間違い/);
+  });
+  // ほかの道具の章は出さない
+  assert.equal(T.chapterHTML(v, Y, P, 'nencho', 'long'), ''); assert.equal(T.chapterHTML(v, Y, P, 'iryou', 'long'), '');
+  inTool('nenmatsu', () => assert.equal(T.chapterHTML(v, Y, P, 'kc-pension', 'long'), ''));
 });
 test('医療費の早分かり: 入れた数字で計算し、見比べは計算だけ', () => {
-  const { v, Y, P } = demo(); const t = strip(T.chapterHTML(v, Y, P, 'iryou', 'long'));
+  const { v, Y, P } = demo(); const t = inTool('iryouhi', () => strip(T.chapterHTML(v, Y, P, 'iryou', 'long')));
   assert.match(t, /169,010円/); assert.match(t, /数字の上では/); assert.doesNotMatch(t, /おすすめ|お得|選ぶべき|した方がよい/);
 });
 test('作成コーナー: 年金は規則の画面順、事業は収支内訳書の欄と所得', () => {
@@ -50,21 +57,27 @@ test('年末調整: 答え → 出す申告書・証明書', () => {
 });
 test('会社員: 年末調整の画面と手順、手引きはどの立場にも', () => {
   const { v, Y, P } = demo(); v.settings.role = 'employee'; const f = M.filing(v, Y, P, true);
+  assert.ok(!SN.steps.visibleTabs(v, f).includes('nencho'), '申告ノートに年末調整の画面は無い');
+  SN.useTool('nenmatsu'); try {
   assert.ok(SN.steps.visibleTabs(v, f).includes('nencho')); for (const r of ['pension', 'helper', 'employee', 'business']) { v.settings.role = r; assert.ok(SN.steps.visibleTabs(v, f).includes('tebiki'), r); }
   v.settings.role = 'employee'; let st = SN.steps.steps(v, Y, P).find((s) => s.id === 'nencho'); assert.equal(st.done, false);
   f.nencho = { answers: { life: true }, done: true }; st = SN.steps.steps(v, Y, P).find((s) => s.id === 'nencho'); assert.equal(st.done, true);
   const back = M.load(JSON.parse(JSON.stringify(v))); assert.equal(M.filing(back, Y, P, false).nencho.answers.life, true);
   assert.equal(M.defaultSettings().guideDetail, 'short');
+  } finally { SN.useTool('shinkoku'); }
 });
 test('さがす・この画面の読み方・用語集・期限カレンダー', () => {
   const { v, Y, P } = demo();
-  const r = T.search(v, Y, P, '扶養'); assert.ok(r.some((x) => x.sec === 'nc-fuyou')); assert.ok(r.some((x) => x.ch === 'yougo'));
+  inTool('nenmatsu', () => { const r = T.search(v, Y, P, '扶養'); assert.ok(r.some((x) => x.sec === 'nc-fuyou')); assert.ok(r.some((x) => x.ch === 'yougo')); });
+  assert.ok(!T.search(v, Y, P, '扶養').some((x) => x.sec === 'nc-fuyou'), '申告ノートでは年末調整の節を探さない');
   assert.equal(T.search(v, Y, P, '').length, 0); assert.equal(T.search(v, Y, P, 'ありえない言葉ですxyz').length, 0);
-  for (const [k] of SN.steps.TABS) assert.ok(T.find(v, Y, P, T.forTab(k)), 'この画面の読み方: ' + k);
+  for (const tool of ['shinkoku', 'iryouhi', 'nenmatsu']) inTool(tool, () => { for (const [k] of SN.steps.TABS) { const id = T.forTab(k); assert.ok(T.find(v, Y, P, id), tool + ' この画面の読み方: ' + k); assert.ok(k === 'home' || id !== 'y-home', tool + ': ' + k + ' の読み方が無い'); } });
   assert.ok(T.YOUGO.length >= 30); for (const [w, d] of T.YOUGO) assert.ok(d.length <= 70, w + ' の説明が長い');
   const cal = T.calendar(v, Y, P, '2026-12-10'); assert.ok(cal.items.some((i) => i.id === 'filing-period')); assert.ok(!cal.items.some((i) => i.id === 'nencho-submit'));
   v.settings.role = 'employee'; M.filing(v, Y, P, true).profile.salary = true;
-  assert.ok(T.calendar(v, Y, P, '2026-12-10').items.some((i) => i.id === 'nencho-submit'));
+  assert.ok(!T.calendar(v, Y, P, '2026-12-10').items.some((i) => i.id === 'nencho-submit'), '申告ノートの期限に年末調整は出さない');
+  inTool('nenmatsu', () => { const c = T.calendar(v, Y, P, '2026-12-10').items; assert.ok(c.some((i) => i.id === 'nencho-submit')); assert.ok(!c.some((i) => i.id === 'filing-period')); });
+  inTool('iryouhi', () => { const c = T.calendar(v, Y, P, '2026-12-10').items; assert.ok(c.some((i) => i.id === 'filing-period')); assert.ok(!c.some((i) => i.id === 'pension-slip')); });
 });
 test('手順書の簡潔版にも出典が出る', () => {
   const { v, Y, P } = demo(); const g = SN.guides.pensioner(v, Y, P);

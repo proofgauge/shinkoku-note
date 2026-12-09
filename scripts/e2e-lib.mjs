@@ -3,22 +3,23 @@ import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-export const SN = require('../src/index.js');
-export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-export const ver = require('../package.json').version;
+const PATHS = require('./paths.js');
+export const SN = PATHS.SN; export const TOOL = PATHS.tool;
+export const root = PATHS.ROOT; export const core = PATHS.CORE;
+export const ver = PATHS.version;
 export { sleep };
 const chrome = process.env.CHROME || 'google-chrome';
 export const shots = path.join(root, 'docs', 'screenshots');
 export async function setup(tag) {
   fs.mkdirSync(shots, { recursive: true });
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'shinkoku-' + tag + '-'));
-  const base = path.join(work, '申告ノート 検証 フォルダ'); fs.mkdirSync(base);
-  const zipPath = path.join(root, 'release', 'shinkoku-note-v' + ver + '.zip');
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), TOOL.slug + '-' + tag + '-'));
+  const base = path.join(work, TOOL.name + ' 検証 フォルダ'); fs.mkdirSync(base);
+  const zipPath = path.join(root, 'release', PATHS.zipName);
   if (!fs.existsSync(zipPath)) { console.error('先に npm run release を実行してください'); process.exit(2); }
   const files = await SN.zip.unzip(new Uint8Array(fs.readFileSync(zipPath)));
   for (const [name, data] of Object.entries(files)) { const p = path.join(base, name); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); }
-  const dir = path.join(base, 'shinkoku-note-v' + ver);
-  const html = path.join(dir, '申告ノート.html');
+  const dir = path.join(base, TOOL.slug + '-v' + ver);
+  const html = path.join(dir, TOOL.name + '.html');
   const dlDir = path.join(work, 'downloads'); fs.mkdirSync(dlDir);
   return { work, dir, html, fileURL: new URL('file://' + encodeURI(html)).href, dlDir };
 }

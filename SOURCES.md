@@ -76,10 +76,7 @@
 
 | 様式 | 扱い | 理由 | 出典 |
 |---|---|---|---|
-| 医療費集計フォーム（Ver.3.1） | 加工して同梱 | 公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。作成コーナーで読み込む様式。 | NTA-SHUKEI |
-| セルフメディケーション税制の明細書 | 加工して同梱 | 公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。PDFは様式の画像1枚で、変更の制限も無い。画像の上に入力した内容を重ねて印刷する。 | NTA-SELFMED-FORM |
 | 収支内訳書（一般用） | リンクだけ | 国税庁のPDFに『変更不可』の設定が付いているため、このノートでは様式そのものに書き込まない。公式ページから取得し、このノートの『転記メモ』を見ながら書くか、作成コーナーで作る。 | NTA-SHUSHI-FORM |
-| 医療費控除の明細書 | リンクだけ | 作成コーナーでは医療費集計フォームで足りるため同梱しない。書面で出す人は公式ページから取得する。 | NTA-YOSHIKI-R07 |
 
 ### 作成コーナーの入力順ガイド
 
@@ -168,11 +165,3 @@
 | KC-R7-BIZ | 決算書・収支内訳書を作成した後に所得税の確定申告書を作成する場合の操作手順（確定申告書等作成コーナー、令和7年分） | https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku02.pdf | 国税庁などのページで直接 |
 | KC-R7-SHUSHI | 収支内訳書作成（白色申告）編 操作手順（確定申告書等作成コーナー、令和7年分） | https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan02.pdf | 国税庁などのページで直接 |
 | KC-R7-AO | 決算書作成（青色申告）編 操作手順（確定申告書等作成コーナー、令和7年分） | https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan01.pdf | 国税庁などのページで直接 |
-
-## 同梱している様式
-
-- 国税庁「医療費集計フォーム」Ver.3.1 と「セルフメディケーション税制の明細書」を加工して同梱（公共データ利用規約 第1.0版）。加工の内容は NOTICE.md。
-  - https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-shuukei.htm
-  - https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryouhi_form_v3.1.xlsx（取得 2026-12-09、SHA-256 7276785dcdcab5f2b642044980e778775c056663dffaa387b7104fbe3e721683）
-- 国税庁ホームページ 利用規約: https://www.nta.go.jp/chuijiko/copy.htm
-- 公共データ利用規約（第1.0版）: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0

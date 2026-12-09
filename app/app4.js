@@ -113,17 +113,18 @@
       case 'undo': return A.undo();
       case 'redo': return A.redo();
       case 'start': {
-        const role = A.getWelcomeRole() || 'pension';
+        const role = A.getWelcomeRole() || SN.tool.roles[0]; const tool = SN.tool.id;
         const label = ($('#w-label').value || '').trim() || (role === 'helper' ? '母' : 'わたし'), nm = ($('#w-name').value || '').trim(); const by = $('#w-birth') ? parseInt(U.toHalf($('#w-birth').value), 10) : NaN;
         V = M.newVault(); V.settings.role = role; M.useMask(V.settings.mask);
         const p = M.addPerson(V, { label, name: nm, relation: role === 'helper' ? 'parent' : 'self', birthYear: by > 1900 && by < 2100 ? by : null }); Y = A.defaultYear();
         const f = M.filing(V, Y, p.id, true); const pr = f.profile;
-        pr.pension = role === 'pension' || role === 'helper'; pr.salary = role === 'employee'; pr.business = role === 'business'; pr.medical = true;
+        pr.pension = tool === 'shinkoku' && (role === 'pension' || role === 'helper'); pr.salary = role === 'employee'; pr.business = role === 'business'; pr.medical = tool !== 'nenmatsu';
         const add = (kind, issuer) => f.documents.push(M.docRecord({ kind, issuer, owner: p.id, form: 'paper', location: '' }));
         if (pr.pension) { add('公的年金等の源泉徴収票', '日本年金機構'); f.pension.push(M.pensionRecord({ issuer: '日本年金機構' })); add('社会保険料の納付済額のお知らせ', '市区町村'); }
         if (pr.salary) add('給与所得の源泉徴収票', '勤め先');
         if (pr.business) { add('売上・経費の記録（帳簿・明細ノートなど）', ''); f.business = { year: Y, income: [], expenses: [], allocation_note: '', map: {} }; }
-        add('医療費の領収書', '病院・薬局'); add('医療費のお知らせ', '健康保険');
+        if (tool === 'iryouhi') { add('医療費の領収書', '病院・薬局'); add('医療費のお知らせ', '健康保険'); }
+        if (tool === 'nenmatsu') { f.nencho = { answers: {}, done: false }; }
         V.settings.year = Y; V.settings.filer = p.id; A.set({ V, Y, P: p.id, welcomeRole: null }); A.saveNow(); A.snapshot('はじめたとき'); A.setTab('home'); return;
       }
       case 'demo': { const v = SN.demo.build(); if (V && V.people.length) A.replaceAll(v, '練習用の家族を開く'); else { A.set({ V: v, Y: v.settings.year, P: v.settings.filer }); M.useMask(v.settings.mask); A.saveNow(); } A.setTab('home'); A.toast('練習用の家族（架空）を開きました' + (S().V !== null ? '。元に戻すときは「戻る」' : '')); return; }
@@ -134,13 +135,13 @@
       case 'file': $('#f-any').click(); return;
       case 'prevform': $('#f-prev').click(); return;
       case 'bizfile': $('#f-biz').click(); return;
-      case 'print': G.print(); return;
-      case 'printkc': if (!A.locked()) A.mutate('入力順ガイドの印刷', () => { A.F(true).guidePrinted = true; }); A.render(); G.print(); return;
+      case 'print': if (SN.tool.id === 'iryouhi' && A.state().TAB === 'guides' && A.F(false) && !A.F(false).medGuidePrinted && !A.locked()) { A.mutate('手順書の印刷', () => { A.F(true).medGuidePrinted = true; }); A.render(); } G.print(); return;
+      case 'printkc': if (!A.locked()) A.mutate('入力順ガイドの印刷', () => { A.F(true)[A.kcFlag()] = true; }); A.render(); G.print(); return;
       case 'nomed': { const on = !A.F(true).noMedical; A.mutate(on ? '「医療費の申告をしない」' : '「医療費の申告をしない」の取り消し', () => { A.F(true).noMedical = on; }); A.render(); A.toast(on ? '今年は医療費の申告をしない、にしました' : '医療費を入れられるように戻しました'); return; }
       case 'gomedform': { const e = document.getElementById('m-payee'); if (e) { e.scrollIntoView({ block: 'center' }); e.focus(); } return; }
       case 'docsame': { const ds = A.F(true).documents; const left = ds.filter((d) => !d.location); if (!left.length) { A.toast('置き場所はもう全部決まっています'); return; } const first = (ds.find((d) => d.location) || {}).location || '';
         A.ask('空いている置き場所をうめる', '<p>置き場所が空いている書類 ' + left.length + 'つを、同じ場所にします。</p><label><span class="l">置き場所</span><input name="place" data-mask value="' + U.esc(first) + '" placeholder="例: 仏壇の引き出し"></label>', [{ label: 'この場所にする', value: 'ok' }, { label: 'やめる', value: 'cancel', sec: true }]).then((r) => { const v = r && r.value === 'ok' ? String(r.form.place || '').trim() : ''; if (!v) return; A.mutate('置き場所' + left.length + 'つの記入', () => { for (const d of A.F(true).documents) if (!d.location) d.location = v; }); A.render(); A.toast(left.length + 'つの書類の置き場所を「' + v + '」にしました'); }); return; }
-      case 'kcdone': A.mutate('入力順ガイドを済みにする', () => { A.F(true).guidePrinted = true; }); A.render(); return;
+      case 'kcdone': A.mutate('入力順ガイドを済みにする', () => { A.F(true)[A.kcFlag()] = true; }); A.render(); return;
       case 'wipe': { const r = await A.ask('このパソコンから消しますか？', '<p>このパソコンのブラウザから、このノートの中身と「前の状態」をすべて消します。保存したファイルは消えません。</p>', [{ label: '消す', value: 'ok', ng: true }, { label: 'やめる', value: 'cancel', sec: true }]); if (!r) return; localStorage.removeItem(A.KEY); localStorage.removeItem(A.SNAP); A.set({ V: null, Y: null, P: null, preview: null, intake: null }); A.render(); A.toast('このパソコンから消しました'); return; }
       case 'addmed': {
         const cats = $$('input[name=m-cat]:checked').map((c) => c.value);
@@ -180,13 +181,14 @@
         try { const fr = SN.medical.formRows(V, Y, P); if (!fr.rows.length) { msg('#xlsx-msg', '<div class="warn">まだ医療費がありません</div>'); return; }
           const x = SN.medical.buildXLSX(SN.template, fr.rows); const nm = (A.nameOf(P) || '').replace(/[\\/:*?"<>|\s]/g, '');
           A.dl('医療費集計フォーム_' + U.wareki(Y) + '分_' + nm + '.xlsx', x, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+          if (!A.locked() && !A.F(true).medExported) A.mutate('医療費集計フォームの書き出し', () => { A.F(true).medExported = true; });
           msg('#xlsx-msg', '<div class="okmsg">' + fr.rows.length + '行を入れて保存しました。作成コーナーの医療費控除で「医療費集計フォームを読み込む」を選び、このファイルを指定します。<br><span class="yo">要確認</span> ' + E(U.wareki(Y)) + '分の作成コーナーで読み込めるかは、公開後に確かめてください（様式 Ver.' + SN.medical.FORM.version + '）。</div>' + fr.warnings.map((w) => '<div class="warn">' + E(w) + '</div>').join(''));
         } catch (e) { msg('#xlsx-msg', '<div class="err">' + E(e.message) + '</div>'); }
         return;
       }
       case 'smform': { const f = A.F(false); if (!f || !f.selfmed.length) { A.toast('先に市販薬を入れてください（医療費の画面のいちばん下）'); return; } A.openDoc(SN.forms.selfmedHTML(V, Y, P, SN.assets.selfmed), 'セルフメディケーション税制の明細書_' + U.wareki(Y) + '分.html'); return; }
       case 'shushimemo': A.openDoc(SN.forms.shushiMemoHTML(V, Y, P), '収支内訳書の転記メモ_' + U.wareki(Y) + '分.html'); return;
-      case 'ics': { const c = SN.checklist.items(V, Y, P); const r = SN.checklist.ics(c.items, Y, A.nameOf(P)); A.dl('申告ノート_予定_' + U.wareki(Y) + '分.ics', r.text, 'text/calendar'); A.toast(r.count + '件をカレンダー用ファイルにしました'); return; }
+      case 'ics': { const c = SN.checklist.items(V, Y, P); const r = SN.checklist.ics(c.items, Y, A.nameOf(P)); A.dl(SN.tool.name + '_予定_' + U.wareki(Y) + '分.ics', r.text, 'text/calendar'); A.toast(r.count + '件をカレンダー用ファイルにしました'); return; }
       case 'lock': A.mutate(U.wareki(Y) + '分の鍵かけ', () => { const f = A.F(true); f.locked = true; if (!f.result.filedOn) f.result.filedOn = U.todayISO(); }, { year: false }); A.render(); A.toast('鍵をかけました。この年の分は変更できません'); return;
       case 'unlock': A.mutate(U.wareki(Y) + '分の鍵外し', () => { A.F(true).locked = false; }, { year: false }); A.render(); A.toast('鍵を外しました'); return;
       case 'remask': { const n = A.mutate('番号の伏せ直し', () => SN.guard.applyDeep({ people: V.people, filings: V.filings, payees: V.payees }, V.settings.mask), { year: false }); A.render(); A.toast(n ? n + 'か所を伏せました' : '伏せる所はありませんでした'); return; }
@@ -204,7 +206,7 @@
     const t = ev.target.closest('button, [data-tab], a[data-tab-go]'); if (!t) return;
     const st = S(); const f = st.V && st.P ? A.F(false) : null;
     if (t.dataset.tab) return A.setTab(t.dataset.tab);
-    if (t.dataset.tabGo) { ev.preventDefault(); return A.setTab(t.dataset.tabGo); }
+    if (t.dataset.tabGo) { ev.preventDefault(); const g = t.dataset.goto; A.setTab(t.dataset.tabGo); if (g) { const el = document.getElementById(g); if (el) el.scrollIntoView({ block: 'nearest' }); } return; }
     if (t.dataset.role != null && !st.V) { A.set({ welcomeRole: t.dataset.role || null }); A.render(); const i = $('#w-label'); if (i) i.focus(); return; }
     if (t.dataset.act) return act(t.dataset.act, t);
     if (t.dataset.ops) { const [list, id] = t.dataset.ops.split(':'); const r = t.getBoundingClientRect(); openMenu(r.left, r.bottom + 2, { row: t.dataset.ops, sel: null }); return; }

@@ -1,8 +1,9 @@
-/* 架空の家族（練習用）: 年金を受け取る母・父と、手伝う娘。実在の人・病院ではありません */
+/* 架空の家族（練習用）: 年金を受け取る母・父と、手伝う娘。年末調整ノートでは架空の会社員。実在の人・病院・会社ではありません */
 (function (G) {
   'use strict';
   const SN = G.SN = G.SN || {};
   function build() {
+    if (SN.tool && SN.tool.id === 'nenmatsu') return worker();
     const M = SN.model; const v = M.newVault();
     const ume = M.addPerson(v, { label: '母', name: '試験 梅子', relation: 'self', birthYear: 1950 });
     const ich = M.addPerson(v, { label: '父', name: '試験 一郎', relation: 'spouse', birthYear: 1948 });
@@ -40,7 +41,25 @@
     f26.selfmed.push(M.selfmedRecord(v, 2026, { payee: 'ひかり薬局（架空）', drug: 'かぜ薬（架空）', paid: 2980, date: '2026-01-20' }));
     f26.selfmed.push(M.selfmedRecord(v, 2026, { payee: 'ひかり薬局（架空）', drug: '湿布（架空）', paid: 1480, date: '2026-03-02' }));
     f26.selfmedEffort = { kinds: ['tokutei'], issuer: 'みどり市（架空）' };
-    v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: ume.id, role: 'pension' });
+    v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: ume.id, role: 'pension', split04: true });
+    if (SN.tool && SN.tool.id === 'iryouhi') {
+      // 医療費ノートの練習: 医療費の記録だけにする（年金などは申告ノートの物）
+      v.settings.role = 'self';
+      for (const y of Object.keys(v.filings)) for (const k of Object.keys(v.filings[y])) { const f = v.filings[y][k]; f.pension = []; f.socialIns = []; f.documents = f.documents.filter((d) => /医療費/.test(d.kind)); f.profile.pension = false; }
+      f26.sogoManual = true; f26.memo = 'さくらが2月に一緒に医療費を入れる';
+    }
+    return v;
+  }
+  // 年末調整ノートの練習: 架空の会社員（配偶者はパート、生命保険と地震保険）
+  function worker() {
+    const M = SN.model; const v = M.newVault();
+    const me = M.addPerson(v, { label: 'わたし', name: '試験 太郎', relation: 'self', birthYear: 1984 });
+    M.addPerson(v, { label: '妻', name: '試験 若葉', relation: 'spouse', birthYear: 1986 });
+    const f = M.filing(v, 2026, me.id, true);
+    f.profile.salary = true; f.profile.medical = false;
+    f.nencho = { answers: { spouse: true, life: true, quake: true }, done: false };
+    f.memo = '会社の締め切りは総務の案内で確かめる';
+    v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: me.id, role: 'employee', split04: true });
     return v;
   }
   SN.demo = { build };
