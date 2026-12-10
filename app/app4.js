@@ -5,11 +5,12 @@
   const S = () => A.state(); const $ = A.$, $$ = A.$$;
   const num = (v) => { if (v === '' || v == null) return null; const n = U.parseYen(v); if (n == null) throw new Error('数字で入れてください: ' + v); return n; };
   function msg(sel, html) { const e = $(sel); if (e) e.innerHTML = html; }
-  const FIELDS = { medical: ['payee', 'note'], transport: ['facility', 'carrier', 'note'], selfmed: ['payee', 'drug', 'note'], documents: ['issuer', 'location', 'note'], pension: ['issuer', 'note'], socialIns: ['note'], bizIncome: ['account'], bizExpense: ['account'] };
+  const FIELDS = { medical: ['payee', 'note'], transport: ['facility', 'carrier', 'note'], selfmed: ['payee', 'drug', 'note'], documents: ['issuer', 'location', 'note'], pension: ['issuer', 'note'], socialIns: ['note'], bizIncome: ['account'], bizExpense: ['account'], okItem: ['owner', 'memo'], okExtra: ['title', 'owner', 'memo'] };
   function findItem(list, id) { const f = A.F(false); if (!f) return null; const arr = M.getList(f, list); return arr ? arr.find((x) => x.id === id) : null; }
   // ---- 行の操作（右クリック・長押し・「操作」ボタン、どれからでも同じ）
   async function rowAction(kind, list, id) {
     const { V, Y, P } = S(); const it = findItem(list, id); if (!it) return;
+    if (SN.app.rowActs && SN.app.rowActs[list] && kind !== 'maskrow') return SN.app.rowActs[list](kind, id, it);
     const desc = M.describe(list, it);
     if (kind === 'delete') { A.mutate(desc + 'の削除', () => M.softDelete(V, Y, P, list, id)); A.render(); A.toast(desc + 'を消しました（上の「戻る」か、設定のゴミ箱で戻せます）', 4500); return; }
     if (kind === 'dup') { A.mutate(desc + 'の複製', () => M.duplicate(V, Y, P, list, id)); A.render(); A.toast(desc + 'を複製しました'); return; }
@@ -54,11 +55,15 @@
     if (ctx.sel) { items.push('<div class="hd">選んだ文字「' + E(ctx.sel.text.slice(0, 16)) + (ctx.sel.text.length > 16 ? '…' : '') + '」を伏せる</div>'); [['all', 'この番号を全部伏せる'], ['keep2', '下2桁を残して伏せる'], ['keep4', '下4桁を残して伏せる'], ['none', '伏せない']].forEach(([k, l]) => items.push('<button role="menuitem" data-m-mask="' + k + '">' + l + '</button>')); }
     if (ctx.row) {
       const [list] = ctx.row.split(':'); if (items.length) items.push('<div class="sep"></div>');
+      const more = SN.app.rowMenu && SN.app.rowMenu[list];
+      if (more) { items.push.apply(items, more(ctx.row.split(':')[1])); if (FIELDS[list] && FIELDS[list].length) items.push('<button role="menuitem" data-m-row="maskrow">この行の文字を伏せる…</button>'); }
+      else {
       if (list === 'medical') items.push('<button role="menuitem" data-m-row="cat">分類（区分）を直す</button>');
       if (['medical', 'transport', 'selfmed', 'documents'].includes(list)) items.push('<button role="menuitem" data-m-row="who">だれの分かを変える</button>');
       items.push('<button role="menuitem" data-m-row="dup">複製する</button>');
       if (FIELDS[list] && FIELDS[list].length) items.push('<button role="menuitem" data-m-row="maskrow">この行の文字を伏せる…</button>');
       items.push('<button role="menuitem" data-m-row="delete">削除する（ゴミ箱へ・戻せます）</button>');
+      }
     }
     if (!items.length) return false;
     items.push('<div class="sep"></div><button role="menuitem" data-m-close>閉じる</button>');

@@ -7,7 +7,7 @@
   const COMMON_YOUGO = ['確定申告', '還付申告', '源泉徴収票', '収入', '所得', '控除', '確定申告書等作成コーナー', 'e-Tax', 'マイナポータル'];
   const TOOLS = {
     shinkoku: {
-      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.5.1', key: 'shinkoku-note.v1',
+      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.5.2', key: 'shinkoku-note.v1',
       what: 'どのノートを使えばいいか',
       intro: '確定申告の準備を、目的に合わせた5つのノートに分けました。このページで、あなたに合うノートが分かります。',
       roles: ['pension'],
@@ -79,6 +79,21 @@
       datesOut: ['nenkin-etax-reg', 'pension-slip', 'socins-notice', 'nencho-certs', 'nencho-submit', 'nencho-dec', 'salary-slip', 'kokunen', 'iryou-notice', 'mnp-iryou'],
       nta: false
     },
+    okuyami: {
+      id: 'okuyami', name: 'おくやみノート', logo: '悼', slug: 'okuyami-note', version: '0.1.0', key: 'okuyami-note.v1',
+      what: '家族が亡くなったあとの手続き',
+      tebikiIntro: '亡くなったあとの手続きの進め方を、やさしい言葉でまとめました。どれも国などの資料（出典）にもとづきます。',
+      intro: '家族が亡くなったあとの手続きを、期限の近い順に1つずつ進めるノートです。いつまでに・どこへ・誰が・何を持って行くかが分かります。',
+      roles: ['family'],
+      roleLabel: { family: '亡くなった方の家族' }, roleHelp: { family: '' },
+      tabs: ['home', 'okyaru', 'okmado', 'okshorui', 'ok2027', 'tebiki', 'settings'],
+      tabLabel: { home: '今日やること' },
+      chapters: ['ippon-okuyami', 'ok-madoguchi', 'ok-shorui', 'ok-okane', 'ok-nenkin', 'ok-souzoku', 'ok-fudosan', 'ok-machigai', 'ok-faq', 'ok-soudan', 'henko', 'yougo'],
+      forms: [],
+      yougoIn: ['死亡届', '火葬許可証', '戸籍', '除籍', '改製原戸籍', '広域交付', '住民票の除票', '法定相続情報一覧図', '相続人', '法定相続分', '相続放棄', '限定承認', '単純承認', '検認', '遺産分割', '遺産分割協議書', '未支給年金', '遺族年金', '準確定申告', '相続税', '相続登記', '相続人申告登記', '葬祭費', '埋葬料', '印鑑証明書', '残高証明書', '名寄帳', 'おくやみ窓口', '生計を同じくする', '世帯主', '資格確認書'],
+      datesIn: [],
+      nta: false
+    },
     nenkin: {
       id: 'nenkin', name: '年金ノート', logo: '金', slug: 'nenkin-note', version: '0.1.2', key: 'nenkin-note.v1',
       what: '年金をもらう人の確定申告',
@@ -96,7 +111,7 @@
     }
   };
   // その画面がどの道具にあるか（ほかの道具の画面へのリンクを押したときの案内に使う）
-  const HOME_OF = { ippon: 'nenkin', work: 'fukugyo', kojo: 'fukugyo', medical: 'iryouhi', nencho: 'nenmatsu', pension: 'nenkin', business: 'kojin', docs: 'nenkin', result: 'nenkin', guides: 'iryouhi', forms: 'kojin', kc: 'nenkin', flow: 'nenmatsu', schedule: 'nenkin' };
+  const HOME_OF = { ippon: 'nenkin', work: 'fukugyo', kojo: 'fukugyo', medical: 'iryouhi', nencho: 'nenmatsu', pension: 'nenkin', business: 'kojin', docs: 'nenkin', result: 'nenkin', guides: 'iryouhi', forms: 'kojin', kc: 'nenkin', flow: 'nenmatsu', schedule: 'nenkin', okyaru: 'okuyami', okmado: 'okuyami', okshorui: 'okuyami', ok2027: 'okuyami' };
   function useTool(id) { if (!TOOLS[id]) throw new Error('道具がありません: ' + id); SN.tool = TOOLS[id]; return SN.tool; }
   const T = () => SN.tool;
   function hasTab(tab) { return T().tabs.includes(tab); }

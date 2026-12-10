@@ -22,7 +22,7 @@
     const ids = [all.yomikata].concat(all.mine, all.others).map((c) => c.id);
     if (!tb.ch || !ids.includes(tb.ch)) tb.ch = (all.mine[0] || all.others[0]).id;
     const btn = (c) => '<button type="button" class="tocb" data-act="tbch" data-ch="' + E(c.id) + '"' + (c.id === tb.ch ? ' aria-current="true"' : '') + '>' + E(c.t) + '</button>';
-    let h = '<h2>手引き</h2><div class="noprint"><p>申告などの進め方を、やさしい言葉でまとめました。どれも国の資料（出典）にもとづきます。</p>' + modeBar() +
+    let h = '<h2>手引き</h2><div class="noprint"><p>' + E(SN.tool.tebikiIntro || '申告などの進め方を、やさしい言葉でまとめました。どれも国の資料（出典）にもとづきます。') + '</p>' + modeBar() +
       '<label class="tb-q"><span class="l">さがす（言葉を入れると、その言葉がある所が出ます）</span><input id="tb-q" type="search" autocomplete="off" placeholder="例: 扶養、10万円、収支内訳書" value="' + E(tb.q) + '"></label><div id="tb-results" aria-live="polite">' + resultsHTML() + '</div></div>';
     h += '<div class="tb-layout"><nav class="tb-toc noprint" aria-label="手引きの章"><p class="l">あなたに関係する手引き</p>' + all.mine.map(btn).join('') + (all.others.length ? '<p class="l">ほかの手引き</p>' + all.others.map(btn).join('') : '') + '<p class="l">画面の説明</p>' + btn(all.yomikata) + '</nav>';
     h += '<div id="tb-body"><p class="noprint row"><button class="btn" data-act="tbprint" data-lockok>この章を印刷（' + (m === 'long' ? '詳しい版' : '簡潔版') + '）</button></p>' + TB.chapterHTML(V, Y, P, tb.ch, m, { query: tb.ch === 'yougo' ? tb.q : '' }) + '</div></div>';

@@ -3,6 +3,7 @@
   'use strict';
   const SN = G.SN = G.SN || {};
   function build() {
+    if (SN.tool && SN.tool.id === 'okuyami') return SN.okuyami.demo();
     if (SN.tool && SN.tool.id === 'nenmatsu') return worker();
     if (SN.tool && SN.tool.id === 'nenkin') return retired();
     if (SN.tool && SN.tool.id === 'fukugyo') return sidejob();

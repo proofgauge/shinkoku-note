@@ -18,6 +18,7 @@ try {
   ok('最初の画面: 「どのノートを使えばいいか」と、あてはまる物の5つのボタン', /どのノートを使えばいいか/.test(await text('main h2')) && (await ev('document.querySelectorAll("[data-choose]").length')) === 5);
   ok('はじめは、選んだ結果は出ていない', (await ev('document.querySelectorAll(".card.okmsg:not([hidden])").length')) === 0);
   await shot('01-最初の画面');
+  ok('「家族が亡くなったとき」: 申告の選ぶボタンとは別の枠で、おくやみノートの開き方が出せる', await ev("(()=>{const c=document.getElementById('okuyami-link'); const btn=c&&c.querySelector('[data-okuyami]'); const pk=document.getElementById('pick-okuyami'); if(!c||!btn||!pk||!pk.hidden||c.closest('.roles')||document.querySelectorAll('.roles [data-choose]').length!==5||!/家族が亡くなったとき/.test(c.querySelector('h3').textContent)) return false; btn.click(); const open=!pk.hidden&&/okuyami-note-v[0-9]+[.][0-9]+[.][0-9]+[.]zip/.test(pk.textContent)&&pk.textContent.includes('おくやみノート.html'); btn.click(); return open&&pk.hidden;})()"));
   for (const [id, name, kw] of [['nenkin', '年金ノート', /年金をもらう人/], ['fukugyo', '副業ノート', /副業/], ['kojin', '個人事業ノート', /白色申告/], ['iryouhi', '医療費ノート', /医療費控除/], ['nenmatsu', '年末調整ノート', /年末調整/]]) {
     await click('[data-choose=' + id + ']'); await sleep(120);
     const t = await text('#pick-' + id);

@@ -2,7 +2,7 @@
 (function (G) {
   'use strict';
   const SN = G.SN = G.SN || {};
-  const BASE_LABEL = { pension: '年金をもらっている', employee: '会社員', business: '個人事業', helper: '親の分を手伝う', self: '自分や家族の医療費をまとめる' };
+  const BASE_LABEL = { family: '亡くなった方の家族', pension: '年金をもらっている', employee: '会社員', business: '個人事業', helper: '親の分を手伝う', self: '自分や家族の医療費をまとめる' };
   const BASE_HELP = { pension: '年金の源泉徴収票と医療費をまとめます', employee: '会社の年末調整で済むか、確定申告が要るかを確かめます', business: '売上と経費をまとめ、収支内訳書の数字を出します', helper: '親の書類と医療費をまとめ、手伝う人用の手順書を出します', self: '領収書を入れると、医療費控除の数字が出ます' };
   // 道具ごとに、選べる立場と、その言い方を変える
   function roleLabels() { const t = SN.tool; const o = {}; for (const k of t.roles) o[k] = (t.roleLabel && t.roleLabel[k]) || BASE_LABEL[k]; return o; }
@@ -10,9 +10,9 @@
   function roleName(k) { const t = SN.tool; return (t.roleLabel && t.roleLabel[k]) || BASE_LABEL[k] || ''; }
   const BASE_TABS = [
     ['home', 'はじめに'], ['ippon', '一本道'], ['nencho', '年末調整'], ['medical', '医療費'], ['pension', '年金'], ['work', '仕事の収入'], ['kojo', '控除'], ['business', '売上・経費'], ['flow', '年末調整で済む？'],
-    ['docs', '書類の置き場所'], ['schedule', '届く時期'], ['kc', '作成コーナーの入力'], ['forms', '国の様式'], ['guides', '手順書'], ['tebiki', '手引き'], ['result', '出したあと'], ['settings', '設定']
+    ['docs', '書類の置き場所'], ['schedule', '届く時期'], ['kc', '作成コーナーの入力'], ['forms', '国の様式'], ['guides', '手順書'], ['tebiki', '手引き'], ['result', '出したあと'], ['okyaru', 'やること一覧'], ['okmado', '窓口と持ち物'], ['okshorui', '書類のそろえ方'], ['ok2027', '近い締め切り'], ['settings', '設定']
   ];
-  function tabs() { const t = SN.tool; return BASE_TABS.filter((x) => t.tabs.includes(x[0])).map((x) => [x[0], (t.tabLabel && t.tabLabel[x[0]]) || x[1]]); }
+  function tabs() { const t = SN.tool; const base = t.id === 'okuyami' ? t.tabs.map((k) => BASE_TABS.find((x) => x[0] === k)).filter(Boolean) : BASE_TABS; return base.filter((x) => t.tabs.includes(x[0])).map((x) => [x[0], (t.tabLabel && t.tabLabel[x[0]]) || x[1]]); }
   const BY_ROLE = {
     pension: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'tebiki', 'result', 'settings'],
     helper: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'tebiki', 'result', 'settings'],
@@ -39,6 +39,7 @@
     const f = SN.model.filing(v, year, filerId, false); const role = (v.settings && v.settings.role) || SN.tool.roles[0]; const tool = SN.tool.id;
     if (!f) return [{ id: 'start', label: SN.util.wareki(year) + '分を始める', tab: 'home', act: 'newyear', done: false }];
     const st = [];
+    if (tool === 'okuyami') return SN.okuyami.today3(f, SN.util.todayISO(), 99).map((x) => ({ id: x.id, label: x.p.t, tab: 'okyaru', done: false }));
     if (tool === 'nenmatsu') {
       st.push({ id: 'nencho', label: '年末調整の書類を確かめて出す', hint: '質問に答えると、出す申告書と証明書が分かります', tab: 'nencho', done: !!(f.nencho && f.nencho.done) });
       st.push({ id: 'flow', label: '確定申告も要るか確かめる', hint: '当てはまる物に印を付けるだけ', tab: 'flow', done: !!f.flowAnswers });

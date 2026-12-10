@@ -577,6 +577,147 @@
    "url": "https://www.city.bunkyo.lg.jp/b008/p000363.html",
    "retrieved": "2026-12-10",
    "via": "検索結果に載った本文で確認（区の案内の一例）"
+  },
+  "OK-KOSEKI": {
+   "title": "戸籍法 第86条（死亡の届出）・第43条（届出期間の数え方）",
+   "url": "https://laws.e-gov.go.jp/law/322AC0000000224",
+   "via": "条文の本文は未取得。検索で得た公式ページの抜粋・要約で確認（2026-12-10）"
+  },
+  "OK-GOV-TETSUZUKI": {
+   "title": "政府広報オンライン「相続・遺言」（身近な人が亡くなったときの手続きと期限）",
+   "url": "https://www.gov-online.go.jp/finance_consumption/inheritance_wills/",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得。国民健康保険・介護保険・世帯主・葬祭費などは市区町村ごとに細部が違う"
+  },
+  "OK-SOUMU-OKUYAMI": {
+   "title": "総務省 窓口業務改革状況簡易調査（おくやみ窓口の導入状況）",
+   "url": "https://www.soumu.go.jp/main_content/000890182.pdf",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-NENKIN-SHIBOU": {
+   "title": "日本年金機構「年金を受けている方が亡くなったとき」",
+   "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140731-01.html",
+   "asOf": "更新日 2026年4月1日（本文を確認 2026-12-10）"
+  },
+  "OK-NENKIN-FAQ": {
+   "title": "日本年金機構 よくある質問「年金受給者が亡くなりました。何か手続きは必要ですか。」",
+   "url": "https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/kyotsu/shibo/20140421.html",
+   "asOf": "更新日 2025年11月4日（本文を確認 2026-12-10）"
+  },
+  "OK-NENKIN-IZOKU": {
+   "title": "日本年金機構「遺族年金ガイド」",
+   "url": "https://www.nenkin.go.jp/service/pamphlet/kyufu.files/LK03-3.pdf",
+   "asOf": "本文を確認 2026-12-10。寡婦年金・死亡一時金の期限は要約で確認"
+  },
+  "OK-MHLW-IZOKU": {
+   "title": "厚生労働省「遺族厚生年金の見直しについて」",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00020.html",
+   "asOf": "本文を確認 2026-12-10"
+  },
+  "OK-KENPO-MAISOU": {
+   "title": "全国健康保険協会（協会けんぽ）「埋葬料・埋葬費」",
+   "url": "https://www.kyoukaikenpo.or.jp/benefit/burial_charges/index.html",
+   "asOf": "本文を確認 2026-12-10"
+  },
+  "OK-MOJ-TOUKI": {
+   "title": "法務省「相続登記の申請義務化について」",
+   "url": "https://www.moj.go.jp/MINJI/minji05_00599.html",
+   "asOf": "令和8年4月1日更新（本文を確認 2026-12-10）"
+  },
+  "OK-MOJ-JUSHO": {
+   "title": "法務省「住所等変更登記の義務化について」",
+   "url": "https://www.moj.go.jp/MINJI/minji05_00693.html",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-MOJ-ICHIRAN": {
+   "title": "法務局「法定相続情報証明制度」について",
+   "url": "https://houmukyoku.moj.go.jp/homu/page7_000013.html",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-MOJ-KOKKO": {
+   "title": "法務省「相続土地国庫帰属制度の負担金」",
+   "url": "https://www.moj.go.jp/MINJI/minji05_00471.html",
+   "asOf": "本文を確認 2026-12-10（審査手数料の額は要約で確認）"
+  },
+  "OK-MOJ-KOIKI": {
+   "title": "法務省「戸籍法の一部を改正する法律について（令和6年3月1日施行）」（戸籍証明書等の広域交付）",
+   "url": "https://www.moj.go.jp/MINJI/minji04_00082.html",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-MOJ-IGON": {
+   "title": "法務省「自筆証書遺言書保管制度」",
+   "url": "https://www.moj.go.jp/MINJI/01.html",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-MOJ-KARIBARAI": {
+   "title": "法務省「相続された預貯金債権の払戻しを認める制度について」",
+   "url": "https://www.moj.go.jp/content/001278308.pdf",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-COURT-HOUKI": {
+   "title": "裁判所「相続の放棄の申述」",
+   "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-COURT-SHINCHOU": {
+   "title": "裁判所「相続の承認又は放棄の期間の伸長」",
+   "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_25/index.html",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-COURT-KENNIN": {
+   "title": "裁判所「遺言書の検認」",
+   "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_17/index.html",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-SEIHO-SHOUKAI": {
+   "title": "生命保険協会「生命保険契約照会制度のご案内」",
+   "url": "https://www.seiho.or.jp/contact/inquiry/index.html",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-NTA-2022": {
+   "title": "国税庁 No.2022 納税者が死亡したときの確定申告（準確定申告）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+   "via": "国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"
+  },
+  "OK-NTA-4152": {
+   "title": "国税庁 No.4152 相続税の計算",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+   "asOf": "令和8年4月1日現在法令等",
+   "via": "国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"
+  },
+  "OK-NTA-4161": {
+   "title": "国税庁 No.4161 贈与財産の加算と税額控除（暦年課税）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm",
+   "via": "国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"
+  },
+  "OK-NTA-4205": {
+   "title": "国税庁 No.4205 相続税の申告と納税／No.4202 相続税の申告のために必要な準備",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+   "via": "国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"
+  },
+  "OK-NTA-YOHI": {
+   "title": "国税庁「相続税の申告要否判定コーナー」",
+   "url": "https://www.keisan.nta.go.jp/sozoku/yohihantei/top",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-NTA-3306": {
+   "title": "国税庁 No.3306 被相続人の居住用財産（空き家）を売ったときの特例",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm",
+   "via": "国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"
+  },
+  "OK-MLIT-AKIYA": {
+   "title": "国土交通省「空き家の発生を抑制するための特例措置（空き家の譲渡所得の3,000万円特別控除）」",
+   "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000030.html",
+   "asOf": "本文を確認 2026-12-10"
+  },
+  "OK-MLIT-TOKUYAKU": {
+   "title": "国土交通省「空き家の譲渡所得の特別控除」における特約等の例",
+   "url": "https://www.mlit.go.jp/jutakukentiku/house/content/001633561.pdf",
+   "via": "検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"
+  },
+  "OK-SUGINAMI-AKIYA": {
+   "title": "杉並区「空き家の譲渡所得の3,000万円特別控除（令和6年1月1日以降の譲渡）」（市区町村の案内の例）",
+   "url": "https://www.city.suginami.tokyo.jp/s093/1847.html",
+   "asOf": "更新日 2025年4月1日（本文を確認 2026-12-10）"
   }
  },
  "rules": [
@@ -1960,6 +2101,62 @@
    "src": [
     "NENCHO-R8-CHANGES"
    ]
+  },
+  {
+   "id": "ok-jusho",
+   "tools": [
+    "okuyami"
+   ],
+   "t": "住所・氏名の変更登記が義務になりました（2026年4月1日から）",
+   "s": "家や土地の登記名義人は、住所や氏名が変わってから2年以内に変更の登記をすることになりました。相続で名義人になった人も対象です。",
+   "src": [
+    "OK-MOJ-JUSHO"
+   ]
+  },
+  {
+   "id": "ok-izoku",
+   "tools": [
+    "okuyami"
+   ],
+   "t": "遺族厚生年金の見直しが決まりました（2028年4月から）",
+   "s": "2025年の年金制度改正で、子のない配偶者の遺族厚生年金の受け取り方（男女の差をなくす・60歳未満は原則5年の有期給付など）が2028年4月から変わります。",
+   "src": [
+    "OK-MHLW-IZOKU"
+   ]
+  },
+  {
+   "id": "ok-zouyo",
+   "tools": [
+    "okuyami"
+   ],
+   "t": "2027年1月から、相続税に足す生前贈与の期間が延び始めます",
+   "s": "2027年1月1日以後に亡くなった方から、相続税の計算に足す生前贈与が「亡くなる前3年」より長くなります（段階的に7年へ）。相続税がかかる家だけに関係します。",
+   "src": [
+    "OK-NTA-4152",
+    "OK-NTA-4161"
+   ]
+  },
+  {
+   "id": "ok-touki",
+   "tools": [
+    "okuyami"
+   ],
+   "t": "2024年3月以前の相続の登記の期限（2027年3月31日）が近づきました",
+   "s": "親や祖父母の名義のままの家・土地がある家は、確かめてください。",
+   "src": [
+    "OK-MOJ-TOUKI"
+   ]
+  },
+  {
+   "id": "ok-akiya",
+   "tools": [
+    "okuyami"
+   ],
+   "t": "空き家の3,000万円特例は、2027年12月31日までの売却が対象です",
+   "s": "延ばすかどうかは2026年12月時点で決まっていません。2024年からは、相続人が3人以上だと控除が2,000万円になり、売ったあとに買主が取り壊す場合も対象になっています。",
+   "src": [
+    "OK-MLIT-AKIYA"
+   ]
   }
  ],
  "texts": {
@@ -1967,5 +2164,63 @@
   "nextYearLabel": "令和9年",
   "kcBasis": "令和7年分",
   "filingKeep": "5年"
+ },
+ "okuyami": {
+  "asOf": "2026-12-11",
+  "asOfLabel": "2026年（令和8年）12月11日時点",
+  "toukiStart": "2024-04-01",
+  "toukiOld": "2027-03-31",
+  "akiyaEnd": "2027-12-31",
+  "note": "手続きの期限・窓口・書類は、上の日付の時点で国などが公表している内容です。翌年版でこのファイル（rules/<年>.json の okuyami）を見直します。",
+  "deadlines": [
+   {
+    "id": "zouyo",
+    "date": "2027-01-01",
+    "t": "生前贈与の加算の期間が延び始める",
+    "s": "2027年1月1日以後に亡くなった方から、相続税の計算に足す生前贈与の期間が、亡くなる前3年から段階的に延びます（2031年1月1日以後は7年）。相続税がかかる家だけに関係します。",
+    "tool": "souzoku",
+    "src": [
+     "OK-NTA-4152",
+     "OK-NTA-4161"
+    ]
+   },
+   {
+    "id": "touki",
+    "date": "2027-03-31",
+    "t": "2024年3月までに相続した家・土地の相続登記の期限",
+    "s": "相続登記の義務化（2024年4月1日）より前に相続した不動産も対象です。親や祖父母の名義のままの家・土地は、2027年3月31日までに相続登記が要ります（それより後に知った場合は、知った日から3年）。",
+    "src": [
+     "OK-MOJ-TOUKI"
+    ]
+   },
+   {
+    "id": "akiya",
+    "date": "2027-12-31",
+    "t": "空き家の3,000万円特例：いまの特例の売却の期限",
+    "s": "いまの特例は2027年12月31日までに売った物が対象です。延ばすかどうかは、2026年12月時点では要望の段階で決まっていません。",
+    "tool": "souzoku",
+    "src": [
+     "OK-MLIT-AKIYA"
+    ]
+   },
+   {
+    "id": "jusho",
+    "date": "2028-03-31",
+    "t": "2026年3月までに住所や名前が変わった登記名義人の、住所等変更登記の期限",
+    "s": "2026年4月1日から住所・氏名の変更登記が義務になりました（変わってから2年以内）。それより前の変更は2028年3月31日までです。",
+    "src": [
+     "OK-MOJ-JUSHO"
+    ]
+   },
+   {
+    "id": "izoku",
+    "date": "2028-04-01",
+    "t": "遺族厚生年金の見直しが始まる",
+    "s": "子のない60歳未満の配偶者の受け取り方（原則5年の有期給付など）が変わります。いま受けている方は原則として変わりません。",
+    "src": [
+     "OK-MHLW-IZOKU"
+    ]
+   }
+  ]
  }
 }

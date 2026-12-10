@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const P = require('./paths.js'); const root = P.CORE; const tool = P.tool;
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const SRC = ['src/tool.js', 'src/util.js', 'src/zip.js', 'src/guard.js', 'src/xlsx.js', 'src/rules.js', 'src/model.js', 'src/medical.js', 'src/importer.js', 'src/tax.js', 'src/ocr.js', 'src/steps.js', 'src/forms.js', 'src/history.js', 'src/checklist.js', 'src/flow.js', 'src/guides.js', 'src/tebiki.js', 'src/kojo.js', 'src/nenkin.js', 'src/fukugyo.js', 'src/kojin.js', 'src/guide-nenkin.js', 'src/guide-fukugyo.js', 'src/guide-kojin.js', 'src/demo.js'];
+const SRC = ['src/tool.js', 'src/util.js', 'src/zip.js', 'src/guard.js', 'src/xlsx.js', 'src/rules.js', 'src/model.js', 'src/medical.js', 'src/importer.js', 'src/tax.js', 'src/ocr.js', 'src/steps.js', 'src/forms.js', 'src/history.js', 'src/checklist.js', 'src/flow.js', 'src/guides.js', 'src/tebiki.js', 'src/kojo.js', 'src/nenkin.js', 'src/fukugyo.js', 'src/kojin.js', 'src/guide-nenkin.js', 'src/guide-fukugyo.js', 'src/guide-kojin.js', 'src/okuyami.js', 'src/guide-okuyami.js', 'src/demo.js'];
 const APP = fs.readdirSync(path.join(root, 'app')).filter((x) => /^app\d*\.js$/.test(x)).sort((a, b) => (parseInt(a.slice(3)) || 1) - (parseInt(b.slice(3)) || 1)).map((x) => 'app/' + x);
 const safe = (s) => s.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 const rules = fs.readdirSync(path.join(root, 'rules')).filter((x) => /^\d{4}\.json$/.test(x)).sort();

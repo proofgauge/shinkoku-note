@@ -82,7 +82,7 @@
   function addTransport(v, year, filerId, r) { const f = filing(v, year, filerId, true); const t = transportRecord(v, year, r); f.transport.push(t); return t; }
   function remove(list, id) { const i = list.findIndex((x) => x.id === id); if (i >= 0) list.splice(i, 1); return i >= 0; }
   // ---- ゴミ箱（消してもすぐには無くならない）
-  const LISTS = { medical: '医療費', transport: '交通費', selfmed: '市販薬', pension: '年金の源泉徴収票', socialIns: '保険料', documents: '書類', bizIncome: '事業の売上', bizExpense: '事業の経費' };
+  const LISTS = { medical: '医療費', transport: '交通費', selfmed: '市販薬', pension: '年金の源泉徴収票', socialIns: '保険料', documents: '書類', bizIncome: '事業の売上', bizExpense: '事業の経費', okExtra: '自分で足した手続き' };
   function getList(f, list) {
     if (list === 'bizIncome' || list === 'bizExpense') { if (!f.business) f.business = { year: null, income: [], expenses: [], allocation_note: '', map: {} }; return list === 'bizIncome' ? f.business.income : f.business.expenses; }
     return f[list] || null;
@@ -107,6 +107,8 @@
     if (list === 'pension') return (item.issuer || '') + (item.paid != null ? ' ' + U().yen(item.paid) : '');
     if (list === 'socialIns') return (SOCINS[item.kind] || '') + ' ' + U().yen(item.amount);
     if (list === 'documents') return item.kind || '';
+    if (list === 'okExtra') return '「' + (item.title || '') + '」';
+    if (list === 'okItem') { const p = SN.okuyami && SN.okuyami.proc(item.id); return p ? '「' + p.t + '」' : ''; }
     if (list === 'bizIncome' || list === 'bizExpense') return (item.account || '') + ' ' + U().yen(item.amount);
     return '';
   }

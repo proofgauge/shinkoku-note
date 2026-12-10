@@ -101,8 +101,8 @@
     const w = $('#who');
     if (!V || !V.people.length) { w.innerHTML = ''; $('#tabs').innerHTML = ''; $('#tabs').style.display = 'none'; updateTop(); return; }
     const rs = SN.rules.get(Y);
-    w.innerHTML = '<label class="row" style="margin:0"><span>だれの分</span><select id="sel-filer" aria-label="申告する人">' + peopleOptions(P) + '</select></label><label class="row" style="margin:0"><span>何年分</span><select id="sel-year" aria-label="年">' + yearsList().map((y) => '<option value="' + y + '"' + (y === Y ? ' selected' : '') + '>' + U.wareki(y) + '分（' + y + '）</option>').join('') + '</select></label>';
-    $('#ruleinfo').textContent = ' · 規則: ' + (rs ? rs.label + '（確認日 ' + rs.verifiedOn + '）' : U.wareki(Y) + '分は未収録');
+    if (SN.app.whoHTML) w.innerHTML = SN.app.whoHTML(); else w.innerHTML = '<label class="row" style="margin:0"><span>だれの分</span><select id="sel-filer" aria-label="申告する人">' + peopleOptions(P) + '</select></label><label class="row" style="margin:0"><span>何年分</span><select id="sel-year" aria-label="年">' + yearsList().map((y) => '<option value="' + y + '"' + (y === Y ? ' selected' : '') + '>' + U.wareki(y) + '分（' + y + '）</option>').join('') + '</select></label>';
+    $('#ruleinfo').textContent = SN.app.ruleInfo ? SN.app.ruleInfo() : ' · 規則: ' + (rs ? rs.label + '（確認日 ' + rs.verifiedOn + '）' : U.wareki(Y) + '分は未収録');
     const tabs = SN.steps.visibleTabs(V, F(false)); const lab = Object.fromEntries(SN.steps.TABS);
     const nav = $('#tabs'); nav.style.display = ''; nav.innerHTML = tabs.map((t) => '<button data-tab="' + t + '"' + (t === TAB ? ' aria-current="page"' : '') + '>' + E(lab[t]) + '</button>').join('');
     updateTop();

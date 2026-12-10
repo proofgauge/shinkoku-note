@@ -27,7 +27,7 @@ main { max-width: 64rem; margin: 0 auto; padding: .5rem 1rem 3rem; } main:focus 
 :focus-visible { outline: 4px solid #f5a623 !important; outline-offset: 2px; }
 label { display: block; margin: .4rem 0; } label > span.l { display: block; font-weight: bold; font-size: .95rem; }
 small.off { font-size: .75em; color: var(--mut); font-weight: normal; margin-left: .2em; }
-input[type=text], input[type=number], input:not([type]), select, textarea { font-family: inherit; font-size: 1.05rem; padding: .45rem .55rem; border: 2px solid var(--line); border-radius: .4rem; background: #fff; color: var(--fg); width: 100%; max-width: 28rem; min-height: 2.6rem; }
+input[type=text], input[type=number], input[type=date], input:not([type]), select, textarea { font-family: inherit; font-size: 1.05rem; padding: .45rem .55rem; border: 2px solid var(--line); border-radius: .4rem; background: #fff; color: var(--fg); width: 100%; max-width: 28rem; min-height: 2.6rem; }
 input.short { max-width: 10rem; } textarea { max-width: 100%; min-height: 7rem; }
 input[type=checkbox], input[type=radio] { width: 1.4rem; height: 1.4rem; vertical-align: middle; margin-right: .3rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .2rem 1rem; }
@@ -140,3 +140,35 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
 /* 免責（どの画面でも下に1か所だけ） */
 .menseki { max-width: 64rem; margin: 1.5rem auto 0; padding: .6rem 1rem; border-top: 2px solid var(--line); font-size: .9rem; color: var(--fg); }
 .menseki summary { cursor: pointer; font-weight: bold; } .menseki ul { margin: .4rem 0 0; padding-left: 1.2rem; } .menseki li { margin: .2rem 0; }
+
+/* おくやみノート */
+.okmeta{font-size:1.05rem;margin:.2rem 0 .8rem}
+.okitem .okhead{display:flex;gap:.7rem;align-items:flex-start}
+.okitem .okt{flex:1;min-width:0}
+.okchk{flex:none;width:2.6rem;height:2.6rem;border:3px solid #1f5fbf;border-radius:8px;background:#fff;font-size:1.5rem;line-height:1;color:#0a7a2f;cursor:pointer}
+.okchk[aria-pressed="true"]{background:#e6f5ea;border-color:#0a7a2f}
+.okitem.st-done .okt b{text-decoration:line-through;color:#555}
+.okitem.st-late{border-left:6px solid #b3261e}
+.okitem.st-soon{border-left:6px solid #c77700}
+.okitem.maybe{border-style:dashed}
+.okna{opacity:.6}
+.okbody{border-top:1px solid #d5dbe3;margin-top:.6rem;padding-top:.6rem}
+.okmsg{background:#fff7e0;border-left:4px solid #c77700;padding:.5rem .7rem}
+.okopts{display:grid;gap:.6rem;margin:.8rem 0}
+.okbig{min-height:3.4rem;text-align:left;font-size:1.05rem;width:100%}
+.okbig.on{outline:4px solid #0a7a2f}
+.okopt{display:flex;gap:.6rem;align-items:center;min-height:3rem;border:2px solid #d5dbe3;border-radius:10px;padding:.4rem .7rem}
+.okopt input{width:1.6rem;height:1.6rem}
+.okoff li.done{color:#666;text-decoration:line-through}
+.okcount b{font-size:1.2rem}
+.okdate{display:inline-block;background:#eef3fb;border-radius:6px;padding:.1rem .45rem}
+.okdl.past{opacity:.6}
+.okwho{font-weight:700}
+.okday{white-space:nowrap}
+.badge.b-ng{background:#b3261e;color:#fff}
+.via{color:#555}
+@media (max-width:600px){.okday{display:none}.okitem .okhead{flex-wrap:wrap}}
+@media print{.okchk{border:1px solid #333}.okitem{break-inside:avoid}}
+.warn:empty{display:none}
+@media (max-width:600px){.okitem .okt{flex:1 1 calc(100% - 3.6rem)}.okitem .okhead [data-ops]{order:3;margin-left:3.3rem}.bname{white-space:nowrap}}
+@media (max-width:600px){.yearbadge{font-size:.72rem;padding:.1rem .4rem;margin-left:.3rem}}

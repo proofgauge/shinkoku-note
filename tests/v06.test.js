@@ -97,7 +97,7 @@ test('v0.3 の申告ノートのファイルは、副業ノート・個人事業
 
 test('申告ノート v0.5: 「どのノートを使えばいいか」の小さな画面（画面は2つ、手引きは持たない）', () => withTool('shinkoku', () => {
   assert.deepEqual(SN.tool.tabs, ['home', 'settings']); assert.deepEqual(SN.tool.chapters, []);
-  assert.equal(SN.tool.id, 'shinkoku'); assert.equal(SN.tool.version, '0.5.1');
+  assert.equal(SN.tool.id, 'shinkoku'); assert.equal(SN.tool.version, '0.5.2');
   for (const t of ['nenkin', 'fukugyo', 'kojin', 'iryouhi', 'nenmatsu']) assert.ok(SN.TOOLS[t] && SN.TOOLS[t].version, t + ' の道具がある');
 }));
 test('申告ノート v0.5: v0.3 のファイルは消えずに読め、中身ぶんだけ合うノートを案内できる', () => withTool('shinkoku', () => {

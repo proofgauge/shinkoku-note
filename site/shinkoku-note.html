@@ -36,7 +36,7 @@ main { max-width: 64rem; margin: 0 auto; padding: .5rem 1rem 3rem; } main:focus 
 :focus-visible { outline: 4px solid #f5a623 !important; outline-offset: 2px; }
 label { display: block; margin: .4rem 0; } label > span.l { display: block; font-weight: bold; font-size: .95rem; }
 small.off { font-size: .75em; color: var(--mut); font-weight: normal; margin-left: .2em; }
-input[type=text], input[type=number], input:not([type]), select, textarea { font-family: inherit; font-size: 1.05rem; padding: .45rem .55rem; border: 2px solid var(--line); border-radius: .4rem; background: #fff; color: var(--fg); width: 100%; max-width: 28rem; min-height: 2.6rem; }
+input[type=text], input[type=number], input[type=date], input:not([type]), select, textarea { font-family: inherit; font-size: 1.05rem; padding: .45rem .55rem; border: 2px solid var(--line); border-radius: .4rem; background: #fff; color: var(--fg); width: 100%; max-width: 28rem; min-height: 2.6rem; }
 input.short { max-width: 10rem; } textarea { max-width: 100%; min-height: 7rem; }
 input[type=checkbox], input[type=radio] { width: 1.4rem; height: 1.4rem; vertical-align: middle; margin-right: .3rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .2rem 1rem; }
@@ -149,6 +149,38 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
 /* 免責（どの画面でも下に1か所だけ） */
 .menseki { max-width: 64rem; margin: 1.5rem auto 0; padding: .6rem 1rem; border-top: 2px solid var(--line); font-size: .9rem; color: var(--fg); }
 .menseki summary { cursor: pointer; font-weight: bold; } .menseki ul { margin: .4rem 0 0; padding-left: 1.2rem; } .menseki li { margin: .2rem 0; }
+
+/* おくやみノート */
+.okmeta{font-size:1.05rem;margin:.2rem 0 .8rem}
+.okitem .okhead{display:flex;gap:.7rem;align-items:flex-start}
+.okitem .okt{flex:1;min-width:0}
+.okchk{flex:none;width:2.6rem;height:2.6rem;border:3px solid #1f5fbf;border-radius:8px;background:#fff;font-size:1.5rem;line-height:1;color:#0a7a2f;cursor:pointer}
+.okchk[aria-pressed="true"]{background:#e6f5ea;border-color:#0a7a2f}
+.okitem.st-done .okt b{text-decoration:line-through;color:#555}
+.okitem.st-late{border-left:6px solid #b3261e}
+.okitem.st-soon{border-left:6px solid #c77700}
+.okitem.maybe{border-style:dashed}
+.okna{opacity:.6}
+.okbody{border-top:1px solid #d5dbe3;margin-top:.6rem;padding-top:.6rem}
+.okmsg{background:#fff7e0;border-left:4px solid #c77700;padding:.5rem .7rem}
+.okopts{display:grid;gap:.6rem;margin:.8rem 0}
+.okbig{min-height:3.4rem;text-align:left;font-size:1.05rem;width:100%}
+.okbig.on{outline:4px solid #0a7a2f}
+.okopt{display:flex;gap:.6rem;align-items:center;min-height:3rem;border:2px solid #d5dbe3;border-radius:10px;padding:.4rem .7rem}
+.okopt input{width:1.6rem;height:1.6rem}
+.okoff li.done{color:#666;text-decoration:line-through}
+.okcount b{font-size:1.2rem}
+.okdate{display:inline-block;background:#eef3fb;border-radius:6px;padding:.1rem .45rem}
+.okdl.past{opacity:.6}
+.okwho{font-weight:700}
+.okday{white-space:nowrap}
+.badge.b-ng{background:#b3261e;color:#fff}
+.via{color:#555}
+@media (max-width:600px){.okday{display:none}.okitem .okhead{flex-wrap:wrap}}
+@media print{.okchk{border:1px solid #333}.okitem{break-inside:avoid}}
+.warn:empty{display:none}
+@media (max-width:600px){.okitem .okt{flex:1 1 calc(100% - 3.6rem)}.okitem .okhead [data-ops]{order:3;margin-left:3.3rem}.bname{white-space:nowrap}}
+@media (max-width:600px){.yearbadge{font-size:.72rem;padding:.1rem .4rem;margin-left:.3rem}}
 </style>
 </head>
 <body>
@@ -180,8 +212,8 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
 <input type="file" id="f-prev" accept=".xlsx" hidden>
 <input type="file" id="f-biz" accept=".json,application/json" hidden>
 <details class="menseki noprint" id="menseki"><summary>免責</summary><ul><li id="menseki-basis" hidden></li><li>このノートは現状のまま提供します。内容が完全・正確であることは保証しません。</li><li>税の決まり・様式・技術は変わるため、ここに書いたことに絶対はありません。必ず国税庁の最新の情報で確かめてください。</li><li>一般的な案内で、個別の税務相談ではありません。個別のことは、税務署か税理士に相談してください。</li><li>申告する内容は、申告する人の責任で決めてください。</li><li>このノートを使ったことで生じた損害（追加の税金・加算税・受けられなかった還付などを含む）について、作った人は責任を負いません。</li><li>国・税務署などの公的機関とは関係ありません。</li></ul></details>
-<footer class="foot noprint">申告ノート v0.5.1 · MIT License · proofgauge<span id="ruleinfo"></span></footer>
-<script>globalThis.SN_TOOL = "shinkoku"; globalThis.SN_VERSION = "0.5.1";
+<footer class="foot noprint">申告ノート v0.5.2 · MIT License · proofgauge<span id="ruleinfo"></span></footer>
+<script>globalThis.SN_TOOL = "shinkoku"; globalThis.SN_VERSION = "0.5.2";
 /* ---- src/tool.js ---- */
 /* 3つの道具（申告ノート・医療費ノート・年末調整ノート）の違いを、ここ1か所にまとめる。
  * 計算・画面の部品・保存の形は3つで共通。どの道具のファイルも、ほかの道具で開ける（見せる画面だけが違う）。
@@ -192,7 +224,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
   const COMMON_YOUGO = ['確定申告', '還付申告', '源泉徴収票', '収入', '所得', '控除', '確定申告書等作成コーナー', 'e-Tax', 'マイナポータル'];
   const TOOLS = {
     shinkoku: {
-      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.5.1', key: 'shinkoku-note.v1',
+      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.5.2', key: 'shinkoku-note.v1',
       what: 'どのノートを使えばいいか',
       intro: '確定申告の準備を、目的に合わせた5つのノートに分けました。このページで、あなたに合うノートが分かります。',
       roles: ['pension'],
@@ -264,6 +296,21 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
       datesOut: ['nenkin-etax-reg', 'pension-slip', 'socins-notice', 'nencho-certs', 'nencho-submit', 'nencho-dec', 'salary-slip', 'kokunen', 'iryou-notice', 'mnp-iryou'],
       nta: false
     },
+    okuyami: {
+      id: 'okuyami', name: 'おくやみノート', logo: '悼', slug: 'okuyami-note', version: '0.1.0', key: 'okuyami-note.v1',
+      what: '家族が亡くなったあとの手続き',
+      tebikiIntro: '亡くなったあとの手続きの進め方を、やさしい言葉でまとめました。どれも国などの資料（出典）にもとづきます。',
+      intro: '家族が亡くなったあとの手続きを、期限の近い順に1つずつ進めるノートです。いつまでに・どこへ・誰が・何を持って行くかが分かります。',
+      roles: ['family'],
+      roleLabel: { family: '亡くなった方の家族' }, roleHelp: { family: '' },
+      tabs: ['home', 'okyaru', 'okmado', 'okshorui', 'ok2027', 'tebiki', 'settings'],
+      tabLabel: { home: '今日やること' },
+      chapters: ['ippon-okuyami', 'ok-madoguchi', 'ok-shorui', 'ok-okane', 'ok-nenkin', 'ok-souzoku', 'ok-fudosan', 'ok-machigai', 'ok-faq', 'ok-soudan', 'henko', 'yougo'],
+      forms: [],
+      yougoIn: ['死亡届', '火葬許可証', '戸籍', '除籍', '改製原戸籍', '広域交付', '住民票の除票', '法定相続情報一覧図', '相続人', '法定相続分', '相続放棄', '限定承認', '単純承認', '検認', '遺産分割', '遺産分割協議書', '未支給年金', '遺族年金', '準確定申告', '相続税', '相続登記', '相続人申告登記', '葬祭費', '埋葬料', '印鑑証明書', '残高証明書', '名寄帳', 'おくやみ窓口', '生計を同じくする', '世帯主', '資格確認書'],
+      datesIn: [],
+      nta: false
+    },
     nenkin: {
       id: 'nenkin', name: '年金ノート', logo: '金', slug: 'nenkin-note', version: '0.1.2', key: 'nenkin-note.v1',
       what: '年金をもらう人の確定申告',
@@ -281,7 +328,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
     }
   };
   // その画面がどの道具にあるか（ほかの道具の画面へのリンクを押したときの案内に使う）
-  const HOME_OF = { ippon: 'nenkin', work: 'fukugyo', kojo: 'fukugyo', medical: 'iryouhi', nencho: 'nenmatsu', pension: 'nenkin', business: 'kojin', docs: 'nenkin', result: 'nenkin', guides: 'iryouhi', forms: 'kojin', kc: 'nenkin', flow: 'nenmatsu', schedule: 'nenkin' };
+  const HOME_OF = { ippon: 'nenkin', work: 'fukugyo', kojo: 'fukugyo', medical: 'iryouhi', nencho: 'nenmatsu', pension: 'nenkin', business: 'kojin', docs: 'nenkin', result: 'nenkin', guides: 'iryouhi', forms: 'kojin', kc: 'nenkin', flow: 'nenmatsu', schedule: 'nenkin', okyaru: 'okuyami', okmado: 'okuyami', okshorui: 'okuyami', ok2027: 'okuyami' };
   function useTool(id) { if (!TOOLS[id]) throw new Error('道具がありません: ' + id); SN.tool = TOOLS[id]; return SN.tool; }
   const T = () => SN.tool;
   function hasTab(tab) { return T().tabs.includes(tab); }
@@ -717,7 +764,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
   function addTransport(v, year, filerId, r) { const f = filing(v, year, filerId, true); const t = transportRecord(v, year, r); f.transport.push(t); return t; }
   function remove(list, id) { const i = list.findIndex((x) => x.id === id); if (i >= 0) list.splice(i, 1); return i >= 0; }
   // ---- ゴミ箱（消してもすぐには無くならない）
-  const LISTS = { medical: '医療費', transport: '交通費', selfmed: '市販薬', pension: '年金の源泉徴収票', socialIns: '保険料', documents: '書類', bizIncome: '事業の売上', bizExpense: '事業の経費' };
+  const LISTS = { medical: '医療費', transport: '交通費', selfmed: '市販薬', pension: '年金の源泉徴収票', socialIns: '保険料', documents: '書類', bizIncome: '事業の売上', bizExpense: '事業の経費', okExtra: '自分で足した手続き' };
   function getList(f, list) {
     if (list === 'bizIncome' || list === 'bizExpense') { if (!f.business) f.business = { year: null, income: [], expenses: [], allocation_note: '', map: {} }; return list === 'bizIncome' ? f.business.income : f.business.expenses; }
     return f[list] || null;
@@ -742,6 +789,8 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
     if (list === 'pension') return (item.issuer || '') + (item.paid != null ? ' ' + U().yen(item.paid) : '');
     if (list === 'socialIns') return (SOCINS[item.kind] || '') + ' ' + U().yen(item.amount);
     if (list === 'documents') return item.kind || '';
+    if (list === 'okExtra') return '「' + (item.title || '') + '」';
+    if (list === 'okItem') { const p = SN.okuyami && SN.okuyami.proc(item.id); return p ? '「' + p.t + '」' : ''; }
     if (list === 'bizIncome' || list === 'bizExpense') return (item.account || '') + ' ' + U().yen(item.amount);
     return '';
   }
@@ -1339,7 +1388,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
 (function (G) {
   'use strict';
   const SN = G.SN = G.SN || {};
-  const BASE_LABEL = { pension: '年金をもらっている', employee: '会社員', business: '個人事業', helper: '親の分を手伝う', self: '自分や家族の医療費をまとめる' };
+  const BASE_LABEL = { family: '亡くなった方の家族', pension: '年金をもらっている', employee: '会社員', business: '個人事業', helper: '親の分を手伝う', self: '自分や家族の医療費をまとめる' };
   const BASE_HELP = { pension: '年金の源泉徴収票と医療費をまとめます', employee: '会社の年末調整で済むか、確定申告が要るかを確かめます', business: '売上と経費をまとめ、収支内訳書の数字を出します', helper: '親の書類と医療費をまとめ、手伝う人用の手順書を出します', self: '領収書を入れると、医療費控除の数字が出ます' };
   // 道具ごとに、選べる立場と、その言い方を変える
   function roleLabels() { const t = SN.tool; const o = {}; for (const k of t.roles) o[k] = (t.roleLabel && t.roleLabel[k]) || BASE_LABEL[k]; return o; }
@@ -1347,9 +1396,9 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
   function roleName(k) { const t = SN.tool; return (t.roleLabel && t.roleLabel[k]) || BASE_LABEL[k] || ''; }
   const BASE_TABS = [
     ['home', 'はじめに'], ['ippon', '一本道'], ['nencho', '年末調整'], ['medical', '医療費'], ['pension', '年金'], ['work', '仕事の収入'], ['kojo', '控除'], ['business', '売上・経費'], ['flow', '年末調整で済む？'],
-    ['docs', '書類の置き場所'], ['schedule', '届く時期'], ['kc', '作成コーナーの入力'], ['forms', '国の様式'], ['guides', '手順書'], ['tebiki', '手引き'], ['result', '出したあと'], ['settings', '設定']
+    ['docs', '書類の置き場所'], ['schedule', '届く時期'], ['kc', '作成コーナーの入力'], ['forms', '国の様式'], ['guides', '手順書'], ['tebiki', '手引き'], ['result', '出したあと'], ['okyaru', 'やること一覧'], ['okmado', '窓口と持ち物'], ['okshorui', '書類のそろえ方'], ['ok2027', '近い締め切り'], ['settings', '設定']
   ];
-  function tabs() { const t = SN.tool; return BASE_TABS.filter((x) => t.tabs.includes(x[0])).map((x) => [x[0], (t.tabLabel && t.tabLabel[x[0]]) || x[1]]); }
+  function tabs() { const t = SN.tool; const base = t.id === 'okuyami' ? t.tabs.map((k) => BASE_TABS.find((x) => x[0] === k)).filter(Boolean) : BASE_TABS; return base.filter((x) => t.tabs.includes(x[0])).map((x) => [x[0], (t.tabLabel && t.tabLabel[x[0]]) || x[1]]); }
   const BY_ROLE = {
     pension: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'tebiki', 'result', 'settings'],
     helper: ['home', 'medical', 'pension', 'docs', 'schedule', 'kc', 'forms', 'guides', 'tebiki', 'result', 'settings'],
@@ -1376,6 +1425,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
     const f = SN.model.filing(v, year, filerId, false); const role = (v.settings && v.settings.role) || SN.tool.roles[0]; const tool = SN.tool.id;
     if (!f) return [{ id: 'start', label: SN.util.wareki(year) + '分を始める', tab: 'home', act: 'newyear', done: false }];
     const st = [];
+    if (tool === 'okuyami') return SN.okuyami.today3(f, SN.util.todayISO(), 99).map((x) => ({ id: x.id, label: x.p.t, tab: 'okyaru', done: false }));
     if (tool === 'nenmatsu') {
       st.push({ id: 'nencho', label: '年末調整の書類を確かめて出す', hint: '質問に答えると、出す申告書と証明書が分かります', tab: 'nencho', done: !!(f.nencho && f.nencho.done) });
       st.push({ id: 'flow', label: '確定申告も要るか確かめる', hint: '当てはまる物に印を付けるだけ', tab: 'flow', done: !!f.flowAnswers });
@@ -2903,12 +2953,487 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
   SN.guideKojin = {};
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ---- src/okuyami.js ---- */
+/* おくやみノート: 家族が亡くなったあとの手続きを、期限の近い順・窓口ごとに並べる（手続きの一覧・期限の数え方・質問での絞り込み・書類）
+ * 手続きの中身はこのノートのために書いた物。期限・窓口・書類は国・法務省・年金機構・裁判所などの資料（rules/<年>.json の sources の鍵）にもとづく。
+ * 当てはめて並べるだけ。個別の相談（あなたは何をすべきか）には答えない。申告書・遺産分割協議書・登記申請書は作らない。 */
+(function (G) {
+  'use strict';
+  const SN = G.SN = G.SN || {};
+  const U = () => SN.util;
+  // ---- 期限の時期（一本道の区切り）
+  const BUCKETS = [
+    ['soon', 'すぐ（亡くなった当日〜数日）', '病院・葬儀・当面のお金。役所の届けは葬儀社が代わりに出すことも多いです。'],
+    ['d7', '7日以内', '死亡届。出すと火葬の許可証がもらえます。'],
+    ['d14', '10日・14日以内', '年金を止める・健康保険と介護保険を返す・世帯主を変える。'],
+    ['m1', '1か月ごろまで', '期限はゆるいけれど、あとの手続きの準備になる物（書類集め・お金の確認・解約）。'],
+    ['m3', '3か月以内', '相続するか・放棄するかを決める期限。借金が心配なら最優先です。'],
+    ['m4', '4か月以内', '亡くなった方の分の所得税の申告（準確定申告）。'],
+    ['m10', '10か月以内', '遺産の分け方を決める・相続税の申告（かかる人だけ）。'],
+    ['y3', '3年以内', '家や土地の名義変更（相続登記）・家を売るときの特例・保険金の請求。'],
+    ['later', 'それ以降（2年・5年など）', '遺族年金・葬祭費などの請求の期限。早めが安心です。']
+  ];
+  const BLABEL = Object.fromEntries(BUCKETS.map((b) => [b[0], b[1]]));
+  // ---- 窓口
+  const OFFICES = {
+    shiyakusho: ['市区町村の役所', '市役所・区役所・町村役場。「おくやみ窓口（おくやみコーナー）」があれば、そこでまとめて案内してもらえます。'],
+    nenkin: ['年金事務所', '日本年金機構の窓口。郵送でも出せます。行く前に予約すると待たずに済みます（ねんきんダイヤル）。'],
+    ginko: ['銀行・郵便局', '亡くなった方の口座がある金融機関。各社で書類が少しずつ違うので、先に電話で聞くと二度手間が減ります。'],
+    houmu: ['法務局', '家や土地の名義変更（相続登記）・法定相続情報一覧図・遺言書の保管。'],
+    zeimu: ['税務署', '亡くなった方の住所の税務署。準確定申告・相続税。'],
+    katei: ['家庭裁判所', '亡くなった方の最後の住所の家庭裁判所。相続放棄・遺言書の検認。'],
+    kaisha: ['勤務先・会社の健康保険', '亡くなった方が会社員だったときの勤め先と、協会けんぽ・健康保険組合。'],
+    hoken: ['保険会社', '生命保険の会社。契約先が分からなければ生命保険協会の照会制度。'],
+    hello: ['ハローワーク', '失業給付を受けていた方の手続き。'],
+    rouki: ['労働基準監督署', '仕事中・通勤中の事故が原因のとき（労災）。'],
+    sonota: ['そのほか', '葬儀社・電気・ガス・水道・携帯・カード会社・警察署など。'],
+    ie: ['家の中で', '書類を探す・家族で決める。']
+  };
+  // ---- 書類（どこで・どうやって取るか）
+  const DOCS = {
+    shindan: { t: '死亡診断書（死体検案書）のコピー', where: '病院（医師）からもらう', how: '死亡届と1枚になっています。原本は死亡届と一緒に役所に出すので、出す前にコピーを5枚ほど取っておきます。保険の請求などで使います。', src: ['OK-KOSEKI'] },
+    koseki: { t: '亡くなった方の、生まれてから亡くなるまでの戸籍', where: '市区町村の窓口（本籍地でなくても、まとめて請求できる「広域交付」）', how: '「亡くなった方の出生から死亡までの戸籍（除籍・改製原戸籍を含む）を全部」と頼みます。広域交付は本人・配偶者・父母や子など直系の家族が、窓口で請求できます（郵送や代理人は不可）。兄弟姉妹は原則請求できません。手数料は1通ごと（金額は窓口で確かめてください）。', src: ['OK-MOJ-KOIKI'] },
+    kosekiH: { t: '相続人の今の戸籍', where: '市区町村の窓口（広域交付）', how: '相続人それぞれの戸籍。亡くなった日より後に取った物を使います。', src: ['OK-MOJ-KOIKI'] },
+    joshou: { t: '亡くなった方の住民票の除票', where: '亡くなった方の最後の住所の市区町村', how: '死亡届が受理されて住民票が消えたあとに取れます（数日かかることがあります）。', src: ['OK-NENKIN-SHIBOU'] },
+    setai: { t: '請求する人の世帯全員の住民票', where: '請求する人の住所の市区町村（コンビニ交付ができる所も）', how: '年金の請求ではマイナンバーを書けば省略できることがあります。', src: ['OK-NENKIN-SHIBOU'] },
+    inkan: { t: '相続人の印鑑証明書', where: '相続人それぞれの住所の市区町村（マイナンバーカードでコンビニ交付ができる所も）', how: '銀行・相続登記・相続税で、相続人全員の分が要ることがあります。取ってから何か月以内の物、と決めている窓口があるので、使う直前に取ります。', src: ['OK-NTA-4205'] },
+    ichiran: { t: '法定相続情報一覧図の写し', where: '法務局（無料）', how: '戸籍の束を一度法務局に出すと、相続人の関係を1枚にまとめた証明を、必要な枚数だけ無料で出してもらえます。銀行・年金・相続登記・相続税で、戸籍の束の代わりに使えます。作らなくても手続きはできます。', src: ['OK-MOJ-ICHIRAN'] },
+    honnin: { t: '手続きする人の本人確認書類', where: '手元（運転免許証・マイナンバーカードなど）', how: 'ほぼすべての窓口で見せます。', src: [] },
+    shousho: { t: '亡くなった方の年金証書（年金決定通知書）', where: '家の中（年金の書類の束）', how: '見つからなくても届け出はできます。年金事務所に相談します。', src: ['OK-NENKIN-SHIBOU'] },
+    tsuchou: { t: 'お金を受け取る人の通帳の写し', where: '手元', how: '金融機関名・支店名・口座番号・名義のフリガナが見えるページ。', src: ['OK-NENKIN-SHIBOU'] },
+    hokensho: { t: '亡くなった方の保険証・資格確認書', where: '家の中', how: '国民健康保険・後期高齢者医療・会社の健康保険の物。返すときに使います。', src: ['OK-GOV-TETSUZUKI'] },
+    kaigo: { t: '介護保険の被保険者証', where: '家の中', how: '65歳以上の方や介護の認定を受けていた方。', src: ['OK-GOV-TETSUZUKI'] },
+    ryoushu: { t: '葬儀の領収書・会葬礼状', where: '葬儀社', how: '葬祭費・埋葬料の請求と、相続税の葬式費用で使います。なくさないように1か所にまとめます。', src: ['OK-KENPO-MAISOU'] },
+    hyouka: { t: '固定資産評価証明書（または課税明細書）', where: '不動産がある市区町村（東京23区は都税事務所）', how: '相続登記で使います。毎年春に届く固定資産税の課税明細書で、どこに不動産があるかも分かります。', src: ['OK-MOJ-TOUKI'] },
+    gensen: { t: '亡くなった方の源泉徴収票（年金・給与）', where: '日本年金機構・勤め先', how: '準確定申告で使います。亡くなった年の分は、遺族に届くか、頼むと出してもらえます。', src: ['OK-NTA-2022'] },
+    zandaka: { t: '預貯金の残高証明書', where: '各金融機関', how: '亡くなった日の残高を証明してもらいます。相続税がかかるか見るとき・遺産を分けるときに使います。', src: ['OK-NTA-4205'] },
+    yuigon: { t: '遺言書（検認済み、または遺言書情報証明書）', where: '家の中・公証役場・法務局', how: '自筆の遺言書は家庭裁判所の検認を受けてから使います（法務局で保管していた物と公正証書遺言は検認不要）。', src: ['OK-COURT-KENNIN', 'OK-MOJ-IGON'] },
+    kyougi: { t: '遺産分割協議書（相続人でまとめた物）', where: '相続人どうしで作る', how: '誰が何を受け継ぐかを相続人全員で決めて書面にした物。このノートでは作りません。自分たちで作るか、司法書士・弁護士・税理士などに頼みます。', src: ['OK-NTA-4205'] },
+    shaken: { t: '車検証', where: '車の中', how: '名義変更・廃車で使います。', src: [] }
+  };
+  // ---- 手続き
+  // c: 当てはまる条件 [質問の鍵, 当てはまる答え…]（全部満たすと「当てはまる」。答えていない・分からないは「たぶん」）。ex: 当てはまる物の印
+  // due: d=日（知った日／亡くなった日を1日目として数える） m=月（応当日） y=年 fix=決まった日 touki=相続登記 akiya=空き家の特例 txt=文字だけ
+  const PROCS = [
+    { id: 'A01', b: 'soon', t: '死亡診断書を受け取り、コピーを取る', off: '死亡診断書（死体検案書）', o: ['sonota'], who: '家族', docs: [], c: [], due: { k: 'txt', text: '当日（病院で）' },
+      why: '死亡届に付いていて、役所に出すと手元に残りません。保険・年金・銀行で写しを求められることがあります。', l: ['病院で死亡診断書（警察が関わったときは死体検案書）を受け取ります。', '死亡届の左半分が届出用紙、右半分が死亡診断書です。', 'コンビニなどで5枚ほどコピーを取ってから、原本を役所に出します。'], src: ['OK-KOSEKI'] },
+    { id: 'A02', b: 'soon', t: '葬儀社を決め、火葬の日を決める', o: ['sonota'], who: '喪主', docs: ['shindan'], c: [], due: { k: 'txt', text: 'すぐ' },
+      why: '火葬には役所の許可が要ります。多くの葬儀社は死亡届の提出を代わりにしてくれます（届出人の欄は家族が書きます）。', l: ['葬儀社に連絡し、ご遺体の搬送と安置をお願いします。', '死亡届を葬儀社が代わりに出すか確かめます。届出人の欄は家族が書きます。', '葬儀の領収書は、あとで葬祭費・埋葬料の請求に使うので取っておきます。'], src: ['OK-KOSEKI'] },
+    { id: 'A03', b: 'soon', t: '親族・勤め先・施設・ケアマネジャーに連絡する', o: ['ie'], who: '家族', docs: [], c: [], due: { k: 'txt', text: 'すぐ' }, why: '勤め先や施設は、それぞれの手続き（保険証の返却・退所）を始めます。', l: ['親族、勤め先（会社員だった場合）、施設、ケアマネジャー、かかりつけの病院に知らせます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'A04', b: 'soon', t: '遺言書があるか探す（見つけても開けない）', o: ['ie', 'houmu'], who: '家族', docs: [], c: [], due: { k: 'txt', text: 'すぐ〜1か月' },
+      why: '遺言書があると、遺産の分け方や手続きが変わります。封のある自筆の遺言書は、家庭裁判所で開けます（検認）。', l: ['自宅の金庫・仏壇・机・貸金庫を探します。', '法務局の「遺言書保管所」に預けていないか、公証役場で公正証書遺言を作っていないかも確かめられます。', '封のある自筆の遺言書は開けずに、家庭裁判所の検認を申し立てます（3か月以内の項目）。'], miss: ['自筆の遺言書をその場で開けてしまう: 検認の前に開けないでください。'], src: ['OK-MOJ-IGON', 'OK-COURT-KENNIN'] },
+    { id: 'A05', b: 'soon', t: '当面のお金の出どころを決める', o: ['ginko'], who: '喪主・家族', docs: [], c: [], due: { k: 'txt', text: 'すぐ' },
+      why: '金融機関は口座の持ち主が亡くなったと知ると、口座からの出し入れを止めます。葬儀費用をどこから出すかを先に決めます。', l: ['葬儀費用・入院費の支払いを、誰がどこから立て替えるか家族で決めます。', '口座が止まったあとでも、遺産を分ける前に一定額までは相続人が1人で払い戻してもらえる制度があります（1か月ごろの項目）。', '立て替えた費用の領収書は取っておきます。'], miss: ['亡くなったあとに家族がキャッシュカードで勝手に引き出す: あとで相続人どうしのもめごとになりやすいので、使い道と領収書を残します。'], src: ['OK-MOJ-KARIBARAI'] },
+    { id: 'B01', b: 'd7', t: '死亡届を出す', off: '死亡届', o: ['shiyakusho'], who: '同居の親族など（届出人）。窓口へ持って行くのは葬儀社でもよい', docs: ['shindan', 'honnin'], c: [], due: { k: 'd', n: 7, from: 'known', note: '死亡を知った日から7日以内（国外で亡くなったときは3か月以内）' },
+      why: '亡くなったことを戸籍に載せる届けです。出すと火葬（埋葬）の許可証がもらえます。', l: ['死亡届の左半分（届出人の欄など）を書きます。右半分は医師が書いた死亡診断書です。', '亡くなった場所・亡くなった方の本籍地・届出人の住所のどれかの市区町村の役所に出します。', '受け取られると「火葬許可証」が出ます。火葬のあと、火葬場で印をもらい「埋葬許可証」として納骨まで保管します。'], miss: ['コピーを取る前に出してしまう。', '火葬許可証（埋葬許可証）をなくす: 納骨のときに要ります。'], src: ['OK-KOSEKI', 'OK-GOV-TETSUZUKI'] },
+    { id: 'B02', b: 'd7', t: 'おくやみ窓口があれば、ほかの手続きもまとめて聞く', o: ['shiyakusho'], who: '家族', docs: ['honnin'], c: [], due: { k: 'txt', text: '死亡届と同じ日が楽' },
+      why: '一部の市区町村には、亡くなったあとの役所の手続きをまとめて案内する「おくやみ窓口」があります（無い所も多い）。', l: ['役所のホームページで「おくやみ」と調べるか、電話で聞きます。予約制の所があります。', 'このノートの「窓口と持ち物」を印刷して持って行くと、聞き忘れが減ります。'], src: ['OK-SOUMU-OKUYAMI'] },
+    { id: 'C01', b: 'd14', t: '年金を止める（年金受給権者死亡届）', off: '年金受給権者死亡届（報告書）', o: ['nenkin'], who: '遺族', docs: ['shousho', 'honnin'], c: [['pension', 'kosei', 'kokumin', 'izoku']], due: { k: 'd', n: 10, from: 'death', note: '厚生年金は10日以内・国民年金は14日以内（早い方の日を出しています）' },
+      why: '止めないと年金が振り込まれ続け、あとで返すことになります。日本年金機構にマイナンバーが登録されている方は、この届けは原則いりません。ただし、まだ受け取っていない年金（未支給年金）があるときは、次の「未支給年金の請求」の1枚を出します。', l: ['年金証書か振込通知書で、基礎年金番号を確かめます。', '未支給年金の請求と兼ねた1枚の用紙（死亡届兼未支給年金請求書）を出すのがふつうです（次の項目）。', '年金事務所へ郵送するか、予約して窓口へ。電子申請もできます。'], miss: ['亡くなった月の分の年金は、遺族が受け取れます（未支給年金）。止めるだけで終わりにしない。'], late: '遅れても出せます。多く振り込まれた分は返すことになります。', src: ['OK-NENKIN-FAQ', 'OK-NENKIN-SHIBOU'] },
+    { id: 'C02', b: 'd14', t: 'まだ受け取っていない年金を請求する（未支給年金）', off: '未支給年金・未支払給付金請求書', o: ['nenkin'], who: '亡くなった方と生計を同じくしていた遺族（配偶者→子→父母→孫→祖父母→兄弟姉妹→そのほか3親等内の親族の順）', docs: ['shousho', 'koseki', 'joshou', 'setai', 'tsuchou', 'honnin'], c: [['pension', 'kosei', 'kokumin', 'izoku']], due: { k: 'y', n: 5, from: 'death', note: '時効は5年。年金を止める届けと同じ1枚なので、10日・14日以内に一緒に出すのが確実' },
+      why: '年金は後払いなので、亡くなった月の分までのうち受け取っていない分を、遺族が受け取れます。', l: ['「年金受給権者死亡届（報告書）兼 未支給年金・未支払給付金請求書」を書きます（両面）。', '戸籍謄本（または法定相続情報一覧図の写し）、亡くなった方の住民票の除票、請求する人の世帯全員の住民票、受け取る口座の通帳の写しを添えます。戸籍・住民票は亡くなった日より後に取った物。', '別々に住んでいたときは「生計同一関係に関する申立書」も出します。', '受け取った未支給年金は、受け取った人の一時所得になります（ほかの一時所得と合わせて50万円以下なら確定申告はいりません）。'], miss: ['先の順位の人（配偶者など）がいるのに子が請求する: 請求できるのは順位がいちばん上の人です。'], src: ['OK-NENKIN-SHIBOU'] },
+    { id: 'C03', b: 'd14', t: '国民健康保険・後期高齢者医療の保険証を返す', off: '資格喪失届', o: ['shiyakusho'], who: '世帯主・遺族', docs: ['hokensho', 'honnin'], c: [['hoken', 'kokuho', 'kouki']], due: { k: 'd', n: 14, from: 'death', note: '14日以内' },
+      why: '健康保険の資格がなくなるので届けて、保険証（資格確認書）を返します。死亡届と同じ日に役所でできることが多いです。', l: ['役所の保険の窓口で、保険証（資格確認書）を返します。', 'そのとき「葬祭費」の申請も一緒にできるか聞きます（1か月ごろの項目）。', '75歳以上の方は後期高齢者医療です。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'C04', b: 'd14', t: '介護保険の被保険者証を返す', off: '介護保険資格喪失届', o: ['shiyakusho'], who: '遺族', docs: ['kaigo', 'honnin'], c: [['kaigo', 'nintei', 'shisetsu', 'age65']], due: { k: 'd', n: 14, from: 'death', note: '14日以内' },
+      why: '65歳以上の方は全員、介護保険の被保険者です。保険料は月割りで精算され、払いすぎは相続人に戻ります。', l: ['役所の介護保険の窓口で、被保険者証を返します。', '保険料の還付があると、後日お知らせが届きます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'C05', b: 'd14', t: '世帯主を変える届け', off: '世帯主変更届', o: ['shiyakusho'], who: '新しい世帯主', docs: ['honnin'], c: [['setai', 'yes']], due: { k: 'd', n: 14, from: 'death', note: '14日以内（自動で変わる市区町村もあるので窓口で確かめる）' },
+      why: '亡くなった方が世帯主で、同じ世帯に2人以上が残るときに要ります。残るのが1人なら届けは要らないことが多いです。', l: ['役所の住民票の窓口で、新しい世帯主を届けます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'C06', b: 'd14', t: '会社の健康保険・厚生年金をやめる手続きを会社に頼み、保険証を返す', off: '被保険者資格喪失届（会社が出す）', o: ['kaisha'], who: '勤め先（遺族は保険証を返して連絡する）', docs: ['hokensho'], c: [['work', 'kaisha']], due: { k: 'd', n: 5, from: 'death', note: '会社が5日以内に出す届け。遺族は早めに保険証を返す' },
+      why: '在職中に亡くなったときは、会社が健康保険・厚生年金をやめる届けを出します。最後の給与・退職金・会社の弔慰金も確かめます。', l: ['勤め先の担当者に連絡し、保険証（資格確認書）・社員証を返します。', '最後の給与・退職金の受け取り方、源泉徴収票の受け取り（準確定申告で使う）を聞きます。'], src: ['OK-KENPO-MAISOU'] },
+    { id: 'C07', b: 'd14', t: '亡くなった方の扶養に入っていた家族の健康保険・年金を切り替える', o: ['shiyakusho'], who: '扶養されていた家族', docs: ['honnin'], c: [['hoken', 'kaisha']], due: { k: 'd', n: 14, from: 'death', note: '14日以内が目安（窓口で確かめる）' },
+      why: '会社の健康保険の扶養に入っていた家族は、その保険を使えなくなります。国民健康保険などに入り直します。60歳未満の配偶者は国民年金の手続きも要ることがあります。', l: ['会社から「資格喪失証明書」をもらいます。', '住所の役所で、国民健康保険（と国民年金）の手続きをします。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'D01', b: 'm1', t: '預貯金の口座がある金融機関に連絡し、残高証明書を頼む', o: ['ginko'], who: '相続人', docs: ['shindan', 'koseki', 'honnin'], c: [], due: { k: 'txt', text: '早めに（3か月以内を目安）' },
+      why: '口座は相続の手続きが済むまで動かせません。亡くなった日の残高を知ると、相続するか・相続税がかかりそうかの見当が付きます。', l: ['通帳・キャッシュカード・郵便物から、口座のある金融機関を全部書き出します。', '各金融機関に電話で連絡し、相続の手続きに要る書類を聞きます（各社で違います）。', '残高証明書（亡くなった日の物）を頼みます。'], miss: ['ネット銀行・証券口座を忘れる: スマホのアプリやメールも確かめます。'], src: ['OK-NTA-4205'] },
+    { id: 'D02', b: 'm1', t: '遺産を分ける前に、預貯金を一定額まで払い戻してもらう（必要なときだけ）', off: '遺産分割前の相続預金の払戻し制度', o: ['ginko'], who: '相続人（1人で請求できる）', docs: ['koseki', 'kosekiH', 'inkan', 'honnin'], c: [], due: { k: 'txt', text: '期限なし（葬儀費用・生活費が足りないとき）' },
+      why: '口座が止まっていても、相続人は1人で一定額まで払い戻しを受けられます。1つの口座で「亡くなった時の預貯金×3分の1×その人の法定相続分」、同じ金融機関では合わせて150万円までです。', l: ['金融機関で「遺産分割前の払戻し制度を使いたい」と伝えます。', '戸籍（相続人の範囲が分かる物）・印鑑証明書などを出します。', 'それより多く要るときは、家庭裁判所の手続き（仮処分）になります。弁護士に相談する目安です。'], src: ['OK-MOJ-KARIBARAI'] },
+    { id: 'D03', b: 'm1', t: '生命保険に入っていたか調べ、保険会社に連絡する', o: ['hoken'], who: '受取人', docs: ['shindan', 'koseki', 'honnin'], c: [['ex', 'hoken']], due: { k: 'txt', text: '早めに（請求の時効は3年）' },
+      why: '死亡保険金は、受取人が保険会社に請求して受け取ります。契約先が分からないときは、生命保険協会の「生命保険契約照会制度」でまとめて調べられます（有料）。', l: ['保険証券・郵便物・通帳の引き落としから、保険会社を探します。', '保険会社に連絡して請求書を取り寄せます。', '契約先が分からなければ、生命保険協会の照会制度を使います。'], src: ['OK-SEIHO-SHOUKAI'] },
+    { id: 'D04', b: 'm1', t: '公共料金・携帯電話・カード・サブスクを解約する・名義を変える', o: ['sonota'], who: '遺族', docs: ['shindan'], c: [], due: { k: 'txt', text: '期限なし（毎月かかるので早めに）' },
+      why: '電気・ガス・水道・電話・ネット・新聞・NHK・クレジットカード・動画などの月額サービスは、各社に連絡して止めるか名義を変えます。', l: ['通帳の引き落としとカードの明細から、毎月払っている物を書き出します。', '各社に電話かホームページで連絡します。'], miss: ['クレジットカードを止める前に、公共料金の引き落とし先を変え忘れる: 止まる前に支払い方法を変えます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'D05', b: 'm1', t: '運転免許証・パスポート・マイナンバーカードなどを整理する', o: ['sonota', 'shiyakusho'], who: '遺族', docs: [], c: [], due: { k: 'txt', text: '返すかどうかは各窓口で確かめる' },
+      why: '亡くなると効力がなくなる物が多いです。返す決まりがある物・ない物があるので、各窓口に確かめます（記念に手元に残せる物もあります）。', l: ['運転免許証は警察署、パスポートは旅券窓口、マイナンバーカード・印鑑登録証は役所で聞きます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'D06', b: 'm1', t: '戸籍・住民票の除票を集める', o: ['shiyakusho'], who: '相続人（本人・配偶者・父母や子など直系の家族）', docs: ['koseki', 'kosekiH', 'joshou', 'honnin'], c: [], due: { k: 'txt', text: '3か月以内を目安' },
+      why: 'ほとんどの相続の手続きで「誰が相続人か」を戸籍で示します。2024年3月からは、本籍地が遠くても近くの役所の窓口でまとめて請求できます（広域交付）。', l: ['近くの市区町村の窓口で「亡くなった方の出生から死亡までの戸籍を全部」と頼みます（広域交付）。', '相続人の今の戸籍、亡くなった方の住民票の除票も取ります。', '何通要るかは「書類のそろえ方」の画面で数えられます。法定相続情報一覧図を作ると、戸籍の束は1組で済みます。'], miss: ['必要な数だけ何通も戸籍を取る: 原本を返してもらえる窓口や、法定相続情報一覧図を使えば少なくて済みます。'], src: ['OK-MOJ-KOIKI'] },
+    { id: 'D07', b: 'm1', t: '法定相続情報一覧図の写しを取る（任意）', off: '法定相続情報証明制度', o: ['houmu'], who: '相続人', docs: ['koseki', 'kosekiH', 'joshou', 'honnin'], c: [], due: { k: 'txt', text: '任意（手続き先が多いときに便利）' },
+      why: '戸籍の束を法務局に一度出すと、相続人の関係を1枚にまとめた証明を無料で必要な数だけもらえます。銀行・年金・相続登記・相続税で使えます。', l: ['法務局のホームページで申出書と一覧図の書き方を見ます。', '戸籍の束・住民票の除票・申し出る人の本人確認書類を添えて、法務局に出します（郵送も可）。', '一覧図は5年間保管され、その間は再交付を頼めます。'], src: ['OK-MOJ-ICHIRAN'] },
+    { id: 'D08', b: 'later', t: '葬祭費（国民健康保険・後期高齢者医療）を申請する', off: '葬祭費', o: ['shiyakusho'], who: '葬儀をした人（喪主）', docs: ['ryoushu', 'tsuchou', 'honnin'], c: [['hoken', 'kokuho', 'kouki']], due: { k: 'y', n: 2, from: 'death', note: '葬儀の翌日から2年（このノートでは亡くなった日から数えた目安を出しています）' },
+      why: '国民健康保険・後期高齢者医療の方が亡くなると、葬儀をした人に葬祭費が出ます（額は市区町村で違います）。保険証を返すときに一緒に申請できることが多いです。', l: ['役所の保険の窓口で申請します。', '葬儀の領収書か会葬礼状、受け取る口座が分かる物を持って行きます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'D09', b: 'later', t: '埋葬料（会社の健康保険）を申請する', off: '健康保険埋葬料（費）支給申請書', o: ['kaisha'], who: '亡くなった方に生計を維持されていた人（いないときは埋葬をした人）', docs: ['ryoushu', 'tsuchou'], c: [['hoken', 'kaisha', 'fuyou']], due: { k: 'y', n: 2, from: 'death', note: '亡くなった日の翌日から2年' },
+      why: '協会けんぽでは、加入者が亡くなると埋葬料5万円が出ます。扶養されていた家族が亡くなったときは、加入者に家族埋葬料5万円が出ます（健康保険組合は額が違うことがあります）。', l: ['協会けんぽの支部か、勤め先の健康保険組合に申請書を出します。'], src: ['OK-KENPO-MAISOU'] },
+    { id: 'D10', b: 'later', t: '高額療養費・高額介護サービス費の払い戻しを確かめる', o: ['shiyakusho', 'kaisha'], who: '相続人', docs: ['koseki', 'tsuchou'], c: [['ex', 'nyuin']], due: { k: 'txt', text: '診療（サービスを使った）月の翌月1日から2年' },
+      why: '入院や通院が多かった月は、払いすぎた医療費・介護費が戻ることがあります。亡くなった方の分は相続人が請求できます。', l: ['役所の保険の窓口（会社の健康保険の方は保険者）に、払い戻しの対象がないか聞きます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'D11', b: 'm1', t: '車の名義を変える・廃車にする', o: ['sonota'], who: '相続人', docs: ['shaken', 'koseki', 'kyougi'], c: [['ex', 'kuruma']], due: { k: 'txt', text: '名義が変わってから15日以内とされる（運輸支局で確かめる）' },
+      why: '車は相続財産です。乗り続ける・売る・廃車のどれでも、名義の手続きが要ります。', l: ['普通車は運輸支局、軽自動車は軽自動車検査協会で手続きします。', '自動車保険の名義も変えます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'D12', b: 'm1', t: '賃貸住宅・施設の契約を整理する', o: ['sonota'], who: '遺族', docs: [], c: [['ex', 'chintai']], due: { k: 'txt', text: '契約書の解約の決まりで確かめる' }, why: '家賃や利用料は解約まで続きます。契約書の「解約の何日前に申し出るか」を確かめます。', l: ['管理会社・施設に連絡し、解約と荷物の引き取りの日を決めます。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'E01', b: 'm3', t: '相続するか、相続放棄・限定承認をするかを決める', off: '相続の放棄の申述・限定承認', o: ['katei'], who: '相続人（それぞれ）', docs: ['koseki', 'joshou'], c: [], due: { k: 'm', n: 3, from: 'known', note: '自分が相続人になったと知った日から3か月以内。調べきれないときは、この期間内に「期間を延ばす申立て」ができます' },
+      why: '相続すると、預貯金などのプラスの財産だけでなく、借金などのマイナスも受け継ぎます。放棄すると最初から相続人でなかったことになります。何もしないで3か月が過ぎると、原則として相続したこと（単純承認）になります。', l: ['財産と借金を調べます（次の項目）。', '借金の方が多そう・分からないときは、3か月以内に家庭裁判所に「相続放棄」か「期間を延ばす申立て」をします。', '放棄すると次の順位の人（亡くなった方の親や兄弟姉妹）が相続人になるので、その人たちに知らせます。', '判断に迷うとき・期限が近いときは、弁護士・司法書士に相談する目安です。'], miss: ['放棄する前に亡くなった方の預金を使う・財産を売る: 相続したとみなされ、放棄できなくなることがあります。', '「遺産はいらない」と家族に言えば放棄になると思う: 家庭裁判所の手続きが要ります。'], late: '3か月を過ぎたあとに借金が分かったときは、すぐに弁護士に相談してください（認められる場合があります）。', src: ['OK-COURT-HOUKI', 'OK-COURT-SHINCHOU'] },
+    { id: 'E02', b: 'm3', t: '財産と借金を調べて一覧にする', o: ['ie', 'ginko', 'shiyakusho'], who: '相続人', docs: ['zandaka', 'hyouka'], c: [], due: { k: 'm', n: 3, from: 'known', note: '相続放棄の期限（3か月）までに見当を付ける' },
+      why: '相続するか決める・遺産を分ける・相続税がかかるか見る、のどれにも財産の一覧が要ります。', l: ['預貯金・株・保険・家や土地・車・貴金属などのプラスと、借金・ローン・保証人・未払いの税金などのマイナスを書き出します。', '家や土地は、市区町村で「名寄帳」を取ると、その市区町村にある物が一覧で分かります。', '借金が心配なときは、信用情報機関（CIC・JICC・全国銀行個人信用情報センター）に相続人として開示を頼めます。登録がなくても借金がないとは限らないので、督促状や通帳の動きも見ます。'], src: ['OK-COURT-HOUKI'] },
+    { id: 'E03', b: 'm3', t: '自筆の遺言書を家庭裁判所で開けてもらう（検認）', off: '遺言書の検認', o: ['katei'], who: '遺言書を持っている人・見つけた人', docs: ['yuigon', 'koseki', 'kosekiH'], c: [['yuigon', 'jihitsu']], due: { k: 'txt', text: '見つけたら遅れずに' },
+      why: '自筆の遺言書は、家庭裁判所の検認を受けないと、銀行や登記で使えません。法務局で保管していた遺言書と公正証書遺言は、検認は要りません。', l: ['亡くなった方の最後の住所の家庭裁判所に申し立てます（申立書は裁判所のホームページ）。', '相続人全員に、検認の日の通知が届きます。'], src: ['OK-COURT-KENNIN', 'OK-MOJ-IGON'] },
+    { id: 'F01', b: 'm4', t: '亡くなった方の分の所得税の申告（準確定申告）が要るか確かめる', off: '準確定申告', o: ['zeimu'], who: '相続人（2人以上なら原則として連名）', docs: ['gensen'], c: [], due: { k: 'm', n: 4, from: 'known', note: '相続の開始を知った日の翌日から4か月以内' },
+      why: '亡くなった年の1月1日から亡くなった日までの所得について、相続人が申告します。要らない人も多いですが、医療費などで税金が戻ることもあります。', l: ['年金だけの方は、年金の収入が400万円以下で、ほかの所得が20万円以下なら申告は要りません（戻る税金があれば申告できます）。', '事業・不動産の収入があった、給与が2,000万円を超えた、などのときは申告が要ります。', '医療費は、亡くなった日までに本人が払った分だけです。亡くなったあとに家族が払った入院費は、家族の医療費控除の対象になることがあります。', '準備は「年金ノート」で進められます（このノートのファイルを年金ノートで開けます）。'], late: '期限を過ぎると延滞税などがかかることがあります。税務署に相談してください。', link: 'nenkin', src: ['OK-NTA-2022'] },
+    { id: 'F02', b: 'm4', t: '事業をしていた方の廃業の届け・青色申告の手続き', o: ['zeimu'], who: '相続人', docs: [], c: [['work', 'jiei']], due: { k: 'm', n: 4, from: 'known', note: '亡くなった年の分の申告期限まで（目安。税務署で確かめる）' },
+      why: '個人事業をしていた方が亡くなったら、相続人が廃業の届けを出します。事業を継ぐ相続人は、自分の開業の届け・青色申告の申請をします（期限は亡くなった月によって違います）。消費税の課税事業者だったときは、消費税の申告も要ります。', l: ['税務署に「個人事業の開業・廃業等届出書」を出します。', '事業を継ぐなら、継ぐ人の開業届・青色申告承認申請書の期限を税務署で確かめます。', '税理士に頼む目安の1つです。'], src: ['OK-NTA-2022'] },
+    { id: 'G01', b: 'm10', t: '遺産の分け方を相続人全員で決める（遺産分割）', o: ['ie'], who: '相続人全員', docs: ['kyougi', 'inkan'], c: [['souzokunin', 'multi', 'unknown']], due: { k: 'm', n: 10, from: 'known', note: '法律の期限はないが、相続税がかかる人は10か月以内にまとめると特例が使いやすい' },
+      why: '遺言書がないときは、相続人全員で話し合って分け方を決め、書面（遺産分割協議書）にします。このノートでは協議書は作りません。', l: ['財産の一覧を相続人で共有します。', '全員が合意したら、書面にして全員が署名・実印で押印し、印鑑証明書を付けます。', '話し合いがまとまらない、相続人に未成年や判断が難しい人がいる、連絡が取れない人がいるときは、弁護士・司法書士・家庭裁判所に相談する目安です。'], miss: ['相続人の一部だけで決める: 全員の合意が要ります。'], src: ['OK-NTA-4205'] },
+    { id: 'G02', b: 'm10', t: '相続税がかかるか見当を付け、かかるなら申告して納める', off: '相続税の申告', o: ['zeimu'], who: '財産を受け継いだ人', docs: ['koseki', 'kyougi', 'zandaka', 'hyouka'], c: [], due: { k: 'm', n: 10, from: 'known', note: '相続の開始を知った日（ふつうは亡くなった日）の翌日から10か月以内' },
+      why: '遺産の合計が「3,000万円＋600万円×法定相続人の数」以下なら、ふつうは相続税はかかりません。超えるとき、配偶者の税額軽減や小規模宅地等の特例を使うときは、税額が0円でも申告が要ります。', l: ['相続税がかかるかの目安は「相続ノート」（準備中）で出せるようにします。それまでは国税庁の「相続税の申告要否判定コーナー」で確かめられます。', 'かかりそうなときは、早めに税理士に相談する目安です（土地の評価で税額が大きく変わるため）。', '申告書を出す先は、亡くなった方の住所の税務署です。'], late: '期限を過ぎると、特例が使えなくなったり加算税がかかったりします。', link: 'souzoku', src: ['OK-NTA-4152', 'OK-NTA-4205', 'OK-NTA-YOHI'] },
+    { id: 'H01', b: 'y3', t: '家や土地の名義を変える（相続登記）', off: '相続登記の申請', o: ['houmu'], who: '家や土地を受け継いだ相続人', docs: ['koseki', 'kosekiH', 'joshou', 'kyougi', 'inkan', 'hyouka'], c: [['fudosan', 'hitori', 'kazoku', 'kashi', 'akiya']], due: { k: 'touki' },
+      why: '2024年4月1日から、相続で家や土地を受け継いだ人は、知った日から3年以内に名義を変える（相続登記）ことが義務になりました。正当な理由なく怠ると10万円以下の過料の対象になります。2024年3月までに亡くなった方の不動産も対象で、2027年（令和9年）3月31日までに登記が要ります。', l: ['受け継ぐ人を決めます（遺言書か遺産分割）。', '不動産のある場所を受け持つ法務局に申請します。自分でもできます（法務局の手続案内は予約制）。', '分け方が決まらないときは「相続人申告登記」で、まず義務を果たせます（次の項目）。', '登記の申請書を作ってもらう・代わりに出してもらうのは司法書士の仕事です。'], miss: ['親の代から名義を変えていない家がある: その分も2027年3月31日が期限になることがあります（祖父母名義など）。'], src: ['OK-MOJ-TOUKI'] },
+    { id: 'H02', b: 'y3', t: '分け方が決まらないときの「相続人申告登記」', off: '相続人申告登記', o: ['houmu'], who: '相続人（それぞれ1人でできる）', docs: ['koseki', 'kosekiH'], c: [['fudosan', 'hitori', 'kazoku', 'kashi', 'akiya']], due: { k: 'touki' },
+      why: '遺産の分け方がまとまらないとき、自分が相続人であることを法務局に申し出ると、相続登記の義務を果たしたことになります。ただし売ったり担保にしたりするには、あとで相続登記が要ります。分け方が決まったら、その日から3年以内に登記します。', l: ['法務局に、戸籍などを添えて申し出ます。'], src: ['OK-MOJ-TOUKI'] },
+    { id: 'H03', b: 'y3', t: '相続した空き家を売るときの特例の期限を知っておく', off: '被相続人の居住用財産（空き家）を売ったときの特例', o: ['shiyakusho', 'zeimu'], who: '家を受け継いで売る相続人（それぞれ）', docs: [], c: [['fudosan', 'hitori', 'akiya']], due: { k: 'akiya' },
+      why: '亡くなった方が1人で住んでいた古い家（昭和56年5月31日以前の建築など）を相続して売ると、売った利益から最大3,000万円（家を相続した人が3人以上なら2,000万円）を引ける特例があります。売る期限は「相続から3年を経過する日の属する年の12月31日」で、いまの特例は2027年（令和9年）12月31日までに売った物が対象です。', l: ['使えるかの見当は「相続ノート」（準備中）で確かめられるようにします。', '売る前に、家のある市区町村で「被相続人居住用家屋等確認書」の案内を確かめます（売ったあとに申請し、確定申告に添えます）。', '売る前に耐震改修か取壊しをするか、売ったあと翌年2月15日までに買主がするかで、書類が変わります。売買契約に特約を入れる例を国土交通省が出しています。'], src: ['OK-MLIT-AKIYA', 'OK-NTA-3306', 'OK-SUGINAMI-AKIYA'] },
+    { id: 'H04', b: 'y3', t: '死亡保険金を請求する（まだなら）', o: ['hoken'], who: '受取人', docs: ['shindan', 'koseki', 'honnin'], c: [['ex', 'hoken']], due: { k: 'y', n: 3, from: 'death', note: '請求できる時から3年で時効（目安として亡くなった日から数えています）' }, why: '受取人が請求しないと受け取れません。', l: ['保険会社に請求書・死亡診断書の写し・戸籍などを出します。'], src: ['OK-SEIHO-SHOUKAI'] },
+    { id: 'I01', b: 'later', t: '遺族年金を請求する', off: '遺族基礎年金・遺族厚生年金', o: ['nenkin', 'shiyakusho'], who: '亡くなった方に生計を維持されていた遺族（配偶者・子など）', docs: ['koseki', 'joshou', 'setai', 'tsuchou', 'honnin'], c: [['ex', 'izoku']], due: { k: 'y', n: 5, from: 'death', note: '亡くなった日の翌日から5年。過ぎた月の分から受け取れなくなるので早めに' },
+      why: '亡くなった方が年金に加入中だった・年金を受けていた・加入期間が長かったなどのとき、生計を維持されていた配偶者や子が遺族年金を受けられることがあります。条件は細かいので、年金事務所で確かめます。', l: ['年金事務所（遺族基礎年金だけなら市区町村の窓口でも）に予約して相談します。', '戸籍・住民票・所得の分かる物・通帳などを持って行きます。', '2028年（令和10年）4月から、遺族厚生年金の決まりが一部変わります（子のない配偶者の受け取り方など）。'], src: ['OK-NENKIN-IZOKU', 'OK-MHLW-IZOKU'] },
+    { id: 'I02', b: 'later', t: '寡婦年金・死亡一時金（国民年金の第1号だった方）', o: ['shiyakusho', 'nenkin'], who: '遺族', docs: ['koseki', 'setai', 'tsuchou'], c: [['work', 'jiei']], due: { k: 'y', n: 2, from: 'death', note: '死亡一時金は2年・寡婦年金は5年（早い方の日を出しています）' },
+      why: '自営業などで国民年金だけに入っていた方が亡くなったとき、遺族年金が出ない場合でも、寡婦年金か死亡一時金が出ることがあります（両方の条件に当てはまっても、どちらか一方）。', l: ['役所の年金の窓口か年金事務所で、当てはまるか確かめます。'], src: ['OK-NENKIN-IZOKU'] },
+    { id: 'I03', b: 'later', t: '仕事中・通勤中の事故が原因なら、労災の遺族補償・葬祭料', o: ['rouki'], who: '遺族', docs: ['shindan', 'koseki'], c: [['ex', 'rousai']], due: { k: 'y', n: 2, from: 'death', note: '葬祭料は2年・遺族補償は5年（早い方の日を出しています）' }, why: '仕事や通勤が原因で亡くなったときは、労災保険から遺族補償や葬祭料が出ます。', l: ['勤め先と労働基準監督署に相談します。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'I04', b: 'later', t: '失業給付を受けていた方の、まだ受け取っていない分', off: '未支給失業等給付', o: ['hello'], who: '生計を同じくしていた遺族', docs: ['shindan', 'koseki', 'setai'], c: [['ex', 'shitsugyo']], due: { k: 'm', n: 6, from: 'death', note: '亡くなった日の翌日から6か月以内' }, why: '雇用保険の失業給付を受けていた方が亡くなると、遺族が亡くなった日までの分を請求できます。', l: ['亡くなった方の住所のハローワークに請求書を出します。'], src: ['OK-GOV-TETSUZUKI'] },
+    { id: 'I05', b: 'later', t: '空き家を放っておかない（固定資産税にも関係）', o: ['shiyakusho'], who: '相続人', docs: [], c: [['fudosan', 'hitori', 'akiya']], due: { k: 'txt', text: '住まなくなったらずっと' },
+      why: '管理されていない空き家は、市区町村から指導や勧告を受けることがあります。勧告されると、土地の固定資産税の軽減（住宅用地の特例）がなくなります。', l: ['窓を開ける・草を刈る・郵便物を止めるなど、定期的に見に行きます。', '使わない土地は、条件に合えば国に引き取ってもらう制度もあります（相続土地国庫帰属制度。審査手数料と10年分の管理費相当の負担金がかかります）。'], src: ['OK-MOJ-KOKKO'] },
+    { id: 'I06', b: 'later', t: '固定資産税・住民税の納付書の宛先を確かめる', o: ['shiyakusho'], who: '相続人', docs: [], c: [], due: { k: 'txt', text: '次の納付書が届く前に' },
+      why: '亡くなった年の住民税や、不動産の固定資産税は、相続人が納めることになります。固定資産税はその年の1月1日の持ち主にかかります。市区町村から「相続人代表者」の届けを求められることがあります。', l: ['届いた納付書の宛先と期限を確かめ、分からなければ役所の税の窓口に聞きます。'], src: ['OK-GOV-TETSUZUKI'] }
+  ];
+  // ---- 質問（1画面1問。どれも「わからない」を選べる）
+  const QUESTIONS = [
+    { k: 'pension', t: '亡くなった方は、年金を受け取っていましたか？', help: '年金証書・振込通知書・通帳の「ネンキン」の入金で分かります。', opts: [['kosei', '厚生年金（会社で働いていた期間がある）'], ['kokumin', '国民年金だけ'], ['izoku', '遺族年金・障害年金'], ['none', '受け取っていない']] },
+    { k: 'work', t: '亡くなった方の働き方は？', opts: [['kaisha', '会社員・公務員（在職中だった）'], ['jiei', '自営業・個人事業'], ['mushoku', '働いていない（年金生活など）']] },
+    { k: 'hoken', t: '亡くなった方の健康保険は？', help: '保険証（資格確認書）の上に書いてあります。', opts: [['kouki', '後期高齢者医療（75歳以上）'], ['kokuho', '国民健康保険'], ['kaisha', '会社の健康保険（協会けんぽ・健康保険組合・共済）'], ['fuyou', '家族の会社の健康保険の扶養']] },
+    { k: 'kaigo', t: '介護保険の認定や、施設の利用はありましたか？', help: '65歳以上の方は、認定がなくても介護保険の被保険者証を持っています。', opts: [['nintei', '介護の認定があった'], ['shisetsu', '施設に入っていた'], ['age65', '認定はないが65歳以上'], ['no', '65歳未満で、認定もない']] },
+    { k: 'setai', t: '亡くなった方は世帯主で、同じ世帯に2人以上が残りますか？', opts: [['yes', 'はい'], ['no', 'いいえ（世帯主でない・残るのは1人）']] },
+    { k: 'yuigon', t: '遺言書はありますか？', opts: [['jihitsu', '自筆の遺言書がある（家で見つけた）'], ['kousei', '公正証書遺言・法務局で保管していた遺言書'], ['none', 'ない']] },
+    { k: 'fudosan', t: '家や土地を持っていましたか？', opts: [['hitori', 'ある（亡くなった方が1人で住んでいた家）'], ['kazoku', 'ある（家族も一緒に住んでいた家）'], ['kashi', 'ある（貸していた・使っていない土地など）'], ['akiya', 'ある（空き家になっていた家）'], ['none', 'ない']] },
+    { k: 'souzokunin', t: '相続人は何人になりそうですか？', help: '配偶者は必ず相続人です。子がいなければ親、親もいなければ兄弟姉妹が相続人です。', opts: [['one', '1人'], ['multi', '2人以上']] },
+    { k: 'ex', t: '当てはまる物に印を付けてください（いくつでも）', multi: true, opts: [['hoken', '生命保険に入っていた'], ['izoku', '亡くなった方に生活を支えられていた配偶者や子がいる'], ['kuruma', '車を持っていた'], ['chintai', '賃貸住宅・施設の契約がある'], ['nyuin', '入院・通院・介護サービスが多かった'], ['shitsugyo', '失業給付を受けていた'], ['rousai', '仕事中・通勤中の事故が原因']] }
+  ];
+  // ---- 日付（ISO 'YYYY-MM-DD'）
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+  const parts = (s) => s.split('-').map(Number);
+  const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  function addDays(s, n) { const [y, m, d] = parts(s); const t = new Date(Date.UTC(y, m - 1, d + n)); return iso(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); }
+  // 応当日: n か月後の同じ日。その日が無い月は月末（民法143条の考え方）
+  function addMonths(s, n) { const [y, m, d] = parts(s); const t = (m - 1) + n; const ny = y + Math.floor(t / 12), nm = ((t % 12) + 12) % 12 + 1; return iso(ny, nm, Math.min(d, dim(ny, nm))); }
+  const addYears = (s, n) => addMonths(s, n * 12);
+  const diffDays = (a, b) => { const [y1, m1, d1] = parts(a), [y2, m2, d2] = parts(b); return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000); };
+  const md = (s, withYear) => { const [y, m, d] = parts(s); return (withYear ? y + '年' : '') + m + '月' + d + '日'; };
+  const rs = () => (SN.rules.get(SN.rules.years().slice(-1)[0]) || {}).okuyami || {};
+  // 期限の日（いちばん早く見た日）。base = { death, known }
+  function dueDate(p, base) {
+    const dd = p.due; if (!base || !base.death) return null; const known = base.known || base.death; const from = dd.from === 'known' ? known : base.death;
+    const R = rs();
+    if (dd.k === 'd') return addDays(from, dd.n - 1);
+    if (dd.k === 'm') return addMonths(from, dd.n);
+    if (dd.k === 'y') return addYears(from, dd.n);
+    if (dd.k === 'fix') return dd.d;
+    if (dd.k === 'touki') { const start = R.toukiStart || '2024-04-01'; return known < start ? (R.toukiOld || '2027-03-31') : addYears(known, 3); }
+    if (dd.k === 'akiya') { const [y] = parts(addYears(base.death, 3)); const own = iso(y, 12, 31); const cap = R.akiyaEnd || '2027-12-31'; return own < cap ? own : cap; }
+    return null;
+  }
+  function dueText(p, base) {
+    const d = dueDate(p, base); const dd = p.due;
+    if (dd.k === 'txt') return dd.text;
+    if (dd.k === 'touki') return '知った日から3年以内' + (d ? '（' + md(d, true) + 'まで' + (base && (base.known || base.death) < (rs().toukiStart || '2024-04-01') ? '。2024年3月までに相続した不動産の期限' : '') + '）' : '');
+    if (dd.k === 'akiya') return '相続から3年を経過する日の属する年の12月31日まで。いまの特例は2027年12月31日までの売却が対象' + (d ? '（' + md(d, true) + 'まで）' : '');
+    return (dd.note || '') + (d ? '（' + md(d, true) + 'まで）' : '');
+  }
+  // 当てはまるか: 'yes' 当てはまる / 'maybe' 答えていない・分からない / 'no'
+  function applies(p, a) {
+    a = a || {}; let r = 'yes';
+    for (const [k, ...vals] of p.c || []) {
+      if (k === 'ex') { const ex = a.ex; if (!ex) { r = 'maybe'; continue; } if (ex.unknown) { r = 'maybe'; continue; } if (!vals.some((v) => ex[v])) return 'no'; continue; }
+      const v = a[k]; if (v == null || v === 'unknown') { r = 'maybe'; continue; }
+      if (!vals.includes(v)) return 'no';
+    }
+    return r;
+  }
+  function state(f) { const o = f && f.okuyami || {}; return o; }
+  function itemState(f, id) { return ((f && f.okItem) || []).find((x) => x.id === id) || null; }
+  // 一覧（その家の分）。today は 'YYYY-MM-DD'
+  function list(f, today) {
+    const o = state(f); const base = { death: o.death, known: o.known || o.death }; const a = o.answers || {};
+    const out = [];
+    for (const p of PROCS) {
+      const ap = applies(p, a); const st = itemState(f, p.id) || {};
+      const d = dueDate(p, base); const left = d && today ? diffDays(today, d) : null;
+      out.push({ p, id: p.id, b: p.b, ap, na: !!st.na || ap === 'no', userNa: !!st.na, done: st.done || null, owner: st.owner || '', memo: st.memo || '', date: d, left, text: dueText(p, base),
+        status: st.done ? 'done' : left == null ? 'nodate' : left < 0 ? 'late' : left <= 7 ? 'soon' : 'later' });
+    }
+    for (const x of (f && f.okExtra) || []) out.push({ p: { id: x.id, b: x.b || 'm1', t: x.title, o: ['sonota'], docs: [], c: [], due: { k: 'txt', text: x.due || '' }, why: x.memo || '', l: [], src: [], custom: true }, id: x.id, b: x.b || 'm1', ap: 'yes', na: false, done: x.done || null, owner: x.owner || '', memo: x.memo || '', date: x.date || null, left: x.date && today ? diffDays(today, x.date) : null, text: x.date ? md(x.date, true) + 'まで' : (x.due || ''), status: x.done ? 'done' : 'nodate', custom: true });
+    return out;
+  }
+  const visible = (l) => l.filter((x) => !x.na);
+  // 今日やること: 済んでいない物を、期限の近い順に（日付の無い「すぐ」の物は最初）
+  function today3(f, today, n) {
+    const order = BUCKETS.map((b) => b[0]);
+    const l = visible(list(f, today)).filter((x) => !x.done);
+    // 当てはまる物（yes）を、当てはまるかもの物（maybe）より先に
+    l.sort((x, y) => { if ((x.ap === 'yes') !== (y.ap === 'yes')) return x.ap === 'yes' ? -1 : 1; const bx = order.indexOf(x.b), by = order.indexOf(y.b); const dx = x.date || (bx === 0 ? '0000' : '9999'), dy = y.date || (by === 0 ? '0000' : '9999'); return dx < dy ? -1 : dx > dy ? 1 : bx - by; });
+    return l.slice(0, n || 3);
+  }
+  function progress(f, today) { const l = visible(list(f, today)); return { total: l.length, done: l.filter((x) => x.done).length }; }
+  // 窓口ごとの用事と持ち物
+  function byOffice(f, today) {
+    const l = visible(list(f, today)).filter((x) => !x.custom); const out = [];
+    for (const k of Object.keys(OFFICES)) {
+      if (k === 'ie' || k === 'sonota') continue;
+      const items = l.filter((x) => x.p.o.includes(k)); if (!items.length) continue;
+      const docs = Array.from(new Set([].concat(...items.map((x) => x.p.docs))));
+      out.push({ k, name: OFFICES[k][0], help: OFFICES[k][1], items, docs, left: items.filter((x) => !x.done).length });
+    }
+    return out;
+  }
+  // 書類ごとに、それを使う手続き
+  function docUse(f, today) {
+    const l = visible(list(f, today)).filter((x) => !x.custom); const g = (f && f.okDocs) || {};
+    return Object.keys(DOCS).map((k) => { const use = l.filter((x) => x.p.docs.includes(k)); return { k, d: DOCS[k], use, got: g[k] || 0 }; }).filter((x) => x.use.length);
+  }
+  // 2027年までの締め切り・変わること（rules の okuyami.deadlines）
+  function deadlines(today) { return (rs().deadlines || []).map((d) => Object.assign({}, d, { left: today ? diffDays(today, d.date) : null })); }
+  function ensure(f) {
+    f.okuyami = f.okuyami || { death: null, known: null, answers: {}, qi: 0, started: false };
+    f.okItem = f.okItem || []; for (const p of PROCS) if (!f.okItem.some((x) => x.id === p.id)) f.okItem.push({ id: p.id, done: null, owner: '', memo: '', na: false });
+    f.okExtra = f.okExtra || []; f.okDocs = f.okDocs || {};
+    return f;
+  }
+  // 練習用（架空）: 2026年11月24日に亡くなった父。母と長女・長男。実在の人ではありません
+  function demo(todayIso) {
+    const M = SN.model; const v = M.newVault(); const p = M.addPerson(v, { label: '父', name: '試験 一郎', relation: 'other', birthYear: 1946 });
+    const f = M.filing(v, 2026, p.id, true); ensure(f);
+    Object.assign(f.okuyami, { death: '2026-11-24', known: null, started: true, qi: 9, answers: { pension: 'kosei', work: 'mushoku', hoken: 'kouki', kaigo: 'age65', setai: 'no', yuigon: 'none', fudosan: 'kazoku', souzokunin: 'multi', ex: { hoken: true, izoku: true } } });
+    const set = (id, o) => Object.assign(f.okItem.find((x) => x.id === id), o);
+    set('A01', { done: '2026-11-24' }); set('A02', { done: '2026-11-24', owner: '長男' }); set('A03', { done: '2026-11-25' }); set('B01', { done: '2026-11-25', owner: '葬儀社（代わりに提出）' }); set('A05', { done: '2026-11-26', memo: '葬儀費用は長男が立て替え。領収書は青いファイル' });
+    set('C01', { owner: '長女', memo: '年金事務所に電話。予約は12月15日 10時' });
+    f.okExtra.push({ id: 'x-demo1', title: '菩提寺に四十九日の相談をする', b: 'm1', done: null, owner: '母', memo: '' });
+    f.okDocs = { koseki: 1 };
+    v.settings.year = 2026; v.settings.filer = p.id; return v;
+  }
+  SN.okuyami = { demo, BUCKETS, BLABEL, OFFICES, DOCS, PROCS, QUESTIONS, addDays, addMonths, addYears, diffDays, md, dueDate, dueText, applies, list, visible, today3, progress, byOffice, docUse, deadlines, ensure, itemState, proc: (id) => PROCS.find((p) => p.id === id) || null };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ---- src/guide-okuyami.js ---- */
+/* おくやみノートの手引き（本屋の手引書のように、上から順に読めば手続きが終わる形）
+ * 一本道（期限の近い順）・窓口と持ち物・書類のそろえ方・お金・年金・相続・家と土地・よくある間違い・質問・相談先・前年からの変更点・用語集（免責は画面の下に1か所）
+ * どの文にも出どころ（rules/<年>.json の sources の鍵）を付ける。個別の相談には答えない（決めるのは家族。専門家の仕事はしない）。 */
+(function (G) {
+  'use strict';
+  const SN = G.SN = G.SN || {};
+  const T = () => SN.tebiki;
+  const ch = (o) => { T().CH.push(o); return o; };
+  const sec = (id, t, s, l, miss, ifx, src, tab) => ({ id, t, s, l, miss: miss || [], ifx: ifx || [], src: src || [], tab });
+  const rsOk = () => { const r = SN.rules.get(SN.rules.years().slice(-1)[0]); return (r && r.okuyami) || {}; };
+
+  // ---------- 一本道
+  ch({ id: 'ippon-okuyami', t: '一本道：亡くなった日から、期限の近い順に進める', roles: null,
+    intro: '手続きは50ほどありますが、全部の家に当てはまるわけではありません。「やること一覧」は、質問の答えで、その家に関係する物だけを出します。ここでは、全体の順番を説明します。',
+    secs: [
+      sec('ip-0', '0. はじめに：全部を一度にしなくてよい', ['最初の1週間は、死亡届と葬儀だけで手いっぱいになります。それで大丈夫です。', '期限が短い物から順に、1日1つか2つずつ進めます。'],
+        ['亡くなった日から7日以内の物（死亡届）と、14日以内の物（年金・保険・世帯主）が最初の山です。', '次の山は、3か月以内の「相続するか、放棄するかを決める」と、4か月以内の「亡くなった方の所得税の申告（準確定申告）」です。', '相続税がかかる家は、10か月以内に申告と納付をします。多くの家は相続税がかかりません。', '家や土地がある家は、3年以内に相続登記をします。', '手続きを1人で抱えず、家族で「誰がどれをするか」を分けると楽になります。このノートの「担当」欄に名前を書けます。'],
+        ['期限が分からないまま、思い出した物から始める: 3か月の期限（相続放棄）を過ぎることがあります。'], [['何から手を付けたらいいか分からない', 'ノートの最初の画面「今日やること」に出る3つから始めます。']], ['OK-GOV-TETSUZUKI']),
+      sec('ip-1', '1. すぐ（当日〜数日）：死亡診断書・葬儀・連絡', ['死亡診断書を受け取ったら、役所に出す前にコピーを取ります（5枚ほど）。', '葬儀社を決めます。多くの葬儀社が死亡届の提出を代わりにします。'],
+        ['病院で死亡診断書（警察が関わったときは死体検案書）を受け取ります。死亡届と1枚の紙になっています。', '原本は役所に出すと戻りません。保険・年金・銀行で写しを求められることがあるので、先にコピーを取ります。', '葬儀社に搬送と安置を頼みます。死亡届の届出人の欄は家族が書きます。', '親族・勤め先・施設・ケアマネジャーに知らせます。', '遺言書がありそうなら探します。封のある自筆の遺言書は開けずに置いておきます。', '葬儀費用をどこから出すか決め、領収書は全部取っておきます（あとで葬祭費・埋葬料・相続税の計算に使います）。'],
+        ['コピーを取らずに死亡診断書を出してしまう。', '封のある自筆の遺言書をその場で開けてしまう。'], [['死亡診断書のコピーを取り忘れた', '届けを出した役所で「死亡届の記載事項証明書」を頼めることがあります。役所に聞いてください。']], ['OK-KOSEKI', 'OK-COURT-KENNIN']),
+      sec('ip-2', '2. 7日以内：死亡届', ['亡くなったことを知った日から7日以内に、市区町村の役所に死亡届を出します。', '出すと「火葬許可証」が出ます。これが無いと火葬できません。'],
+        ['出す先は、亡くなった方の本籍地・届出人の住所地・亡くなった場所のどれかの役所です。', '届出人は親族などです。窓口に持って行くのは葬儀社でもかまいません。', '持ち物: 死亡届（死亡診断書と1枚）、届出人の本人確認書類。', '役所によっては「おくやみ窓口」があり、ほかの手続きをまとめて案内してくれます。事前に予約が要ることがあります。'],
+        [], [['7日を過ぎてしまった', 'それでも届けは出します。遅れた理由を聞かれることがあります。']], ['OK-KOSEKI', 'OK-SOUMU-OKUYAMI']),
+      sec('ip-3', '3. 14日以内：年金・健康保険・介護保険・世帯主', ['年金を受け取っていた方は、年金を止める届けを出します（厚生年金は10日以内、国民年金は14日以内）。', '国民健康保険・後期高齢者医療・介護保険の保険証を役所に返します。世帯主が亡くなったときは世帯主の変更を届けます。'],
+        ['マイナンバーが日本年金機構に登録されている方は、年金を止める届けを省略できることがあります。年金事務所に確かめます。', 'まだ受け取っていない年金（未支給年金）は、生計を同じくしていた家族が請求します。亡くなった月の分まで受け取れます。', '保険証（または資格確認書）は、役所の保険の窓口に返します。介護保険の被保険者証も返します。', '会社員だった方は、会社が健康保険・厚生年金の手続きをします。保険証は会社に返します。', '亡くなった方の扶養に入っていた家族は、自分の健康保険・年金の切り替えが要ります。', '世帯主の変更は、残る世帯員が2人以上のときに要ります。'],
+        ['年金を止めずに、亡くなった後の月の年金を受け取ったままにする: あとで返すことになります。'], [['年金事務所が遠い', '年金の届けは郵送でも出せます。街角の年金相談センターでも相談できます。']], ['OK-NENKIN-SHIBOU', 'OK-NENKIN-FAQ', 'OK-GOV-TETSUZUKI']),
+      sec('ip-4', '4. 1か月ごろまで：銀行・保険・名義・書類集め', ['期限は決まっていませんが、早めにする物です。', '銀行に連絡すると口座が止まります。そのあとの払い戻しには戸籍などが要ります。'],
+        ['預貯金のある金融機関に連絡し、残高証明書（亡くなった日の残高）を頼みます。', '生命保険に入っていたか調べ、保険会社に連絡します。分からないときは生命保険協会の照会制度があります。', '公共料金・携帯電話・クレジットカード・サブスクの解約や名義の変更をします。', '戸籍（生まれてから亡くなるまで）と住民票の除票を集めます。2024年3月から、本籍地が遠くても近くの役所で戸籍をまとめて取れます（広域交付）。', '戸籍を何か所にも出すなら、法務局で「法定相続情報一覧図の写し」を取ると、戸籍の束の代わりに使えて楽になります（無料）。'],
+        ['戸籍を1通だけ取る: 銀行・法務局・税務署などで何度も使います。法定相続情報一覧図があると楽です。'], [], ['OK-MOJ-KOIKI', 'OK-MOJ-ICHIRAN', 'OK-SEIHO-SHOUKAI', 'OK-MOJ-KARIBARAI']),
+      sec('ip-5', '5. 3か月以内：相続するか、放棄するかを決める', ['借金のほうが多いときなどは、家庭裁判所で「相続放棄」ができます。期限は、自分が相続人になったと知った日から3か月以内です。', '何もしないで3か月たつと、借金も含めて相続したことになります。'],
+        ['財産（預貯金・家・株など）と借金（ローン・カード・保証人になっていたか）を調べて一覧にします。', '放棄するかどうかは、相続人が1人ずつ決めます。家族の誰かが代わりに決めることはできません。', '調べるのに時間がかかるときは、3か月が過ぎる前に家庭裁判所に「期間を延ばす」申立てができます。', '自筆の遺言書（法務局で保管していない物）は、家庭裁判所で検認を受けます。'],
+        ['放棄する前に、亡くなった方の預金を使ったり、物を売ったりする: 相続したと見なされ、放棄できなくなることがあります。'], [['借金があるか分からない', '信用情報機関への開示請求や、郵便物・通帳の引き落としで調べる方法があります。']], ['OK-COURT-HOUKI', 'OK-COURT-SHINCHOU', 'OK-COURT-KENNIN']),
+      sec('ip-6', '6. 4か月以内：亡くなった方の所得税の申告（準確定申告）', ['亡くなった年の1月1日から亡くなった日までの所得について、相続人が申告します。要らない人も多いです。', '年金が400万円以下で、ほかの所得が20万円以下なら、多くの場合は要りません。医療費が多いときは、出すと税金が戻ることがあります。'],
+        ['期限は、相続人が相続の開始を知った日の翌日から4か月以内です。', '出す先は、亡くなった方の住所地の税務署です。', '事業をしていた方・不動産を貸していた方・年金が多かった方などは申告が要ります。', '年金の方の申告は、同じ作りの「年金ノート」で準備できます（このノートのファイルをそのまま開けます）。'],
+        ['相続人全員の連名で出す決まりを知らない: 「付表」に相続人全員を書きます。'], [], ['OK-NTA-2022']),
+      sec('ip-7', '7. 10か月以内：遺産の分け方・相続税', ['相続人が2人以上なら、遺産の分け方を全員で話し合います（遺産分割）。', '相続税がかかるのは、遺産が「3,000万円＋600万円×相続人の数」を超える家です。かかるなら10か月以内に申告して納めます。'],
+        ['分け方が決まったら、遺産分割協議書を作ります。このノートでは協議書は作りません（書き方は法務局・専門家の案内を見てください）。', '相続税がかかるかの目安は、国税庁の「相続税の申告要否判定コーナー」で確かめられます。', '相続税がかかるかの目安は相続ノートで（準備中）。'],
+        ['「相続税はうちには関係ない」と決めつける: 家や土地の評価で超えることがあります。目安だけでも確かめます。'], [], ['OK-NTA-4152', 'OK-NTA-4205', 'OK-NTA-YOHI']),
+      sec('ip-8', '8. 3年以内：家や土地の名義（相続登記）', ['家や土地を相続したら、知った日から3年以内に相続登記をします（2024年4月から義務）。', '2024年3月までに相続した物も対象で、期限は2027年3月31日です。'],
+        ['登記は法務局に申請します。自分で出すこともできます。', '分け方がなかなか決まらないときは、「相続人申告登記」をすると、期限の義務をひとまず果たせます。', '正当な理由なく登記をしないと、10万円以下の過料の対象になります。', '亡くなった方が1人で住んでいた家を売るときは、税金の特例（空き家の3,000万円特別控除）の期限があります。'],
+        [], [], ['OK-MOJ-TOUKI', 'OK-MLIT-AKIYA']),
+      sec('ip-9', '9. 時期の決まっていない物：遺族年金・葬祭費・埋葬料', ['遺族年金・葬祭費・埋葬料は、請求しないと受け取れません。', '期限は2年や5年と長めですが、忘れやすいので早めにします。'],
+        ['遺族年金は、亡くなった方に生計を維持されていた配偶者や子などが請求します（5年以内）。', '国民健康保険・後期高齢者医療の方は葬祭費、会社の健康保険の方は埋葬料を請求します（2年以内）。額は市区町村・保険によって違います。', '高額療養費の払い戻しが残っていることがあります。'],
+        ['請求しなかった: 時効で受け取れなくなります。'], [], ['OK-NENKIN-IZOKU', 'OK-KENPO-MAISOU'])
+    ] });
+
+  // ---------- 窓口と持ち物
+  ch({ id: 'ok-madoguchi', t: '窓口ごとの用事と持ち物', roles: null, intro: '同じ窓口の用事は、まとめて1回で済ませると楽です。「窓口と持ち物」の画面で、その家の分だけを印刷できます。',
+    secs: [
+      sec('md-1', '市区町村の役所', ['死亡届・保険証の返却・介護保険・世帯主の変更・葬祭費・戸籍と住民票の除票。', '「おくやみ窓口」があれば、まとめて案内してくれます。'],
+        ['持ち物の基本: 行く人の本人確認書類（運転免許証など）、亡くなった方の保険証・介護保険証、印鑑（認印。要らない所も増えています）、振込先の通帳、葬儀の領収書（葬祭費）。', '戸籍は本籍地以外の役所でもまとめて取れます（広域交付は本人・配偶者・父母・子などが窓口に行くときだけ）。', '事前に役所のホームページで「おくやみ」「死亡後の手続き」を探すと、その役所の一覧があります。'], [], [['どの課に行けばいいか分からない', '総合案内で「家族が亡くなった手続き」と言えば案内してくれます。']], ['OK-SOUMU-OKUYAMI', 'OK-MOJ-KOIKI', 'OK-GOV-TETSUZUKI']),
+      sec('md-2', '年金事務所', ['年金を止める届け・未支給年金・遺族年金。', '予約すると待たずに相談できます。'],
+        ['持ち物: 年金証書、亡くなった方と請求する人の関係が分かる戸籍、亡くなった方の住民票の除票、請求する人の世帯全員の住民票、受け取る人の通帳、本人確認書類。', 'マイナンバーを書けば住民票などを省ける場合があります。'], [], [], ['OK-NENKIN-SHIBOU', 'OK-NENKIN-IZOKU']),
+      sec('md-3', '銀行・郵便局', ['亡くなったことを知らせると、口座が止まります。', '残高証明書・払い戻し・名義変更の書類を頼みます。'],
+        ['持ち物（銀行で違います）: 亡くなった方の戸籍（または法定相続情報一覧図の写し）、相続人の戸籍・印鑑証明書、通帳・キャッシュカード、本人確認書類。', '遺産を分ける前でも、一定額までは相続人が1人で払い戻してもらえます（1つの金融機関で150万円まで、など）。'], [], [], ['OK-MOJ-KARIBARAI']),
+      sec('md-4', '法務局', ['相続登記・相続人申告登記・法定相続情報一覧図・遺言書の保管の確かめ。', '登記の相談は予約制の所が多いです。'],
+        ['持ち物: 戸籍の束（または法定相続情報一覧図の写し）、住民票、固定資産税の評価証明書、遺産分割協議書と印鑑証明書（分け方を決めたとき）。'], [], [], ['OK-MOJ-TOUKI', 'OK-MOJ-ICHIRAN', 'OK-MOJ-IGON']),
+      sec('md-5', '税務署', ['準確定申告・相続税の申告・事業をやめる届け。', '相談は予約制です。'],
+        ['出す先は、亡くなった方の住所地の税務署です。', '持ち物: 源泉徴収票（年金・給与）、医療費の領収書、戸籍、相続人のマイナンバーが分かる物。'], [], [], ['OK-NTA-2022', 'OK-NTA-4205']),
+      sec('md-6', '家庭裁判所', ['相続放棄・期間を延ばす申立て・遺言書の検認。', '亡くなった方の最後の住所地の家庭裁判所です。郵送でも出せます。'],
+        ['持ち物: 申述書（裁判所の書式）、戸籍、住民票の除票、収入印紙と郵便切手。', '書式と記入例は裁判所のホームページにあります。'], [], [], ['OK-COURT-HOUKI', 'OK-COURT-KENNIN', 'OK-COURT-SHINCHOU'])
+    ] });
+
+  // ---------- 書類
+  ch({ id: 'ok-shorui', t: '書類のそろえ方', roles: null, intro: '同じ書類を何度も使います。何通要るかは、手続きの数で決まります。「書類のそろえ方」の画面で、取った数を記録できます。',
+    secs: [
+      sec('sh-1', '戸籍（生まれてから亡くなるまで）', ['相続の手続きでは、亡くなった方が生まれてから亡くなるまでの戸籍が全部要ります。', '2024年3月からは、近くの役所でまとめて頼めます（広域交付）。'],
+        ['結婚・転籍・法律の改正で戸籍は何度か作り直されています（除籍・改製原戸籍）。それを全部集めます。', '広域交付は、本人・配偶者・父母・祖父母・子・孫が窓口に行くときに使えます。兄弟姉妹や代理人は使えません。', '手数料は1通450円（除籍・改製原戸籍は750円）が目安です。'], ['途中の戸籍が抜けている: 銀行や法務局で受け付けてもらえません。役所で「相続に使うので、出生から死亡まで」と伝えます。'], [], ['OK-MOJ-KOIKI']),
+      sec('sh-2', '法定相続情報一覧図の写し', ['戸籍の束を法務局に1回出すと、相続人の一覧図に証明を付けてくれます（無料）。', '銀行・法務局・税務署などで、戸籍の束の代わりに使えます。'],
+        ['自分で一覧図を書き、戸籍の束と一緒に法務局に出します。郵送もできます。', '必要な数だけ写しを出してもらえます。'], [], [], ['OK-MOJ-ICHIRAN']),
+      sec('sh-3', '住民票の除票・印鑑証明書・残高証明書', ['住民票の除票は亡くなった方の、印鑑証明書は相続人の物です。', '残高証明書は金融機関に頼みます。'],
+        ['印鑑証明書は、遺産分割協議書に実印を押すときに使います。発行から3か月や6か月以内を求められることがあります。', '残高証明書は、相続税がかかるかの見当や、遺産の一覧作りに使います。'], [], [], ['OK-MOJ-TOUKI', 'OK-NTA-4205'])
+    ] });
+
+  // ---------- お金
+  ch({ id: 'ok-okane', t: 'お金のこと：口座・葬儀費用・給付', roles: null, intro: '口座が止まる前後の動き方と、請求すると受け取れるお金です。',
+    secs: [
+      sec('ok-1', '口座が止まる・払い戻し', ['金融機関は、持ち主が亡くなったと知ると口座を止めます。', '遺産を分ける前でも、一定額までは相続人が1人で払い戻してもらえる制度があります。'],
+        ['1人が払い戻せる額は「口座の残高×1/3×その人の法定相続分」で、1つの金融機関で150万円までです。', '払い戻したお金は、その人が遺産の一部を先に受け取ったものとして扱われます。'], ['キャッシュカードで勝手に引き出す: 相続人どうしのもめごとになりやすく、相続放棄ができなくなることもあります。'], [], ['OK-MOJ-KARIBARAI']),
+      sec('ok-2', '葬祭費・埋葬料', ['国民健康保険・後期高齢者医療の方は「葬祭費」、会社の健康保険の方は「埋葬料」が受け取れます。', 'どちらも2年以内に請求します。'],
+        ['葬祭費の額は市区町村ごとに違います。役所の保険の窓口で請求します。', '埋葬料は、協会けんぽなどの保険者に請求します（5万円）。'], [], [], ['OK-KENPO-MAISOU', 'OK-GOV-TETSUZUKI']),
+      sec('ok-3', '生命保険', ['死亡保険金は、受取人が保険会社に請求します（3年以内が多いです）。', '入っていた保険が分からないときは、生命保険協会の照会制度を使えます。'],
+        ['受取人が決まっている保険金は、受取人の物です（遺産分割の対象とは別に扱われます）。', '相続税の計算では「500万円×相続人の数」まで非課税です。'], [], [], ['OK-SEIHO-SHOUKAI', 'OK-NTA-4152'])
+    ] });
+
+  // ---------- 年金
+  ch({ id: 'ok-nenkin', t: '年金のこと', roles: null, intro: '止める・まだ受け取っていない分・遺族年金の3つです。',
+    secs: [
+      sec('nk-1', '年金を止める・未支給年金', ['厚生年金は10日以内、国民年金は14日以内に止める届けを出します。', '亡くなった月の分までの年金で、まだ受け取っていない分は、生計を同じくしていた家族が請求できます。'],
+        ['年金は2か月ごとに前の2か月分が振り込まれるので、ほとんどの場合、未支給年金があります。', '請求できる順番は、配偶者・子・父母・孫・祖父母・兄弟姉妹・それ以外の3親等内の親族です。', '受け取った未支給年金は、受け取った人の一時所得になります（相続税の対象ではありません）。'], [], [], ['OK-NENKIN-SHIBOU', 'OK-NENKIN-FAQ']),
+      sec('nk-2', '遺族年金', ['亡くなった方に生計を維持されていた配偶者や子が受け取れることがあります。', '請求は5年以内です。'],
+        ['遺族基礎年金（子のある配偶者・子）と、遺族厚生年金（亡くなった方が厚生年金に入っていた）があります。', '2028年4月から遺族厚生年金の見直しが始まります（子のない60歳未満の配偶者など）。', '自営業の方が亡くなったときは、寡婦年金や死亡一時金が受け取れることがあります。'], [], [['受け取れるか分からない', '年金事務所で、亡くなった方の年金記録をもとに確かめてもらえます。']], ['OK-NENKIN-IZOKU', 'OK-MHLW-IZOKU'])
+    ] });
+
+  // ---------- 相続
+  ch({ id: 'ok-souzoku', t: '相続のこと：相続人・放棄・分け方・相続税', roles: null, intro: '誰が相続人になるか、分け方をどう決めるか、相続税がかかるかです。',
+    secs: [
+      sec('sz-1', '誰が相続人か', ['配偶者はいつも相続人です。', 'それに加えて、子 → 子がいなければ親 → 親もいなければ兄弟姉妹、の順で相続人になります。'],
+        ['子が先に亡くなっているときは、その子（孫）が代わりに相続人になります。', '相続人を確かめるために、亡くなった方の生まれてから亡くなるまでの戸籍を集めます。'], [], [], ['OK-GOV-TETSUZUKI', 'OK-MOJ-ICHIRAN']),
+      sec('sz-2', '分け方（遺産分割）', ['遺言書があれば、原則としてそれに従います。', '無ければ、相続人全員で話し合って決めます。全員の合意が要ります。'],
+        ['決まった内容は遺産分割協議書にまとめ、全員が実印を押します。このノートでは協議書は作りません。', '話し合いがまとまらないときは、家庭裁判所の調停があります。'], [], [], ['OK-GOV-TETSUZUKI']),
+      sec('sz-3', '相続税がかかるか', ['遺産が「3,000万円＋600万円×法定相続人の数」以下なら、相続税はかからず、申告も要りません。', 'かかる家は、知った日の翌日から10か月以内に申告して納めます。'],
+        ['配偶者の税額の軽減や、自宅の土地の評価を下げる特例（小規模宅地等）は、申告をして初めて使えます。', '2027年1月1日以後に亡くなった方から、足す生前贈与の期間が延び始めます。', '相続税がかかるかの目安は相続ノートで（準備中）。それまでは国税庁の申告要否判定コーナーを使えます。'], [], [], ['OK-NTA-4152', 'OK-NTA-4205', 'OK-NTA-YOHI', 'OK-NTA-4161'])
+    ] });
+
+  // ---------- 家と土地
+  ch({ id: 'ok-fudosan', t: '家と土地のこと：相続登記・空き家', roles: null, intro: '名義の変更と、空き家の扱い、売るときの特例です。',
+    secs: [
+      sec('fd-1', '相続登記（2024年4月から義務）', ['相続で家や土地を取得したと知った日から3年以内に、相続登記をします。', '2024年3月までに相続した物は、2027年3月31日が期限です。'],
+        ['正当な理由なく登記しないと、10万円以下の過料の対象になります。', '分け方が決まらないときは、相続人申告登記で義務をひとまず果たせます。', '2026年4月からは、住所や名前が変わったときの変更登記も義務です（2年以内）。'], [], [], ['OK-MOJ-TOUKI', 'OK-MOJ-JUSHO']),
+      sec('fd-2', '空き家の3,000万円特例', ['亡くなった方が1人で住んでいた家を相続し、売るときに使える税金の特例です。', '相続から3年目の年の12月31日までに売ることが条件で、いまの特例は2027年12月31日までの売却が対象です。'],
+        ['1981年5月31日以前に建てられた家であることなど、条件があります。', '相続人が3人以上だと控除は1人2,000万円になります。', '売る前に、市区町村の「被相続人居住用家屋等確認書」が要ります。'], [], [], ['OK-MLIT-AKIYA', 'OK-NTA-3306', 'OK-SUGINAMI-AKIYA', 'OK-MLIT-TOKUYAKU']),
+      sec('fd-3', '要らない土地（相続土地国庫帰属制度）', ['相続した土地を、条件を満たせば国に引き取ってもらえる制度があります。', '審査手数料と、10年分の管理費に当たる負担金がかかります。'],
+        ['建物がある土地・境界が分からない土地などは対象外です。', '相談は法務局でできます。'], [], [], ['OK-MOJ-KOKKO'])
+    ] });
+
+  // ---------- よくある間違い
+  ch({ id: 'ok-machigai', t: 'よくある間違い', roles: null, intro: '多くの家がつまずく所です。',
+    secs: [
+      sec('mc-1', '期限と順番の間違い', ['3か月の期限（相続放棄）を知らずに過ぎる。', '亡くなった方のお金を先に使ってしまう。'],
+        ['借金があるか調べないうちに3か月がたつ。調べるのに時間がかかるなら、期間を延ばす申立てをします。', '放棄するかもしれないのに、遺産を使ったり売ったりする。', '年金を止めずに受け取り続ける。'], [], [], ['OK-COURT-HOUKI', 'OK-COURT-SHINCHOU', 'OK-NENKIN-SHIBOU']),
+      sec('mc-2', '書類の間違い', ['戸籍が途中から抜けている。', '死亡診断書のコピーを取らずに出す。'],
+        ['「出生から死亡まで」の戸籍を頼むと、役所が順にたどってくれます。', '法定相続情報一覧図を取っておくと、戸籍の束を何度も出さずに済みます。'], [], [], ['OK-MOJ-KOIKI', 'OK-MOJ-ICHIRAN', 'OK-KOSEKI']),
+      sec('mc-3', '請求し忘れ', ['未支給年金・葬祭費・埋葬料・遺族年金・高額療養費は、請求しないと受け取れません。'],
+        ['「やること一覧」で、関係する物に ✓ が付くまで残しておきます。'], [], [], ['OK-NENKIN-SHIBOU', 'OK-KENPO-MAISOU', 'OK-NENKIN-IZOKU'])
+    ] });
+
+  // ---------- 質問
+  ch({ id: 'ok-faq', t: 'よくある質問', roles: null, intro: '',
+    secs: [
+      sec('fq-1', '仕事を休めず、平日に役所へ行けない', ['郵送で出せる手続きが多くあります。', '死亡届は葬儀社が代わりに出すことが多いです。'],
+        ['年金の届け、相続放棄の申述、法定相続情報一覧図、相続登記は郵送でも出せます。', '委任状を書けば、代理の家族が窓口に行ける手続きもあります。'], [], [], ['OK-NENKIN-SHIBOU', 'OK-COURT-HOUKI', 'OK-MOJ-ICHIRAN']),
+      sec('fq-2', '遠くに住む親が亡くなった', ['戸籍は近くの役所でまとめて頼めます（広域交付）。', '亡くなった方の住所地の役所の手続きは、郵送で案内してくれる所が多いです。'],
+        ['まず亡くなった方の住所地の役所のホームページで「おくやみ」を探します。'], [], [], ['OK-MOJ-KOIKI', 'OK-SOUMU-OKUYAMI']),
+      sec('fq-3', 'このノートで遺産分割協議書や相続税の申告書は作れますか', ['作りません。このノートは、手続きの順番と持ち物を整理する物です。', '相続税の目安は、相続ノート（準備中）で扱う予定です。'],
+        ['協議書の書き方は法務局のホームページに例があります。'], [], [], ['OK-MOJ-TOUKI', 'OK-NTA-YOHI'])
+    ] });
+
+  // ---------- 相談先
+  ch({ id: 'ok-soudan', t: '相談先', roles: null, intro: '無料で相談できる所と、専門家に頼む所です。',
+    secs: [
+      sec('sd-1', '無料で相談できる所', ['役所のおくやみ窓口、年金事務所、法務局（登記の相談）、税務署（申告の相談）、家庭裁判所の手続き案内。'],
+        ['どこも予約制が多いので、先に電話かホームページで予約します。', '年金は「ねんきんダイヤル」でも相談できます。'], [], [], ['OK-SOUMU-OKUYAMI', 'OK-NENKIN-SHIBOU', 'OK-MOJ-TOUKI']),
+      sec('sd-2', '専門家', ['登記は司法書士、相続税は税理士、もめごとは弁護士です。'],
+        ['家族の事情によって決め方が変わるとき（遺言の内容に納得できない、相続人と連絡が取れない、借金が多い、など）は、早めに相談します。'], [], [], ['OK-GOV-TETSUZUKI'])
+    ] });
+
+  // ---------- 免責（画面の下の「免責」と README に1か所だけ出す。いつの制度かは rules の okuyami.asOfLabel から）
+  function mensekiLines() {
+    const r = rsOk(); const as = r.asOfLabel || '';
+    return [
+      'このノートは' + (as ? as.replace(/時点$/, '') + '時点の' : '') + '制度にもとづいて作成しています。',
+      'このノートは「そのまま」の形で提供しています。内容が完全であること・正しいことは保証しません。',
+      '法律・手続き・期限は変わります。技術や決まりに絶対はありません。手続きの前に、市区町村・年金事務所・法務局・税務署などの窓口で必ず確かめてください。',
+      'このノートは一般的な案内で、個別の法律や税金の相談ではありません。個別の事情は、税理士・司法書士・弁護士に相談してください。',
+      'このノートを使ったことで生じたどのような損害（期限を過ぎた・過料や加算税がかかった・受け取れたはずの給付を受け取れなかった、などを含みます）についても、作った者は責任を負いません。',
+      'このノートは、国や役所などの公的機関とは関係がありません。'
+    ];
+  }
+  SN.okuyamiGuide = { mensekiLines };
+
+  // ---------- この画面の読み方（おくやみノートのとき差し替える）
+  const OKY = [
+    sec('y-ok-home', '「今日やること」の画面', ['期限の近い順に、今日やる3つが出ます。', '済んだら「済んだ」を押します。'], ['上に、亡くなった日からの日数と、済んだ数が出ます。', '3つが済むと、次の3つが出ます。', '「やること一覧」で、全部を期限の順に見られます。'], [], [['間違えて押した', '上の「↶ 戻る」で1つ前に戻ります。']], [], 'home'),
+    sec('y-ok-yaru', '「やること一覧」の画面', ['期限ごとに、その家に関係する手続きが並びます。', '「くわしく」で、持ち物と手順が開きます。'], ['「済んだ」「担当」「メモ」「関係ない」を入れられます。', '右クリック（スマホは長押し）か「操作 ▾」でも同じことができます。', '「自分で足す」で、一覧に無い用事を足せます。', '質問に答え直すと、一覧が変わります。'], [], [], [], 'okyaru'),
+    sec('y-ok-mado', '「窓口と持ち物」の画面', ['窓口ごとに、そこでする用事と持ち物が並びます。', '印刷して持って行けます。'], ['済んだ用事は消し線で出ます。'], [], [], [], 'okmado'),
+    sec('y-ok-shorui', '「書類のそろえ方」の画面', ['書類ごとに、取り方と、使う手続きが出ます。', '取った数を記録できます。'], ['使う手続きの数が、要る数の目安です。法定相続情報一覧図があると戸籍の数を減らせます。'], [], [], [], 'okshorui'),
+    sec('y-ok-2027', '「近い締め切り」の画面', ['2027年から2028年にかけての、制度の締め切りと変わることです。'], ['その家に関係するかは、それぞれの説明で確かめます。'], [], [], [], 'ok2027'),
+    sec('y-ok-tebiki', '「手引き」の画面', ['手続きの説明です。上の「簡潔版」「詳しい版」で切り替えます。'], ['「さがす」に言葉を入れると、その言葉がある所が出ます。', '章ごとに印刷できます。'], [], [], [], 'tebiki'),
+    sec('y-ok-settings', '「設定」の画面', ['番号を伏せる・文字の大きさ・保存・ゴミ箱・前の状態に戻す、があります。'], ['マイナンバーや暗証番号は、最初は「全部伏せる」になっています。', 'ファイルに保存すると、ほかの家族に渡せます。'], [], [], [], 'settings')
+  ];
+  const y0 = T().CH[0]; const base = y0.secs;
+  Object.defineProperty(y0, 'secs', { get() { return SN.tool && SN.tool.id === 'okuyami' ? OKY : base; }, configurable: true });
+
+  // ---------- 用語集
+  const ADD = [
+    ['死亡届', '人が亡くなったことを役所に届ける書類。知った日から7日以内。死亡診断書と1枚になっている。', 'OK-KOSEKI'],
+    ['火葬許可証', '死亡届を出すと役所が出す、火葬に要る書類。火葬のあとは埋葬許可証になる。', 'OK-KOSEKI'],
+    ['戸籍', '家族の関係（生まれ・結婚・亡くなった）を記録した役所の帳簿。相続人を確かめるのに使う。', 'OK-MOJ-KOIKI'],
+    ['除籍', '全員がいなくなった戸籍。亡くなった方の古い戸籍はこの形で残る。', 'OK-MOJ-KOIKI'],
+    ['改製原戸籍', '法律の改正で作り直す前の、古い形の戸籍。', 'OK-MOJ-KOIKI'],
+    ['広域交付', '本籍地が遠くても、近くの役所で戸籍をまとめて取れる仕組み（2024年3月から）。', 'OK-MOJ-KOIKI'],
+    ['住民票の除票', '亡くなった方や転出した方の、消された住民票。', 'OK-GOV-TETSUZUKI'],
+    ['法定相続情報一覧図', '法務局が証明する相続人の一覧図。戸籍の束の代わりに使える。無料。', 'OK-MOJ-ICHIRAN'],
+    ['相続人', '亡くなった方の財産と借金を受け継ぐ人。配偶者と、子・親・兄弟姉妹の順。', 'OK-GOV-TETSUZUKI'],
+    ['法定相続分', '法律が決めた、相続人ごとの分ける割合の目安。', 'OK-GOV-TETSUZUKI'],
+    ['相続放棄', '家庭裁判所に申し立てて、財産も借金も受け継がないこと。知った日から3か月以内。', 'OK-COURT-HOUKI'],
+    ['限定承認', '受け継いだ財産の範囲でだけ借金を払う相続のしかた。相続人全員で申し立てる。', 'OK-COURT-HOUKI'],
+    ['単純承認', '財産も借金もそのまま受け継ぐこと。3か月何もしないとこれになる。', 'OK-COURT-HOUKI'],
+    ['検認', '自筆の遺言書を家庭裁判所で開けて、中身を確かめる手続き。', 'OK-COURT-KENNIN'],
+    ['遺産分割', '相続人全員で、遺産の分け方を決めること。', 'OK-GOV-TETSUZUKI'],
+    ['遺産分割協議書', '遺産の分け方を書いて、相続人全員が実印を押す書類。このノートでは作らない。', 'OK-MOJ-TOUKI'],
+    ['未支給年金', '亡くなった方が受け取る分だったのに、まだ受け取っていない年金。家族が請求する。', 'OK-NENKIN-SHIBOU'],
+    ['遺族年金', '亡くなった方に生計を維持されていた家族が受け取る年金。', 'OK-NENKIN-IZOKU'],
+    ['準確定申告', '亡くなった方の、その年の所得税の申告。相続人が4か月以内に出す。', 'OK-NTA-2022'],
+    ['相続税', '遺産が基礎控除（3,000万円＋600万円×相続人の数）を超えるときにかかる税金。', 'OK-NTA-4152'],
+    ['相続登記', '相続した家や土地の名義を変える登記。2024年4月から義務。', 'OK-MOJ-TOUKI'],
+    ['相続人申告登記', '分け方が決まらないとき、相続人であることを法務局に申し出る簡単な登記。', 'OK-MOJ-TOUKI'],
+    ['葬祭費', '国民健康保険・後期高齢者医療の方が亡くなったとき、葬儀をした人に出るお金。', 'OK-GOV-TETSUZUKI'],
+    ['埋葬料', '会社の健康保険の方が亡くなったとき、家族などに出るお金。', 'OK-KENPO-MAISOU'],
+    ['印鑑証明書', '実印が本物であることを役所が証明する書類。', 'OK-MOJ-TOUKI'],
+    ['残高証明書', '亡くなった日の預金の残高を、金融機関が証明する書類。', 'OK-NTA-4205'],
+    ['名寄帳', '1人が市区町村に持つ土地・建物の一覧。固定資産税の窓口で取れる。', 'OK-MOJ-TOUKI'],
+    ['おくやみ窓口', '亡くなったあとの手続きを、役所の1か所でまとめて案内する窓口。', 'OK-SOUMU-OKUYAMI'],
+    ['生計を同じくする', '同じ家計で暮らしていたこと。別に住んでいても、仕送りをしていれば当たることがある。', 'OK-NENKIN-SHIBOU'],
+    ['世帯主', '住民票の世帯の代表の人。', 'OK-GOV-TETSUZUKI'],
+    ['資格確認書', 'マイナ保険証を持たない人に出る、保険証の代わりの書類。亡くなったときは保険証と同じく返す。', 'OK-GOV-TETSUZUKI']
+  ];
+  for (const a of ADD) if (!T().YOUGO.some(([w]) => w === a[0])) T().YOUGO.push(a);
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ---- src/demo.js ---- */
 /* 架空の家族（練習用）: 年金を受け取る母・父と、手伝う娘。年末調整ノートでは架空の会社員。実在の人・病院・会社ではありません */
 (function (G) {
   'use strict';
   const SN = G.SN = G.SN || {};
   function build() {
+    if (SN.tool && SN.tool.id === 'okuyami') return SN.okuyami.demo();
     if (SN.tool && SN.tool.id === 'nenmatsu') return worker();
     if (SN.tool && SN.tool.id === 'nenkin') return retired();
     if (SN.tool && SN.tool.id === 'fukugyo') return sidejob();
@@ -3044,7 +3569,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ---- rules/2026.json ---- */
-SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","filingSeason":"2027年（令和9年）2月16日〜3月15日","verifiedOn":"2026-12-09","note":"令和8年分の確定申告書等作成コーナー・医療費集計フォームの新版は2027年1月以降に国税庁が公開します。公開後に見直します。","sources":{"NTA-1120":{"title":"No.1120 医療費を支払ったとき（医療費控除）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1122":{"title":"No.1122 医療費控除の対象となる医療費","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1127":{"title":"No.1127 医療費控除の対象となる介護保険制度下での居宅サービス等の対価","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1127.htm"},"NTA-1130":{"title":"No.1130 社会保険料控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm","asOf":"令和8年4月1日現在法令等"},"NTA-2030":{"title":"No.2030 還付申告","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1155":{"title":"No.1155 ふるさと納税（寄附金控除）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"},"NTA-1210":{"title":"No.1210 マイホームの取得等と所得税の税額控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1210.htm"},"NTA-1900":{"title":"No.1900 給与所得者で確定申告が必要な人","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm"},"NTA-1140":{"title":"No.1140 生命保険料控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm"},"NTA-1145":{"title":"No.1145 地震保険料控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1145.htm"},"NTA-NENCHO-KAKUTEI":{"title":"年末調整のしかた 第13 給与所得者の確定申告（令和8年版）","url":"https://www.nta.go.jp/publication/pamph/gensen/aramashi2026/pdf/15.pdf"},"NTA-NENCHO-FORMS":{"title":"各種申告書・記載例（扶養控除等申告書など）","url":"https://www.nta.go.jp/users/gensen/nencho/shinkokusyo/"},"NTA-KOUREI":{"title":"高齢者と税（年金と税）","url":"https://www.nta.go.jp/publication/pamph/koho/kurashi/html/03_1.htm"},"NTA-FUYOU":{"title":"公的年金等に係る申告不要制度について（確定申告書等作成コーナー）","url":"https://www.keisan.nta.go.jp/r1yokuaru/cat2/cat21/cat214/cid049.html"},"NTA-R8-PENSION":{"title":"公的年金等を受給されている方へ（令和8年分）","url":"https://www.nta.go.jp/publication/pamph/koho/campaign/r8/Dec/02.htm"},"NTA-IRYOU-INPUT":{"title":"入力方法の選択（医療費控除）（確定申告書等作成コーナー）","url":"https://www.keisan.nta.go.jp/r7yokuaru/ocat2/ocat22/cid102.html"},"NTA-SHUKEI":{"title":"医療費集計フォームのダウンロード（令和8年分 確定申告特集）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-shuukei.htm"},"NTA-IRYOU-TOKUSHU":{"title":"医療費控除を受ける方へ（令和8年分 確定申告特集）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-koujo.htm"},"NTA-MNP":{"title":"マイナポータルと連携した所得税確定申告手続","url":"https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/mnp_junbi/kakutei.htm"},"NTA-KAIJO":{"title":"令和8年分確定申告期の確定申告会場のお知らせ","url":"https://www.nta.go.jp/information/other/data/r08/kakushin_kaijo/index.htm"},"NTA-PC-GUIDE":{"title":"パソコンご利用ガイド 確定申告書等作成コーナー（令和7年分）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/kakutei/pdf/r07/sakukonatebiki/pc.pdf"},"NTA-PREV-DATA":{"title":"昨年作成コーナーを利用した際に保存したデータを利用する方法","url":"https://www.keisan.nta.go.jp/r6yokuaru/cat1/cat15/cid119.html"},"ETAX-PIN":{"title":"マイナンバーカードのパスワードはコンビニ等で初期化できます（e-Tax）","url":"https://www.e-tax.nta.go.jp/topics/2025/topics_20250226.htm"},"NTA-GENSEN-FAQ":{"title":"源泉所得税関係に関するFAQ（マイナンバー）","url":"https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/FAQ/gensen_qa.htm"},"NENKIN-MNP":{"title":"確定申告・年末調整に必要な通知書をマイナポータルで受け取る（日本年金機構）","url":"https://www.nenkin.go.jp/denshibenri_kojin/denshisofu_kojin/mynaportal.html"},"NENKIN-KOJO":{"title":"控除証明書の送付時期はいつですか（日本年金機構）","url":"https://www.nenkin.go.jp/section/faq/kokunen/seido/kojoshomei/20141031-02.html"},"MYNA-4998":{"title":"医療費通知情報データ（XMLファイル）はどのように取得できますか（マイナポータル）","url":"https://faq.myna.go.jp/faq/show/4998?category_id=200&site_domain=default"},"MYNA-4997":{"title":"画面やPDFの医療費通知情報を医療費控除の添付書類として使えるか（マイナポータル）","url":"https://faq.myna.go.jp/faq/show/4997?category_id=18&site_domain=default"},"MYNA-7116":{"title":"マイナポータル連携で家族の医療費通知情報を取得する方法（マイナポータル）","url":"https://faq.myna.go.jp/faq/show/7116?category_id=8&site_domain=default"},"SHOTOKU-226":{"title":"所得税法 第226条（源泉徴収票）e-Gov法令検索","url":"https://laws.e-gov.go.jp/law/340AC0000000033"},"GUIDE-OYA":{"title":"親の確定申告を子どもが代わりに頼むとき（小松公認会計士・税理士事務所、令和8年10月28日）","url":"https://komatsu-taxoffice.com/blog/article-oya-kakutei-shinkoku-dairi.html"},"INS-DATES":{"title":"保険料控除証明書はいつ届く？（民間の解説・目安）","url":"https://nen-cho.com/guide/koujo-shoumeisho/"},"NTA-1600":{"title":"No.1600 公的年金等の課税関係（国税庁タックスアンサー）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm","asOf":"令和8年4月1日現在法令等"},"NTA-ARAMASHI-NENKIN":{"title":"源泉徴収のあらまし（令和8年版）第4 公的年金等の源泉徴収事務（公的年金等控除額の表）","url":"https://www.nta.go.jp/publication/pamph/gensen/aramashi2026/pdf/06.pdf"},"NTA-1129":{"title":"No.1129 特定一般用医薬品等購入費を支払ったとき（セルフメディケーション税制）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1129.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1131":{"title":"No.1131 セルフメディケーション税制と通常の医療費控除との選択適用","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1131.htm"},"NTA-YOSHIKI-R07":{"title":"確定申告書等の様式・手引き等（令和7年分）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/syotoku/r07.htm"},"NTA-SELFMED-FORM":{"title":"セルフメディケーション税制の明細書（様式）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/016.pdf"},"NTA-SHUSHI-FORM":{"title":"収支内訳書（一般用）【令和5年分以降用】（様式）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/01/shinkokusho/pdf/r07/05.pdf"},"NTA-SHUSHI-KC":{"title":"確定申告書等作成コーナーで収支内訳書が作れます（令和7年分の案内）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/034.pdf"},"NTA-R7-NENKIN-GUIDE":{"title":"所得が「年金のみ」の方の場合の確定申告書作成の入力例（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku01.pdf"},"NTA-COPY":{"title":"国税庁 利用規約・免責事項・著作権（公共データ利用規約 第1.0版に準拠）","url":"https://www.nta.go.jp/chuijiko/copy.htm"},"EGOV-MYNUMBER-CD":{"title":"個人番号、個人番号カード、特定個人情報の提供等に関する命令 第5条（検査用数字を算出する算式）e-Gov法令検索","url":"https://laws.e-gov.go.jp/law/426M60000008085"},"NTA-1199":{"title":"No.1199 基礎控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1410":{"title":"No.1410 給与所得控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1177":{"title":"No.1177 特定親族特別控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1180":{"title":"No.1180 扶養控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1191":{"title":"No.1191 配偶者控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm","via":"web.archive.org の写し（2026-12-06）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1195":{"title":"No.1195 配偶者特別控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1195.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1411":{"title":"No.1411 所得金額調整控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1411.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2090":{"title":"No.2090 新たに事業を始めたときの届出など","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm","via":"web.archive.org の写し（2026-08-20）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2070":{"title":"No.2070 青色申告制度","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2072":{"title":"No.2072 青色申告特別控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2080":{"title":"No.2080 白色申告者の記帳・帳簿等保存制度","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm","via":"web.archive.org の写し（2026-10-27）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2665":{"title":"No.2665 年末調整の対象となる人","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2665.htm","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8":{"title":"令和8年分 年末調整のしかた（目次・各種申告書の記載例）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-CHANGES":{"title":"令和8年分 年末調整のしかた Ⅰ 昨年と比べて変わった点（基礎控除の引上げ等）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-KOJO":{"title":"令和8年分 各種控除について（給与所得者用）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/302.pdf","via":"web.archive.org の写し（2026-11-10）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-CHUI":{"title":"年末調整を受ける際の注意事項（令和8年分）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/303.pdf","via":"web.archive.org の写し（2026-12-04）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-KISO-REI":{"title":"令和8年分 給与所得者の基礎控除申告書兼配偶者控除等申告書兼特定親族特別控除申告書兼所得金額調整控除申告書の記載例","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/305.pdf","via":"web.archive.org の写し（2026-12-05）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-TOP":{"title":"年末調整がよくわかるページ（令和8年分）","url":"https://www.nta.go.jp/users/gensen/nencho/index.htm","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"KISO-R8-QA":{"title":"令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&A（令和8年5月）","url":"https://www.nta.go.jp/users/gensen/2026kiso/pdf/0026005-024.pdf","via":"web.archive.org の写し（2026-11-24）で確認。国税庁サイトが確認時に応答しなかったため"},"KC-R7-BIZ":{"title":"決算書・収支内訳書を作成した後に所得税の確定申告書を作成する場合の操作手順（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku02.pdf"},"KC-R7-SHUSHI":{"title":"収支内訳書作成（白色申告）編 操作手順（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan02.pdf"},"KC-R7-AO":{"title":"決算書作成（青色申告）編 操作手順（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan01.pdf"},"NTA-1910":{"title":"No.1910 中途退職で年末調整を受けていないとき","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-1420":{"title":"No.1420 退職金を受け取ったとき（退職所得）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-TEBIKI-NOFU":{"title":"納付の方法（令和7年分 確定申告の手引き）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_04.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-TEBIKI-TEISHUTSU":{"title":"申告書の提出方法（令和7年分 確定申告の手引き）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_03.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-QA-KANPU":{"title":"確定申告期に多いお問合せ事項Q&A【税金の還付】","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/qa/11.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-SOUDAN":{"title":"税についての相談窓口","url":"https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ。番号の選び方は要確認）"},"NTA-TEBIKI-JUMIN":{"title":"お知らせ（公的年金等の申告不要と住民税の申告。令和7年分 確定申告の手引き）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/01/1_12.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ）"},"KC-FUYOU-SEIDO":{"title":"公的年金等に係る申告不要制度について（確定申告書等作成コーナー よくある質問）","url":"https://www.keisan.nta.go.jp/r6yokuaru_sp/scat2/scat21/scat214/scid094.html","retrieved":"2026-12-10"},"KC-CHOSEI":{"title":"所得金額調整控除とは（確定申告書等作成コーナー よくある質問）","url":"https://www.keisan.nta.go.jp/r6yokuaru_sp/socat1/scid0224.html","retrieved":"2026-12-10"},"KC-KYUYO":{"title":"給料、賃金、賞与などの収入がある場合（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat21/cat21e/cid443.html","retrieved":"2026-12-10"},"KC-TAISHOKU":{"title":"退職金の収入がある場合（作成コーナー よくある質問、令和6年分）","url":"https://www.keisan.nta.go.jp/r6yokuaru/cat2/cat21/cat21e/cid458.html","retrieved":"2026-12-10"},"KC-SILVER":{"title":"業務に該当しますか（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/socat2/socat21/scid218.html","retrieved":"2026-12-10"},"KC-ZATSU-GYOMU":{"title":"雑所得（業務）とは（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/kessansyo/sonota/cid029.html","retrieved":"2026-12-10"},"KC-KAIGO":{"title":"妻の公的年金から特別徴収される介護保険料などの社会保険料（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid039.html","retrieved":"2026-12-10"},"KC-KOUKI":{"title":"後期高齢者医療制度の保険料に係る社会保険料控除（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid040.html","retrieved":"2026-12-10"},"KC-ETAX-SEND":{"title":"e-Tax送信を行う方法（作成コーナー よくある質問）","url":"https://www.keisan.nta.go.jp/r1yokuaru/ocat1/cid436.html","retrieved":"2026-12-10"},"KC-DAIRI":{"title":"代理送信を行う方法（マイナンバーカード）（作成コーナー よくある質問、令和6年分）","url":"https://www.keisan.nta.go.jp/r6yokuaru_sp/zoyokobetu/scid2090.html","retrieved":"2026-12-10"},"NENKIN-GENSEN-MIKATA":{"title":"令和7年分 公的年金等の源泉徴収票（見方の説明）（日本年金機構）","url":"https://www.nenkin.go.jp/service/jukyu/tuutisyo/gensen/20251223.html","retrieved":"2026-12-10"},"NENKIN-GENSEN-LOST":{"title":"公的年金等の源泉徴収票をなくしたとき（日本年金機構）","url":"https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html","retrieved":"2026-12-10"},"NENKIN-FUYOU":{"title":"令和9年分「公的年金等の受給者の扶養親族等申告書」の紙の提出方法（日本年金機構）","url":"https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/fuyo/2027fuyoukami.html","retrieved":"2026-12-10"},"NENKIN-FUYOU-FAQ":{"title":"扶養親族等申告書が送付されてきたが、必ず提出は必要か（日本年金機構 Q&A）","url":"https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/rourei/fuyoushinkoku/teishutsu/20140421-01.html","retrieved":"2026-12-10"},"KC-KYUYO-HITSUYO":{"title":"【作成コーナー】給与所得者で確定申告が必要な人とは","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1534.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KYUYO-MIKAN":{"title":"【作成コーナー】年末調整未済の方が源泉徴収票に記載された控除を入力する方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1535.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KYUYO-ARU":{"title":"【作成コーナー】給料、賃金、賞与などの収入がある場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid002.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-NET-TORIHIKI":{"title":"【作成コーナー】ネットオークションやフリーマーケットアプリなどを利用した個人取引による収入がある場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1517.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-GENKOU":{"title":"【作成コーナー】原稿料、講演料、印税、放送出演料などの収入がある場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1514.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-ZATSU":{"title":"【作成コーナー】雑所得とは","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1537.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-ZATSU-KEISAN":{"title":"【作成コーナー】雑所得の計算方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1538.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KANAI":{"title":"【作成コーナー】家内労働者等の必要経費の特例","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1544.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KANAI-NYURYOKU":{"title":"【作成コーナー】家内労働者等の必要経費の特例の適用を受けるための入力方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid2506.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JUTAKU":{"title":"【作成コーナー】住宅をローンで購入した場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1573.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-IRYO-NYURYOKU":{"title":"【作成コーナー】医療費や医薬品の購入費を支払った場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1564.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-FURU-NYURYOKU":{"title":"【作成コーナー】ふるさと納税をした場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1572.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-FURU-TOKUSAN":{"title":"【作成コーナー】ふるさと納税の謝礼として特産品を受け取った場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1509.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JUMIN-ZEI":{"title":"【作成コーナー】市町村民税・都道府県民税を支払った場合（控除の対象にならない）","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1574.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-MACHIGAI":{"title":"【作成コーナー】申告の内容を間違えていた場合の手続","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat20/scid053.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JIGYO":{"title":"【作成コーナー】事業所得とは","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1521.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JIGYO-KEISAN":{"title":"【作成コーナー】事業所得の計算方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1522.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-SHIRO-KICHO":{"title":"【作成コーナー】白色申告者の記帳・帳簿等保存制度","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1772.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-SHUSHI-2":{"title":"【作成コーナー】2つ以上の収支内訳書を作成する場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1774.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JUMIN-CHOSHU":{"title":"【作成コーナー】住民税の徴収方法の選択（令和７年分申告）","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/socat1/scid0144.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（ページ自体は直接開いていません）","asOf":"令和7年分"},"ETAX-FAQ-JUMIN":{"title":"e-Tax・作成コーナー よくある質問「作成コーナーで『住民税等に関する事項』を入力したい」","url":"https://www.e-tax.nta.go.jp/toiawase/faq/nyuryoku/21.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認"},"SOUMU-FURU-NAGARE":{"title":"総務省 ふるさと納税の流れ（ワンストップ特例は確定申告が不要な給与所得者等で5団体以内）","url":"https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/procedure.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認"},"FURU-1007":{"title":"ワンストップ特例申請書の提出期限は寄附の翌年1月10日必着（自治体の案内の一例）","url":"https://www.city.kagoshima.lg.jp/faq-kurashi/shiminzei/q169.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（自治体の案内）"},"NTA-1211-1":{"title":"No.1211-1 住宅の新築等をし、令和4年以降に居住の用に供した場合（住宅借入金等特別控除）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（国税庁は503）"},"NTA-KURASHI-HOME":{"title":"国税庁 暮らしの税情報「マイホームを持ったとき」（確定申告の際に必要な書類）","url":"https://www.nta.go.jp/publication/pamph/koho/kurashi/html/05_1.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（国税庁は503）"},"NTA-2080-COPY":{"title":"No.2080 白色申告者の記帳・帳簿等保存制度（業務に係る雑所得は前々年の収入が300万円を超えると書類を5年保存）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（国税庁は503）"},"NTA-ZATSU-KUBUN":{"title":"所得税基本通達の一部改正（事業所得と業務に係る雑所得の区分。令和4年10月）","url":"https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/221007/pdf/02.pdf","retrieved":"2026-12-10","via":"検索結果の要約で確認（本文は読んでいません）"},"CITY-JUMIN-SAITAMA":{"title":"さいたま市「副業の所得が20万円以下の場合でも申告は必要ですか？」（市の案内の一例。住民税は20万円以下でも原則申告）","url":"https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（市の案内の一例。住んでいる市区町村で確かめる）"},"CITY-FUTSU-BUNKYO":{"title":"文京区「副業がある場合の徴収方法について」（第二表の「自分で納付」。例外あり）","url":"https://www.city.bunkyo.lg.jp/b008/p000363.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（区の案内の一例）"}},"rules":[{"id":"M-001","title":"医療費控除の額","status":"verified","sources":["NTA-1120"],"params":{"floor":100000,"lowIncomeLimit":2000000,"lowIncomeRate":0.05,"max":2000000},"text":"（支払った医療費−保険金などで補填される金額）−10万円。ただし、その年の総所得金額等が200万円未満の人は10万円の代わりに総所得金額等の5%。上限200万円。","unsure":"総所得金額等が分からないときは、引く額を決められないので『要確認』と表示します。5%の1円未満の扱いは国税庁のページに記載がないため、1円未満を切り捨てた参考値として表示します。"},{"id":"M-002","title":"補填される金額は、その給付の目的となった医療費が限度","status":"verified","sources":["NTA-1120"],"text":"引ききれない金額が生じても、他の医療費からは差し引きません。そのため、補填のある領収書は他とまとめずに1行で書き出します。"},{"id":"M-003","title":"セルフメディケーション税制は選択制で、医療費集計フォームは使えない","status":"verified","sources":["NTA-1120","NTA-SHUKEI"],"text":"通常の医療費控除との選択適用。セルフメディケーション税制を使う場合、医療費集計フォームは利用できません。"},{"id":"M-004","title":"通院の交通費は公共交通機関が原則","status":"verified","sources":["NTA-1122"],"text":"電車やバスなどの公共交通機関が利用できない場合を除き、タクシー代は対象外。自家用車のガソリン代・駐車場代は対象外。"},{"id":"M-005","title":"おむつ代は医師の『おむつ使用証明書』が必要","status":"verified","sources":["NTA-1122"],"text":"傷病でおおむね6か月以上寝たきりで医師の治療を受けている場合。要介護認定を受けている一定の人は市町村長等の確認書等で代えられます。"},{"id":"M-006","title":"介護保険の居宅サービスは医療系などの部分が対象","status":"verified","sources":["NTA-1127"],"text":"事業者の領収証に、医療費控除の対象となる金額が記載されます。その金額を入力します。"},{"id":"M-007","title":"領収書の保管","status":"unverified","sources":["NTA-1120","NTA-IRYOU-INPUT"],"text":"医療費通知（xmlデータ）を使った分を除き、領収書は自宅等で5年間保管します。確定申告期限等から5年を経過する日まで提示を求められる場合があります。","unsure":"期限後に提出した場合の起点はこのツールでは判定しません。保管期限は『目安』として長めに表示します。"},{"id":"M-008","title":"マイナポータルの医療費通知情報は、ファイルとして取り出せない","status":"verified","sources":["MYNA-4998","MYNA-4997","NTA-MNP"],"text":"原本のxmlは作成コーナーの手続きの中で自動取得されます。画面やPDFは原本ではなく、その分の領収書の5年保管が必要です。はり・きゅう、整骨院などは載らない場合があります。"},{"id":"F-001","title":"医療費集計フォーム Ver.3.1 の入力ルール","status":"verified","sources":["NTA-SHUKEI"],"params":{"version":"3.1","maxRows":995,"nameMax":10,"payeeMax":20,"amountMax":999999999},"text":"医療を受けた人は全角10文字以内、病院・薬局などの名称は全角20文字以内、金額は半角数字9桁以内、995件まで。領収書1件ずつ、または『医療を受けた人』『病院・薬局などの名称』ごとにまとめて入力できます。"},{"id":"P-001","title":"公的年金等に係る確定申告不要制度","status":"verified","sources":["NTA-FUYOU","NTA-R8-PENSION"],"params":{"pensionMax":4000000,"otherIncomeMax":200000},"text":"公的年金等の収入金額が400万円以下（全部が源泉徴収の対象）で、それ以外の所得金額が20万円以下なら、所得税の確定申告は不要。ただし還付を受けるには申告が必要。住民税の申告が必要な場合があります。"},{"id":"P-002","title":"還付申告は翌年1月1日から5年間","status":"verified","sources":["NTA-2030"],"text":"源泉徴収された税額がない（0円）人は、申告しても所得税の還付はありません。"},{"id":"P-003","title":"公的年金には年末調整がない","status":"verified","sources":["NTA-KOUREI"],"text":"公的年金等は年末調整が行われないため、確定申告で1年間の税金を精算します。"},{"id":"P-004","title":"公的年金等控除額と、年金の雑所得","status":"verified","sources":["NTA-1600","NTA-ARAMASHI-NENKIN"],"text":"年金の雑所得＝公的年金等の収入金額−公的年金等控除額。控除額は12月31日の年齢（65歳以上か）、年金の収入、年金以外の合計所得金額（1,000万円以下／2,000万円以下／超）で決まります。","unsure":"1円未満の端数の扱いは出典に書かれていないため、1円未満を切り捨てた目安として表示します。","params":{"tables":{"65+":[{"upTo":3300000,"fixed":[1100000,1000000,900000]},{"upTo":4100000,"rate":0.25,"add":[275000,175000,75000]},{"upTo":7700000,"rate":0.15,"add":[685000,585000,485000]},{"upTo":10000000,"rate":0.05,"add":[1455000,1355000,1255000]},{"upTo":null,"fixed":[1955000,1855000,1755000]}],"under65":[{"upTo":1300000,"fixed":[600000,500000,400000]},{"upTo":4100000,"rate":0.25,"add":[275000,175000,75000]},{"upTo":7700000,"rate":0.15,"add":[685000,585000,485000]},{"upTo":10000000,"rate":0.05,"add":[1455000,1355000,1255000]},{"upTo":null,"fixed":[1955000,1855000,1755000]}]},"otherIncomeColumns":[10000000,20000000],"example":{"age65":true,"income":3500000,"otherIncome":5000000,"zatsu":2350000}}},{"id":"P-005","title":"総所得金額等（このノートで足し合わせる範囲）","status":"unverified","sources":["NTA-1120","NTA-1600"],"text":"年金の雑所得＋年金以外の雑所得＋事業所得（収入−経費）＋給与所得（源泉徴収票の「給与所得控除後の金額」）を足した額を、医療費控除の『総所得金額等』の目安にします。","unsure":"株式・土地などの分離課税の所得、青色申告特別控除、損失の繰越しなどは入れていません。当てはまる人は作成コーナーの計算で確かめてください。"},{"id":"S-001","title":"セルフメディケーション税制の控除額","status":"verified","sources":["NTA-1129","NTA-1131"],"text":"（特定一般用医薬品等購入費−保険金などで補填される額）−12,000円。最高88,000円。通常の医療費控除とはどちらか一方だけ。一定の取組（健康診断など）をした人が対象。","params":{"floor":12000,"max":88000}},{"id":"B-001","title":"収支内訳書（一般用）の欄","status":"verified","sources":["NTA-SHUSHI-FORM"],"text":"科目ごとの金額を、収支内訳書（一般用）1ページ目の欄（①売上（収入）金額〜㉑所得金額）にあてはめます。","params":{"lines":[["1","①","売上（収入）金額",["売上","売上高","売上金額","収入","事業収入","売上（収入）金額"]],["2","②","家事消費",["家事消費","自家消費"]],["3","③","その他の収入",["その他の収入","雑収入","雑収益"]],["5","⑤","期首商品（製品）棚卸高",["期首棚卸高","期首商品棚卸高"]],["6","⑥","仕入金額（製品製造原価）",["仕入","仕入高","仕入金額","製品製造原価"]],["8","⑧","期末商品（製品）棚卸高",["期末棚卸高","期末商品棚卸高"]],["11","⑪","給料賃金",["給料賃金","給料","給与","賃金","アルバイト代"]],["12","⑫","外注工賃",["外注工賃","外注費","外注"]],["13","⑬","減価償却費",["減価償却費"]],["14","⑭","貸倒金",["貸倒金","貸倒損失"]],["15","⑮","地代家賃",["地代家賃","家賃","地代","賃借料"]],["16","⑯","利子割引料",["利子割引料","支払利息","利息"]],["i","イ","租税公課",["租税公課","税金","印紙税"]],["ro","ロ","荷造運賃",["荷造運賃","送料","運賃","発送費"]],["ha","ハ","水道光熱費",["水道光熱費","光熱費","電気代","水道代","ガス代"]],["ni","ニ","旅費交通費",["旅費交通費","交通費","旅費"]],["ho","ホ","通信費",["通信費","電話代","インターネット代"]],["he","ヘ","広告宣伝費",["広告宣伝費","広告費","宣伝費"]],["to","ト","接待交際費",["接待交際費","交際費","接待費"]],["chi","チ","損害保険料",["損害保険料","保険料"]],["ri","リ","修繕費",["修繕費","修理代"]],["nu","ヌ","消耗品費",["消耗品費","消耗品","事務用品費"]],["ru","ル","福利厚生費",["福利厚生費"]],["re","レ","雑費",["雑費"]]],"freeSlots":["ヲ","ワ","カ","ヨ","タ"]}},{"id":"N-001","title":"基礎控除（令和8年分）","status":"verified","sources":["NTA-1199","NENCHO-R8-CHANGES"],"params":{"brackets":[[4890000,1040000],[6550000,670000],[23500000,620000],[24000000,480000],[24500000,320000],[25000000,160000],[null,0]],"salaryOnly":[[6655556,1040000],[8500000,670000],[25450000,620000]]},"text":"合計所得金額489万円以下は104万円、655万円以下は67万円、2,350万円以下は62万円。令和8年12月1日施行、令和8年分から（令和10年分以後は変わります）。"},{"id":"N-002","title":"給与所得控除の最低額（令和8年分）","status":"verified","sources":["NTA-1410","NENCHO-R8-CHANGES"],"params":{"minimum":740000},"text":"給与の収入が少ない人の給与所得控除は最低74万円（令和7年分は65万円）。"},{"id":"N-003","title":"扶養親族などの所得の条件（令和8年分）","status":"verified","sources":["NTA-1180","NENCHO-R8-CHANGES","NENCHO-R8-KOJO"],"params":{"dependent":620000,"dependentSalary":1360000,"tokuteiMin":620000,"tokuteiMax":1230000,"spouseSpecialMax":1330000,"student":890000},"text":"扶養親族・同一生計配偶者は合計所得金額62万円以下（給与だけなら収入136万円以下）。特定親族（19歳以上23歳未満）は62万円超123万円以下。"},{"id":"N-004","title":"特定親族特別控除","status":"verified","sources":["NTA-1177","NENCHO-R8-KOJO"],"params":{"max":630000},"text":"生計を一にする19歳以上23歳未満の親族で、合計所得金額が62万円超123万円以下の人がいるとき。控除額は最高63万円で、その人の所得で決まります。"},{"id":"N-005","title":"年末調整の対象","status":"verified","sources":["NTA-2665"],"text":"扶養控除等（異動）申告書を年末調整の日までに勤務先へ出している人が対象。給与が2,000万円を超える人などは対象外。"},{"id":"N-006","title":"給与所得者で確定申告が必要な人","status":"verified","sources":["NTA-1900","NTA-NENCHO-KAKUTEI"],"text":"給与が2,000万円超、給与以外の所得が20万円超、2か所以上から給与 など。"},{"id":"N-007","title":"開業の届出と青色申告の申請","status":"verified","sources":["NTA-2090","NTA-2070"],"text":"個人事業の開廃業等届出書は、開業した年分の確定申告期限まで。青色申告承認申請書は、青色にしたい年の3月15日まで（1月16日以後に開業したときは開業から2か月以内）。"},{"id":"N-008","title":"青色申告特別控除と白色の記帳","status":"verified","sources":["NTA-2072","NTA-2080"],"text":"青色: 複式簿記などの条件で55万円（e-Taxか電子帳簿でさらに65万円）、それ以外は10万円。白色も記帳と保存が必要（帳簿7年、書類5年）。"},{"id":"N-009","title":"給与所得控除額と給与所得の金額（令和8年分）","status":"公式","sources":["NTA-1410","NENCHO-R8-CHANGES"],"params":{"table":[[2200000,"fixed",740000],[3600000,"rate",0.3,80000],[6600000,"rate",0.2,440000],[8500000,"rate",0.1,1100000],[null,"fixed",1950000]],"special":[[741000,"zero"],[2191000,"minus",740000],[2193000,"flat",1451000],[2196000,"flat",1453000],[2200000,"flat",1456000]],"round4000Below":6600000},"text":"給与の収入（源泉徴収票の支払金額。2枚以上あるときは合計）から給与所得控除額を引いた額が給与所得。令和8年分は最低74万円。69万1千円以上220万円未満は特別の表。660万円未満は所得税法別表第五（このノートは4千円単位で計算する目安）。","unsure":"660万円未満は別表第五の表と1,000円未満の違いが出ることがあります。源泉徴収票の「給与所得控除後の金額」が書いてあればそれが正しい額です。"},{"id":"P-006","title":"所得金額調整控除（給与と年金の両方がある人）","status":"verified","sources":["KC-CHOSEI","NTA-1411"],"params":{"cap":100000,"base":100000},"text":"給与所得控除後の給与等の金額（10万円まで）＋公的年金等に係る雑所得の金額（10万円まで）−10万円 を、給与所得から引く。"},{"id":"P-007","title":"公的年金等に係る申告不要制度の3つの条件","status":"verified","sources":["KC-FUYOU-SEIDO","NTA-1600"],"params":{"pensionMax":4000000,"otherIncomeMax":200000},"text":"公的年金等の収入金額が400万円以下、公的年金等の全部が源泉徴収の対象、公的年金等に係る雑所得以外の所得金額が20万円以下。還付を受けるには申告書の提出が要る。申告不要でも住民税の申告が要る場合がある。"},{"id":"P-008","title":"家内労働者等の必要経費の最低保障（令和8年分は69万円）","status":"verified","sources":["NENCHO-R8-CHANGES","KISO-R8-QA","KC-SILVER","KC-KANAI","KC-KANAI-NYURYOKU"],"params":{"minimum":690000,"withSalaryNone":true},"text":"家内労働者等（シルバー人材センターの会員などを含む）の事業所得・雑所得は、必要経費が最低額に満たないとき最低額（令和8年分は69万円。令和7年分は65万円）まで必要経費にできる。給与の収入金額が最低額以上あるときは使えない。最低額未満のときは、最低額から給与所得控除額を引いた額と実際の必要経費の高い方。最低額は事業所得・雑所得の収入金額が限度。雑所得で受けるときは、支払者の欄の末尾に「（措法27）」と入力する。","note":"令和8年度税制改正で、必要経費に算入する金額の最低保障額が65万円から69万円に引き上げられた（令和8年分から）。国税庁「令和8年分 年末調整のしかた Ⅰ 昨年と比べて変わった点」と「令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&A」による"},{"id":"K-001","title":"給与所得者が確定申告をしなければならない場合（副業など）","status":"verified","sources":["NTA-1900","KC-KYUYO-HITSUYO"],"params":{"salaryMax":20000000,"otherIncomeMax":200000,"selfMax":1500000},"text":"給与の年間収入金額が2,000万円を超える人。給与を1か所から受け、全部が源泉徴収の対象で、給与所得・退職所得以外の所得の合計が20万円を超える人。給与を2か所以上から受け、全部が源泉徴収の対象で、年末調整されなかった給与の収入金額と給与所得・退職所得以外の所得の合計が20万円を超える人（所得控除の合計を引いた額が150万円以下で、ほかの所得が20万円以下なら不要）。確定申告をすれば税金が戻る人は、出すことができる。"},{"id":"K-002","title":"ふるさと納税: ワンストップ特例と寄附金控除","status":"公式","sources":["NTA-1155","SOUMU-FURU-NAGARE","KC-FURU-NYURYOKU","FURU-1007"],"params":{"maxCities":5,"floor":2000,"limitRate":0.4,"deadlineMonthDay":"01-10"},"text":"確定申告が不要な給与所得者等で、寄附先が5団体以内なら、ワンストップ特例の申請書を寄附先ごとに出せる（提出期限は寄附の翌年1月10日必着）。確定申告をする人は、ワンストップ分も含めて「寄附金控除」に入れる（ワンストップの申請は無効になる）。所得税の寄附金控除は、寄附の合計（総所得金額等の40%まで）から2,000円を引いた額。","unsure":"期限の1月10日は自治体の案内で確かめる。住民税の控除額はこのノートでは計算しない"},{"id":"K-003","title":"住宅ローン控除（1年目）の確定申告と必要書類","status":"公式","sources":["NTA-1211-1","NTA-KURASHI-HOME","KC-JUTAKU","NTA-1210"],"params":{},"text":"控除を受ける最初の年分は確定申告で受ける。主な添付書類: 住宅借入金等特別控除額の計算明細書、住宅取得資金に係る借入金の年末残高等証明書（調書方式の金融機関で適用申請書を出した場合は不要）、家屋の登記事項証明書（計算明細書に不動産番号を書けば省略できる）、工事請負契約書または売買契約書の写し。控除額は年末残高等をもとに決まり、住宅の種類・入居年で違うため、このノートでは計算しない。","unsure":"控除の要件・限度額は住宅の種類と入居年で違う。作成コーナーの入力と国税庁の案内で確かめる"},{"id":"K-004","title":"業務に係る雑所得の書類の保存","status":"verified","sources":["NTA-2080-COPY","KC-SHIRO-KICHO"],"params":{"recordMin":3000000,"years":5},"text":"業務に係る雑所得がある人で、前々年分の業務に係る雑所得の収入金額が300万円を超える人は、現金預金取引等関係書類を5年間保存する。前々年分の収入が1,000万円を超える人が確定申告書を出すときは、収支内訳書などの添付が要る。"},{"id":"K-005","title":"副業分の住民税の徴収方法","status":"公式","sources":["KC-JUMIN-CHOSHU","ETAX-FAQ-JUMIN","CITY-FUTSU-BUNKYO","NTA-TEBIKI-JUMIN"],"params":{},"text":"給与・公的年金等以外の所得にかかる住民税は、作成コーナーの「財産債務調書、住民税等に関する事項」画面で「特別徴収（給与から天引き）」か「自分で納付」を選べる（例外があり、選んだとおりにならないことがある。市区町村に確かめる）。","unsure":"例外の扱いは市区町村ごとに違う"},{"id":"K-006","title":"事業所得と業務に係る雑所得の区分","status":"要確認","sources":["NTA-ZATSU-KUBUN","KC-JIGYO","KC-ZATSU-KEISAN"],"params":{"ref":3000000},"text":"副業の収入が事業所得か業務に係る雑所得かは、営利性・継続性・帳簿書類の保存などの実態で決まる。このノートは区分を判定しない。","unsure":"通達の本文を直接確認できていない（検索の要約）。国税庁の案内で確かめる"}],"dates":[{"id":"refund-start","title":"還付申告（税金が戻るだけの申告）を出せるようになる","date":"2027-01-01","kind":"公式","for":["all"],"source":"NTA-2030"},{"id":"nenkin-etax-reg","title":"ねんきんネットで源泉徴収票の『電子送付』を登録しておく（マイナポータル連携で自動入力したい人）","date":"2027-01-08","kind":"目安","for":["pension"],"source":"NTA-MNP","note":"国税庁の案内は『申告する年の1月上旬まで』。間に合わなければ、ねんきんネットで再交付申請（3〜5営業日）。"},{"id":"pension-slip","title":"公的年金等の源泉徴収票が届く","date":"2027-01-31","kind":"目安","for":["pension"],"docKind":"公的年金等の源泉徴収票","source":"SHOTOKU-226","note":"法律上の交付期限は翌年1月31日。届く日は発行元によって違います。"},{"id":"salary-slip","title":"給与の源泉徴収票が届く","date":"2027-01-31","kind":"目安","for":["salary"],"docKind":"給与所得の源泉徴収票","source":"SHOTOKU-226","note":"法律上の交付期限は翌年1月31日。"},{"id":"socins-notice","title":"介護保険料・後期高齢者医療保険料・国民健康保険料の『納付済額』の通知","date":null,"kind":"要確認","for":["pension"],"docKind":"社会保険料の納付済額のお知らせ","source":"NTA-1130","note":"送られる時期・方法は市区町村によって違います。年金から引かれた分は源泉徴収票に載り、口座振替・納付書で払った分は別に集めます。"},{"id":"iryou-notice","title":"健康保険の『医療費のお知らせ』（医療費通知）","date":null,"kind":"要確認","for":["medical"],"docKind":"医療費のお知らせ","source":"NTA-IRYOU-INPUT","note":"送られる時期は健康保険（保険者）によって違います。"},{"id":"mnp-iryou","title":"マイナポータルで1年分の医療費通知情報が取れるようになる","date":"2027-02-09","kind":"公式","for":["medical"],"source":"NTA-MNP","note":"毎年2月9日以降。自費・市販薬・交通費・整骨院などは載らない場合があります。"},{"id":"filing-period","title":"令和8年分の確定申告の期間（相談と受付）","date":"2027-02-16","dateEnd":"2027-03-15","kind":"公式","for":["all"],"source":"NTA-KAIJO","note":"会場で相談する場合はLINEで事前予約。還付申告だけなら1月1日から出せます。"},{"id":"life-ins","title":"生命保険料控除証明書が届く（年末調整・確定申告用）","date":"2026-10-20","kind":"目安","for":["salary","pension"],"docKind":"生命保険料控除証明書","source":"INS-DATES","note":"保険会社によって違います（10月中旬〜下旬が多い）。来年分の目安。"},{"id":"quake-ins","title":"地震保険料控除証明書が届く","date":"2026-10-15","kind":"目安","for":["salary","pension"],"docKind":"地震保険料控除証明書","source":"INS-DATES","note":"損害保険会社によって違います。"},{"id":"kokunen","title":"国民年金保険料の控除証明書が届く","date":"2026-11-05","kind":"目安","for":["salary"],"docKind":"社会保険料（国民年金保険料）控除証明書","source":"NENKIN-KOJO","note":"1〜9月に納付した人は10月下旬〜11月上旬に順次（日本年金機構）。"},{"id":"housing-2nd","title":"住宅ローン控除（2年目以降）の申告書が税務署から届く","date":"2026-11-20","kind":"目安","for":["housing"],"docKind":"給与所得者の住宅借入金等特別控除申告書","source":"NTA-NENCHO-FORMS","note":"書面は入居2年目の11月下旬頃（証明書方式は10月下旬頃）、e-Taxは毎年11月中旬頃。"},{"id":"receipts-keep","title":"令和8年分の医療費の領収書を保管しておく期間のめやす","date":"2032-03-15","kind":"目安","for":["medical"],"source":"NTA-1120","note":"確定申告期限等から5年。期限後に出した場合などの起点は要確認。迷ったら長めに保管。"},{"id":"nencho-certs","title":"年末調整に使う控除証明書（生命保険・地震保険・国民年金など）が届きそろう","date":"2026-11-10","kind":"目安","for":["salary"],"source":"NENCHO-R8-KOJO","note":"届いたら、勤務先に出す保険料控除申告書に添えます"},{"id":"nencho-submit","title":"年末調整の申告書を勤務先へ出す","date":null,"kind":"要確認","for":["salary"],"source":"NENCHO-R8","note":"締め切りは勤務先が決めます。勤務先の案内で確かめてください"},{"id":"nencho-dec","title":"年末調整（その年最後の給与などで1年分の税金を精算）","date":"2026-12-01","dateEnd":"2026-12-31","kind":"目安","for":["salary"],"source":"NENCHO-R8-CHANGES"},{"id":"kaigyo-deadline","title":"令和8年に開業した人の開業届（個人事業の開廃業等届出書）の期限","date":"2027-03-15","kind":"公式","for":["business"],"source":"NTA-2090","note":"開業した年分の確定申告期限まで"},{"id":"aoiro-deadline","title":"令和9年分から青色申告にしたい人の申請（青色申告承認申請書）の期限","date":"2027-03-15","kind":"公式","for":["business"],"source":"NTA-2090","note":"1月16日以後に開業した人は、開業から2か月以内"},{"id":"onestop-deadline","title":"ふるさと納税のワンストップ特例の申請書が、寄附先の自治体に届く期限","date":"2027-01-10","kind":"目安","for":["all"],"source":"FURU-1007","note":"寄附の翌年1月10日必着（自治体の案内の一例）。期限後でも確定申告をすれば控除を受けられます。"},{"id":"furusato-cert","title":"ふるさと納税の寄附金受領証明書が届く（確定申告に使う）","date":null,"kind":"要確認","for":["all"],"source":"SOUMU-FURU-NAGARE","docKind":"寄附金受領証明書","note":"届く時期・方法は自治体によって違います。"},{"id":"housing-loan-cert","title":"住宅ローンの年末残高等証明書が金融機関から届く（1年目は確定申告に使う）","date":null,"kind":"要確認","for":["housing"],"source":"NTA-1211-1","docKind":"住宅借入金の年末残高等証明書","note":"届く時期は金融機関によって違います。調書方式の金融機関で適用申請書を出した人は要りません。"}],"flow":[{"id":"iryou","label":"医療費控除","route":"kakutei","sources":["NTA-NENCHO-KAKUTEI","NTA-1120"],"text":"年末調整では受けられません。確定申告（還付申告）が必要です。"},{"id":"furusato","label":"ふるさと納税（寄附金控除）","route":"depends","sources":["NTA-1155"],"text":"確定申告をしない会社員で、寄附先が5団体以内ならワンストップ特例で済みます。6団体以上、または医療費控除などで確定申告をする場合は、ワンストップ分も含めて全額を確定申告に書きます（ワンストップの申請は無効になります）。"},{"id":"housing1","label":"住宅ローン控除（1年目）","route":"kakutei","sources":["NTA-1210","NTA-NENCHO-FORMS"],"text":"最初の年は確定申告で受けます。"},{"id":"housing2","label":"住宅ローン控除（2年目以降）","route":"nencho","sources":["NTA-NENCHO-FORMS"],"text":"会社員は、税務署から届く申告書（と年末残高等証明書など）を会社に出して年末調整で受けます。"},{"id":"hoken","label":"生命保険料・地震保険料・社会保険料・小規模企業共済等掛金（iDeCoなど）","route":"nencho","sources":["NTA-1140","NTA-1145","NTA-1130"],"text":"会社員は保険料控除申告書で年末調整に入れられます（出し忘れたら確定申告で受けられます）。"},{"id":"fuyou","label":"配偶者・扶養・障害者などの控除","route":"nencho","sources":["NTA-NENCHO-FORMS"],"text":"会社員は扶養控除等（異動）申告書・基礎控除申告書兼配偶者控除等申告書などで年末調整に入れます。"},{"id":"other20","label":"給与の収入が2,000万円を超える／給与以外の所得が20万円を超える など","route":"kakutei","sources":["NTA-1900"],"text":"確定申告が必要です（No.1900の条件）。"},{"id":"pension","label":"公的年金（年末調整はありません）","route":"pension","sources":["NTA-KOUREI","NTA-FUYOU"],"text":"年金には年末調整がありません。申告不要制度の条件に当てはまれば申告は不要ですが、医療費控除などで税金を戻すには確定申告が必要です。"}],"docKinds":["公的年金等の源泉徴収票","給与所得の源泉徴収票","医療費の領収書","医療費のお知らせ","通院の交通費メモ","社会保険料の納付済額のお知らせ","生命保険料控除証明書","地震保険料控除証明書","社会保険料（国民年金保険料）控除証明書","給与所得者の住宅借入金等特別控除申告書","おむつ使用証明書","障害者控除対象者認定書","寄附金受領証明書","去年の申告書の控え","その他"],"forms":[{"id":"iryou-shukei","name":"医療費集計フォーム（Ver.3.1）","kind":"bundled","format":"xlsx","source":"NTA-SHUKEI","why":"公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。作成コーナーで読み込む様式。"},{"id":"selfmed-meisai","name":"セルフメディケーション税制の明細書","kind":"bundled","format":"print","source":"NTA-SELFMED-FORM","why":"公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。PDFは様式の画像1枚で、変更の制限も無い。画像の上に入力した内容を重ねて印刷する。"},{"id":"shushi","name":"収支内訳書（一般用）","kind":"link","format":"pdf","source":"NTA-SHUSHI-FORM","why":"国税庁のPDFに『変更不可』の設定が付いているため、このノートでは様式そのものに書き込まない。公式ページから取得し、このノートの『転記メモ』を見ながら書くか、作成コーナーで作る。"},{"id":"iryou-meisai","name":"医療費控除の明細書","kind":"link","format":"pdf","source":"NTA-YOSHIKI-R07","why":"作成コーナーでは医療費集計フォームで足りるため同梱しない。書面で出す人は公式ページから取得する。"}],"kcGuide":{"basis":"NTA-R7-NENKIN-GUIDE","basisYear":"令和7年分","note":"令和8年分の作成コーナーは2027年1月以降に公開されます。画面の名前や順番が変わることがあります。","screens":[{"id":"start","title":"作成開始","text":"作成コーナーのトップで「作成開始」を押し、提出方法（e-Tax か、印刷して提出か）を選びます。「作成する申告書等の選択」で「所得税」を選びます。"},{"id":"income-select","title":"「申告する所得の選択等」画面","text":"生年月日を入れ、申告する所得にチェックを入れて「次へ」。"},{"id":"income-input","title":"「収入・所得の入力」画面","text":"選んだ所得を順に押して入力し、「次へ」。"},{"id":"pension","title":"「公的年金等の入力」画面","text":"「＋公的年金等を入力する」を押し、源泉徴収票の金額を入れて「入力内容の確認」→「入力終了」。支払者が厚生労働省の源泉徴収票なら「はい」を選びます。"},{"id":"deduct1","title":"「控除の入力（1/2）」画面","text":"社会保険料控除・生命保険料控除・医療費控除などを入力します。年金から引かれた社会保険料は、年金の入力で入っています。"},{"id":"deduct2","title":"「控除の入力（2/2）」画面","text":"配偶者・扶養・障害者の控除などを入力して「次へ」。"},{"id":"result","title":"「計算結果の確認」画面","text":"計算された金額を確かめて「次へ」。還付なら「還付方法等の入力」、納付なら「納付方法等の入力」に進みます。"},{"id":"resident","title":"「財産債務調書、住民税等に関する事項」画面","text":"当てはまる所を入力して「次へ」。"},{"id":"basic","title":"「基本情報の入力」画面","text":"住所・氏名などを入力して「次へ」。"},{"id":"mynumber","title":"「マイナンバーの入力」画面","text":"マイナンバーはこの画面で直接入力します（このノートには書きません）。"},{"id":"send","title":"送信または印刷","text":"e-Tax なら「送信前の申告内容確認」→送信→「送信結果の確認」。印刷して出すなら「申告書等印刷」。"}]},"changes":[{"id":"kiso","tools":["all"],"t":"基礎控除が上がりました","s":"合計所得金額489万円以下の人は104万円になりました（改正前は所得に応じて95万・88万・68万円）。489万円を超える人も、段階的に上がっています。","src":["NENCHO-R8-CHANGES","NTA-1199"]},{"id":"kyuyo","tools":["nenmatsu","fukugyo","nenkin","shinkoku"],"t":"給与所得控除の最低額が74万円に","s":"給与の収入が220万円以下の人は、給与所得控除が74万円（令和7年分は65万円）。パートや再雇用の給与がある人に関係します。","src":["NENCHO-R8-CHANGES","NTA-1410"]},{"id":"fuyou","tools":["all"],"t":"扶養・配偶者に入れる人の所得の条件が62万円以下に","s":"扶養親族や同一生計配偶者の所得の条件が62万円以下（改正前は58万円以下。給与だけなら収入136万円以下）になりました。","src":["NENCHO-R8-CHANGES","NTA-1180"]},{"id":"kanai","tools":["nenkin","kojin","fukugyo","shinkoku"],"t":"シルバー人材センターの配分金などの必要経費の最低額が69万円に","s":"家内労働者等の特例で、必要経費の最低保障が69万円（改正前は65万円）になりました。","src":["NENCHO-R8-CHANGES"]},{"id":"seiho","tools":["nenmatsu","fukugyo"],"t":"23歳未満の扶養親族がいる人の生命保険料控除","s":"令和8・9年分は、23歳未満の扶養親族がいる人の一般生命保険料控除の上限が6万円になりました。","src":["NENCHO-R8-CHANGES"]}],"texts":{"kcOpen":"令和9年1月","nextYearLabel":"令和9年","kcBasis":"令和7年分","filingKeep":"5年"}});
+SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","filingSeason":"2027年（令和9年）2月16日〜3月15日","verifiedOn":"2026-12-09","note":"令和8年分の確定申告書等作成コーナー・医療費集計フォームの新版は2027年1月以降に国税庁が公開します。公開後に見直します。","sources":{"NTA-1120":{"title":"No.1120 医療費を支払ったとき（医療費控除）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1122":{"title":"No.1122 医療費控除の対象となる医療費","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1127":{"title":"No.1127 医療費控除の対象となる介護保険制度下での居宅サービス等の対価","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1127.htm"},"NTA-1130":{"title":"No.1130 社会保険料控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm","asOf":"令和8年4月1日現在法令等"},"NTA-2030":{"title":"No.2030 還付申告","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1155":{"title":"No.1155 ふるさと納税（寄附金控除）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"},"NTA-1210":{"title":"No.1210 マイホームの取得等と所得税の税額控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1210.htm"},"NTA-1900":{"title":"No.1900 給与所得者で確定申告が必要な人","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm"},"NTA-1140":{"title":"No.1140 生命保険料控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm"},"NTA-1145":{"title":"No.1145 地震保険料控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1145.htm"},"NTA-NENCHO-KAKUTEI":{"title":"年末調整のしかた 第13 給与所得者の確定申告（令和8年版）","url":"https://www.nta.go.jp/publication/pamph/gensen/aramashi2026/pdf/15.pdf"},"NTA-NENCHO-FORMS":{"title":"各種申告書・記載例（扶養控除等申告書など）","url":"https://www.nta.go.jp/users/gensen/nencho/shinkokusyo/"},"NTA-KOUREI":{"title":"高齢者と税（年金と税）","url":"https://www.nta.go.jp/publication/pamph/koho/kurashi/html/03_1.htm"},"NTA-FUYOU":{"title":"公的年金等に係る申告不要制度について（確定申告書等作成コーナー）","url":"https://www.keisan.nta.go.jp/r1yokuaru/cat2/cat21/cat214/cid049.html"},"NTA-R8-PENSION":{"title":"公的年金等を受給されている方へ（令和8年分）","url":"https://www.nta.go.jp/publication/pamph/koho/campaign/r8/Dec/02.htm"},"NTA-IRYOU-INPUT":{"title":"入力方法の選択（医療費控除）（確定申告書等作成コーナー）","url":"https://www.keisan.nta.go.jp/r7yokuaru/ocat2/ocat22/cid102.html"},"NTA-SHUKEI":{"title":"医療費集計フォームのダウンロード（令和8年分 確定申告特集）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-shuukei.htm"},"NTA-IRYOU-TOKUSHU":{"title":"医療費控除を受ける方へ（令和8年分 確定申告特集）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/iryou-koujo.htm"},"NTA-MNP":{"title":"マイナポータルと連携した所得税確定申告手続","url":"https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/mnp_junbi/kakutei.htm"},"NTA-KAIJO":{"title":"令和8年分確定申告期の確定申告会場のお知らせ","url":"https://www.nta.go.jp/information/other/data/r08/kakushin_kaijo/index.htm"},"NTA-PC-GUIDE":{"title":"パソコンご利用ガイド 確定申告書等作成コーナー（令和7年分）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/kakutei/pdf/r07/sakukonatebiki/pc.pdf"},"NTA-PREV-DATA":{"title":"昨年作成コーナーを利用した際に保存したデータを利用する方法","url":"https://www.keisan.nta.go.jp/r6yokuaru/cat1/cat15/cid119.html"},"ETAX-PIN":{"title":"マイナンバーカードのパスワードはコンビニ等で初期化できます（e-Tax）","url":"https://www.e-tax.nta.go.jp/topics/2025/topics_20250226.htm"},"NTA-GENSEN-FAQ":{"title":"源泉所得税関係に関するFAQ（マイナンバー）","url":"https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/FAQ/gensen_qa.htm"},"NENKIN-MNP":{"title":"確定申告・年末調整に必要な通知書をマイナポータルで受け取る（日本年金機構）","url":"https://www.nenkin.go.jp/denshibenri_kojin/denshisofu_kojin/mynaportal.html"},"NENKIN-KOJO":{"title":"控除証明書の送付時期はいつですか（日本年金機構）","url":"https://www.nenkin.go.jp/section/faq/kokunen/seido/kojoshomei/20141031-02.html"},"MYNA-4998":{"title":"医療費通知情報データ（XMLファイル）はどのように取得できますか（マイナポータル）","url":"https://faq.myna.go.jp/faq/show/4998?category_id=200&site_domain=default"},"MYNA-4997":{"title":"画面やPDFの医療費通知情報を医療費控除の添付書類として使えるか（マイナポータル）","url":"https://faq.myna.go.jp/faq/show/4997?category_id=18&site_domain=default"},"MYNA-7116":{"title":"マイナポータル連携で家族の医療費通知情報を取得する方法（マイナポータル）","url":"https://faq.myna.go.jp/faq/show/7116?category_id=8&site_domain=default"},"SHOTOKU-226":{"title":"所得税法 第226条（源泉徴収票）e-Gov法令検索","url":"https://laws.e-gov.go.jp/law/340AC0000000033"},"GUIDE-OYA":{"title":"親の確定申告を子どもが代わりに頼むとき（小松公認会計士・税理士事務所、令和8年10月28日）","url":"https://komatsu-taxoffice.com/blog/article-oya-kakutei-shinkoku-dairi.html"},"INS-DATES":{"title":"保険料控除証明書はいつ届く？（民間の解説・目安）","url":"https://nen-cho.com/guide/koujo-shoumeisho/"},"NTA-1600":{"title":"No.1600 公的年金等の課税関係（国税庁タックスアンサー）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm","asOf":"令和8年4月1日現在法令等"},"NTA-ARAMASHI-NENKIN":{"title":"源泉徴収のあらまし（令和8年版）第4 公的年金等の源泉徴収事務（公的年金等控除額の表）","url":"https://www.nta.go.jp/publication/pamph/gensen/aramashi2026/pdf/06.pdf"},"NTA-1129":{"title":"No.1129 特定一般用医薬品等購入費を支払ったとき（セルフメディケーション税制）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1129.htm","asOf":"令和8年4月1日現在法令等"},"NTA-1131":{"title":"No.1131 セルフメディケーション税制と通常の医療費控除との選択適用","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1131.htm"},"NTA-YOSHIKI-R07":{"title":"確定申告書等の様式・手引き等（令和7年分）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/syotoku/r07.htm"},"NTA-SELFMED-FORM":{"title":"セルフメディケーション税制の明細書（様式）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/016.pdf"},"NTA-SHUSHI-FORM":{"title":"収支内訳書（一般用）【令和5年分以降用】（様式）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/01/shinkokusho/pdf/r07/05.pdf"},"NTA-SHUSHI-KC":{"title":"確定申告書等作成コーナーで収支内訳書が作れます（令和7年分の案内）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/034.pdf"},"NTA-R7-NENKIN-GUIDE":{"title":"所得が「年金のみ」の方の場合の確定申告書作成の入力例（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku01.pdf"},"NTA-COPY":{"title":"国税庁 利用規約・免責事項・著作権（公共データ利用規約 第1.0版に準拠）","url":"https://www.nta.go.jp/chuijiko/copy.htm"},"EGOV-MYNUMBER-CD":{"title":"個人番号、個人番号カード、特定個人情報の提供等に関する命令 第5条（検査用数字を算出する算式）e-Gov法令検索","url":"https://laws.e-gov.go.jp/law/426M60000008085"},"NTA-1199":{"title":"No.1199 基礎控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1410":{"title":"No.1410 給与所得控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1177":{"title":"No.1177 特定親族特別控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1180":{"title":"No.1180 扶養控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1191":{"title":"No.1191 配偶者控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm","via":"web.archive.org の写し（2026-12-06）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1195":{"title":"No.1195 配偶者特別控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1195.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-1411":{"title":"No.1411 所得金額調整控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1411.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2090":{"title":"No.2090 新たに事業を始めたときの届出など","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm","via":"web.archive.org の写し（2026-08-20）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2070":{"title":"No.2070 青色申告制度","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2072":{"title":"No.2072 青色申告特別控除","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm","via":"web.archive.org の写し（2026-12-03）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2080":{"title":"No.2080 白色申告者の記帳・帳簿等保存制度","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm","via":"web.archive.org の写し（2026-10-27）で確認。国税庁サイトが確認時に応答しなかったため"},"NTA-2665":{"title":"No.2665 年末調整の対象となる人","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2665.htm","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8":{"title":"令和8年分 年末調整のしかた（目次・各種申告書の記載例）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-CHANGES":{"title":"令和8年分 年末調整のしかた Ⅰ 昨年と比べて変わった点（基礎控除の引上げ等）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-KOJO":{"title":"令和8年分 各種控除について（給与所得者用）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/302.pdf","via":"web.archive.org の写し（2026-11-10）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-CHUI":{"title":"年末調整を受ける際の注意事項（令和8年分）","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/303.pdf","via":"web.archive.org の写し（2026-12-04）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-R8-KISO-REI":{"title":"令和8年分 給与所得者の基礎控除申告書兼配偶者控除等申告書兼特定親族特別控除申告書兼所得金額調整控除申告書の記載例","url":"https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/305.pdf","via":"web.archive.org の写し（2026-12-05）で確認。国税庁サイトが確認時に応答しなかったため"},"NENCHO-TOP":{"title":"年末調整がよくわかるページ（令和8年分）","url":"https://www.nta.go.jp/users/gensen/nencho/index.htm","via":"web.archive.org の写し（2026-12-08）で確認。国税庁サイトが確認時に応答しなかったため"},"KISO-R8-QA":{"title":"令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&A（令和8年5月）","url":"https://www.nta.go.jp/users/gensen/2026kiso/pdf/0026005-024.pdf","via":"web.archive.org の写し（2026-11-24）で確認。国税庁サイトが確認時に応答しなかったため"},"KC-R7-BIZ":{"title":"決算書・収支内訳書を作成した後に所得税の確定申告書を作成する場合の操作手順（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/syotoku/r7syotoku02.pdf"},"KC-R7-SHUSHI":{"title":"収支内訳書作成（白色申告）編 操作手順（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan02.pdf"},"KC-R7-AO":{"title":"決算書作成（青色申告）編 操作手順（確定申告書等作成コーナー、令和7年分）","url":"https://www.keisan.nta.go.jp/r7/tebiki/kessan/r7kessan01.pdf"},"NTA-1910":{"title":"No.1910 中途退職で年末調整を受けていないとき","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-1420":{"title":"No.1420 退職金を受け取ったとき（退職所得）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-TEBIKI-NOFU":{"title":"納付の方法（令和7年分 確定申告の手引き）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_04.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-TEBIKI-TEISHUTSU":{"title":"申告書の提出方法（令和7年分 確定申告の手引き）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/02/2_03.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-QA-KANPU":{"title":"確定申告期に多いお問合せ事項Q&A【税金の還付】","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/qa/11.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す"},"NTA-SOUDAN":{"title":"税についての相談窓口","url":"https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ。番号の選び方は要確認）"},"NTA-TEBIKI-JUMIN":{"title":"お知らせ（公的年金等の申告不要と住民税の申告。令和7年分 確定申告の手引き）","url":"https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/01/1_12.htm","retrieved":"2026-12-10","via":"検索エンジンが保持していた本文の写しで確認（2026-12-10）。国税庁サイトが2026年12月9日から一時停止中のため。再開後に確かめ直す（要約のみ）"},"KC-FUYOU-SEIDO":{"title":"公的年金等に係る申告不要制度について（確定申告書等作成コーナー よくある質問）","url":"https://www.keisan.nta.go.jp/r6yokuaru_sp/scat2/scat21/scat214/scid094.html","retrieved":"2026-12-10"},"KC-CHOSEI":{"title":"所得金額調整控除とは（確定申告書等作成コーナー よくある質問）","url":"https://www.keisan.nta.go.jp/r6yokuaru_sp/socat1/scid0224.html","retrieved":"2026-12-10"},"KC-KYUYO":{"title":"給料、賃金、賞与などの収入がある場合（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat21/cat21e/cid443.html","retrieved":"2026-12-10"},"KC-TAISHOKU":{"title":"退職金の収入がある場合（作成コーナー よくある質問、令和6年分）","url":"https://www.keisan.nta.go.jp/r6yokuaru/cat2/cat21/cat21e/cid458.html","retrieved":"2026-12-10"},"KC-SILVER":{"title":"業務に該当しますか（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/socat2/socat21/scid218.html","retrieved":"2026-12-10"},"KC-ZATSU-GYOMU":{"title":"雑所得（業務）とは（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/kessansyo/sonota/cid029.html","retrieved":"2026-12-10"},"KC-KAIGO":{"title":"妻の公的年金から特別徴収される介護保険料などの社会保険料（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid039.html","retrieved":"2026-12-10"},"KC-KOUKI":{"title":"後期高齢者医療制度の保険料に係る社会保険料控除（作成コーナー よくある質問、令和7年分）","url":"https://www.keisan.nta.go.jp/r7yokuaru/cat2/cat22/cat222/cid040.html","retrieved":"2026-12-10"},"KC-ETAX-SEND":{"title":"e-Tax送信を行う方法（作成コーナー よくある質問）","url":"https://www.keisan.nta.go.jp/r1yokuaru/ocat1/cid436.html","retrieved":"2026-12-10"},"KC-DAIRI":{"title":"代理送信を行う方法（マイナンバーカード）（作成コーナー よくある質問、令和6年分）","url":"https://www.keisan.nta.go.jp/r6yokuaru_sp/zoyokobetu/scid2090.html","retrieved":"2026-12-10"},"NENKIN-GENSEN-MIKATA":{"title":"令和7年分 公的年金等の源泉徴収票（見方の説明）（日本年金機構）","url":"https://www.nenkin.go.jp/service/jukyu/tuutisyo/gensen/20251223.html","retrieved":"2026-12-10"},"NENKIN-GENSEN-LOST":{"title":"公的年金等の源泉徴収票をなくしたとき（日本年金機構）","url":"https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html","retrieved":"2026-12-10"},"NENKIN-FUYOU":{"title":"令和9年分「公的年金等の受給者の扶養親族等申告書」の紙の提出方法（日本年金機構）","url":"https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/fuyo/2027fuyoukami.html","retrieved":"2026-12-10"},"NENKIN-FUYOU-FAQ":{"title":"扶養親族等申告書が送付されてきたが、必ず提出は必要か（日本年金機構 Q&A）","url":"https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/rourei/fuyoushinkoku/teishutsu/20140421-01.html","retrieved":"2026-12-10"},"KC-KYUYO-HITSUYO":{"title":"【作成コーナー】給与所得者で確定申告が必要な人とは","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1534.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KYUYO-MIKAN":{"title":"【作成コーナー】年末調整未済の方が源泉徴収票に記載された控除を入力する方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1535.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KYUYO-ARU":{"title":"【作成コーナー】給料、賃金、賞与などの収入がある場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid002.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-NET-TORIHIKI":{"title":"【作成コーナー】ネットオークションやフリーマーケットアプリなどを利用した個人取引による収入がある場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1517.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-GENKOU":{"title":"【作成コーナー】原稿料、講演料、印税、放送出演料などの収入がある場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1514.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-ZATSU":{"title":"【作成コーナー】雑所得とは","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1537.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-ZATSU-KEISAN":{"title":"【作成コーナー】雑所得の計算方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1538.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KANAI":{"title":"【作成コーナー】家内労働者等の必要経費の特例","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1544.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-KANAI-NYURYOKU":{"title":"【作成コーナー】家内労働者等の必要経費の特例の適用を受けるための入力方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid2506.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JUTAKU":{"title":"【作成コーナー】住宅をローンで購入した場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1573.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-IRYO-NYURYOKU":{"title":"【作成コーナー】医療費や医薬品の購入費を支払った場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1564.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-FURU-NYURYOKU":{"title":"【作成コーナー】ふるさと納税をした場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1572.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-FURU-TOKUSAN":{"title":"【作成コーナー】ふるさと納税の謝礼として特産品を受け取った場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1509.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JUMIN-ZEI":{"title":"【作成コーナー】市町村民税・都道府県民税を支払った場合（控除の対象にならない）","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1574.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-MACHIGAI":{"title":"【作成コーナー】申告の内容を間違えていた場合の手続","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat20/scid053.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JIGYO":{"title":"【作成コーナー】事業所得とは","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1521.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JIGYO-KEISAN":{"title":"【作成コーナー】事業所得の計算方法","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1522.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-SHIRO-KICHO":{"title":"【作成コーナー】白色申告者の記帳・帳簿等保存制度","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1772.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-SHUSHI-2":{"title":"【作成コーナー】2つ以上の収支内訳書を作成する場合","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1774.html","asOf":"令和7年分","retrieved":"2026-12-10"},"KC-JUMIN-CHOSHU":{"title":"【作成コーナー】住民税の徴収方法の選択（令和７年分申告）","url":"https://www.keisan.nta.go.jp/r7yokuaru_sp/socat1/scid0144.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（ページ自体は直接開いていません）","asOf":"令和7年分"},"ETAX-FAQ-JUMIN":{"title":"e-Tax・作成コーナー よくある質問「作成コーナーで『住民税等に関する事項』を入力したい」","url":"https://www.e-tax.nta.go.jp/toiawase/faq/nyuryoku/21.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認"},"SOUMU-FURU-NAGARE":{"title":"総務省 ふるさと納税の流れ（ワンストップ特例は確定申告が不要な給与所得者等で5団体以内）","url":"https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/procedure.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認"},"FURU-1007":{"title":"ワンストップ特例申請書の提出期限は寄附の翌年1月10日必着（自治体の案内の一例）","url":"https://www.city.kagoshima.lg.jp/faq-kurashi/shiminzei/q169.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（自治体の案内）"},"NTA-1211-1":{"title":"No.1211-1 住宅の新築等をし、令和4年以降に居住の用に供した場合（住宅借入金等特別控除）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（国税庁は503）"},"NTA-KURASHI-HOME":{"title":"国税庁 暮らしの税情報「マイホームを持ったとき」（確定申告の際に必要な書類）","url":"https://www.nta.go.jp/publication/pamph/koho/kurashi/html/05_1.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（国税庁は503）"},"NTA-2080-COPY":{"title":"No.2080 白色申告者の記帳・帳簿等保存制度（業務に係る雑所得は前々年の収入が300万円を超えると書類を5年保存）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（国税庁は503）"},"NTA-ZATSU-KUBUN":{"title":"所得税基本通達の一部改正（事業所得と業務に係る雑所得の区分。令和4年10月）","url":"https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/221007/pdf/02.pdf","retrieved":"2026-12-10","via":"検索結果の要約で確認（本文は読んでいません）"},"CITY-JUMIN-SAITAMA":{"title":"さいたま市「副業の所得が20万円以下の場合でも申告は必要ですか？」（市の案内の一例。住民税は20万円以下でも原則申告）","url":"https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（市の案内の一例。住んでいる市区町村で確かめる）"},"CITY-FUTSU-BUNKYO":{"title":"文京区「副業がある場合の徴収方法について」（第二表の「自分で納付」。例外あり）","url":"https://www.city.bunkyo.lg.jp/b008/p000363.html","retrieved":"2026-12-10","via":"検索結果に載った本文で確認（区の案内の一例）"},"OK-KOSEKI":{"title":"戸籍法 第86条（死亡の届出）・第43条（届出期間の数え方）","url":"https://laws.e-gov.go.jp/law/322AC0000000224","via":"条文の本文は未取得。検索で得た公式ページの抜粋・要約で確認（2026-12-10）"},"OK-GOV-TETSUZUKI":{"title":"政府広報オンライン「相続・遺言」（身近な人が亡くなったときの手続きと期限）","url":"https://www.gov-online.go.jp/finance_consumption/inheritance_wills/","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得。国民健康保険・介護保険・世帯主・葬祭費などは市区町村ごとに細部が違う"},"OK-SOUMU-OKUYAMI":{"title":"総務省 窓口業務改革状況簡易調査（おくやみ窓口の導入状況）","url":"https://www.soumu.go.jp/main_content/000890182.pdf","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-NENKIN-SHIBOU":{"title":"日本年金機構「年金を受けている方が亡くなったとき」","url":"https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140731-01.html","asOf":"更新日 2026年4月1日（本文を確認 2026-12-10）"},"OK-NENKIN-FAQ":{"title":"日本年金機構 よくある質問「年金受給者が亡くなりました。何か手続きは必要ですか。」","url":"https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/kyotsu/shibo/20140421.html","asOf":"更新日 2025年11月4日（本文を確認 2026-12-10）"},"OK-NENKIN-IZOKU":{"title":"日本年金機構「遺族年金ガイド」","url":"https://www.nenkin.go.jp/service/pamphlet/kyufu.files/LK03-3.pdf","asOf":"本文を確認 2026-12-10。寡婦年金・死亡一時金の期限は要約で確認"},"OK-MHLW-IZOKU":{"title":"厚生労働省「遺族厚生年金の見直しについて」","url":"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00020.html","asOf":"本文を確認 2026-12-10"},"OK-KENPO-MAISOU":{"title":"全国健康保険協会（協会けんぽ）「埋葬料・埋葬費」","url":"https://www.kyoukaikenpo.or.jp/benefit/burial_charges/index.html","asOf":"本文を確認 2026-12-10"},"OK-MOJ-TOUKI":{"title":"法務省「相続登記の申請義務化について」","url":"https://www.moj.go.jp/MINJI/minji05_00599.html","asOf":"令和8年4月1日更新（本文を確認 2026-12-10）"},"OK-MOJ-JUSHO":{"title":"法務省「住所等変更登記の義務化について」","url":"https://www.moj.go.jp/MINJI/minji05_00693.html","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-MOJ-ICHIRAN":{"title":"法務局「法定相続情報証明制度」について","url":"https://houmukyoku.moj.go.jp/homu/page7_000013.html","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-MOJ-KOKKO":{"title":"法務省「相続土地国庫帰属制度の負担金」","url":"https://www.moj.go.jp/MINJI/minji05_00471.html","asOf":"本文を確認 2026-12-10（審査手数料の額は要約で確認）"},"OK-MOJ-KOIKI":{"title":"法務省「戸籍法の一部を改正する法律について（令和6年3月1日施行）」（戸籍証明書等の広域交付）","url":"https://www.moj.go.jp/MINJI/minji04_00082.html","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-MOJ-IGON":{"title":"法務省「自筆証書遺言書保管制度」","url":"https://www.moj.go.jp/MINJI/01.html","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-MOJ-KARIBARAI":{"title":"法務省「相続された預貯金債権の払戻しを認める制度について」","url":"https://www.moj.go.jp/content/001278308.pdf","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-COURT-HOUKI":{"title":"裁判所「相続の放棄の申述」","url":"https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-COURT-SHINCHOU":{"title":"裁判所「相続の承認又は放棄の期間の伸長」","url":"https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_25/index.html","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-COURT-KENNIN":{"title":"裁判所「遺言書の検認」","url":"https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_17/index.html","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-SEIHO-SHOUKAI":{"title":"生命保険協会「生命保険契約照会制度のご案内」","url":"https://www.seiho.or.jp/contact/inquiry/index.html","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-NTA-2022":{"title":"国税庁 No.2022 納税者が死亡したときの確定申告（準確定申告）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm","via":"国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"},"OK-NTA-4152":{"title":"国税庁 No.4152 相続税の計算","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm","asOf":"令和8年4月1日現在法令等","via":"国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"},"OK-NTA-4161":{"title":"国税庁 No.4161 贈与財産の加算と税額控除（暦年課税）","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm","via":"国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"},"OK-NTA-4205":{"title":"国税庁 No.4205 相続税の申告と納税／No.4202 相続税の申告のために必要な準備","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm","via":"国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"},"OK-NTA-YOHI":{"title":"国税庁「相続税の申告要否判定コーナー」","url":"https://www.keisan.nta.go.jp/sozoku/yohihantei/top","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-NTA-3306":{"title":"国税庁 No.3306 被相続人の居住用財産（空き家）を売ったときの特例","url":"https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm","via":"国税庁サイトが確認時に503で応答せず、web.archive.org にも写しが無かったため、検索で得た原典の抜粋で確認（2026-12-10）"},"OK-MLIT-AKIYA":{"title":"国土交通省「空き家の発生を抑制するための特例措置（空き家の譲渡所得の3,000万円特別控除）」","url":"https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000030.html","asOf":"本文を確認 2026-12-10"},"OK-MLIT-TOKUYAKU":{"title":"国土交通省「空き家の譲渡所得の特別控除」における特約等の例","url":"https://www.mlit.go.jp/jutakukentiku/house/content/001633561.pdf","via":"検索で得た公式ページの抜粋・要約で確認（2026-12-10）。本文は未取得"},"OK-SUGINAMI-AKIYA":{"title":"杉並区「空き家の譲渡所得の3,000万円特別控除（令和6年1月1日以降の譲渡）」（市区町村の案内の例）","url":"https://www.city.suginami.tokyo.jp/s093/1847.html","asOf":"更新日 2025年4月1日（本文を確認 2026-12-10）"}},"rules":[{"id":"M-001","title":"医療費控除の額","status":"verified","sources":["NTA-1120"],"params":{"floor":100000,"lowIncomeLimit":2000000,"lowIncomeRate":0.05,"max":2000000},"text":"（支払った医療費−保険金などで補填される金額）−10万円。ただし、その年の総所得金額等が200万円未満の人は10万円の代わりに総所得金額等の5%。上限200万円。","unsure":"総所得金額等が分からないときは、引く額を決められないので『要確認』と表示します。5%の1円未満の扱いは国税庁のページに記載がないため、1円未満を切り捨てた参考値として表示します。"},{"id":"M-002","title":"補填される金額は、その給付の目的となった医療費が限度","status":"verified","sources":["NTA-1120"],"text":"引ききれない金額が生じても、他の医療費からは差し引きません。そのため、補填のある領収書は他とまとめずに1行で書き出します。"},{"id":"M-003","title":"セルフメディケーション税制は選択制で、医療費集計フォームは使えない","status":"verified","sources":["NTA-1120","NTA-SHUKEI"],"text":"通常の医療費控除との選択適用。セルフメディケーション税制を使う場合、医療費集計フォームは利用できません。"},{"id":"M-004","title":"通院の交通費は公共交通機関が原則","status":"verified","sources":["NTA-1122"],"text":"電車やバスなどの公共交通機関が利用できない場合を除き、タクシー代は対象外。自家用車のガソリン代・駐車場代は対象外。"},{"id":"M-005","title":"おむつ代は医師の『おむつ使用証明書』が必要","status":"verified","sources":["NTA-1122"],"text":"傷病でおおむね6か月以上寝たきりで医師の治療を受けている場合。要介護認定を受けている一定の人は市町村長等の確認書等で代えられます。"},{"id":"M-006","title":"介護保険の居宅サービスは医療系などの部分が対象","status":"verified","sources":["NTA-1127"],"text":"事業者の領収証に、医療費控除の対象となる金額が記載されます。その金額を入力します。"},{"id":"M-007","title":"領収書の保管","status":"unverified","sources":["NTA-1120","NTA-IRYOU-INPUT"],"text":"医療費通知（xmlデータ）を使った分を除き、領収書は自宅等で5年間保管します。確定申告期限等から5年を経過する日まで提示を求められる場合があります。","unsure":"期限後に提出した場合の起点はこのツールでは判定しません。保管期限は『目安』として長めに表示します。"},{"id":"M-008","title":"マイナポータルの医療費通知情報は、ファイルとして取り出せない","status":"verified","sources":["MYNA-4998","MYNA-4997","NTA-MNP"],"text":"原本のxmlは作成コーナーの手続きの中で自動取得されます。画面やPDFは原本ではなく、その分の領収書の5年保管が必要です。はり・きゅう、整骨院などは載らない場合があります。"},{"id":"F-001","title":"医療費集計フォーム Ver.3.1 の入力ルール","status":"verified","sources":["NTA-SHUKEI"],"params":{"version":"3.1","maxRows":995,"nameMax":10,"payeeMax":20,"amountMax":999999999},"text":"医療を受けた人は全角10文字以内、病院・薬局などの名称は全角20文字以内、金額は半角数字9桁以内、995件まで。領収書1件ずつ、または『医療を受けた人』『病院・薬局などの名称』ごとにまとめて入力できます。"},{"id":"P-001","title":"公的年金等に係る確定申告不要制度","status":"verified","sources":["NTA-FUYOU","NTA-R8-PENSION"],"params":{"pensionMax":4000000,"otherIncomeMax":200000},"text":"公的年金等の収入金額が400万円以下（全部が源泉徴収の対象）で、それ以外の所得金額が20万円以下なら、所得税の確定申告は不要。ただし還付を受けるには申告が必要。住民税の申告が必要な場合があります。"},{"id":"P-002","title":"還付申告は翌年1月1日から5年間","status":"verified","sources":["NTA-2030"],"text":"源泉徴収された税額がない（0円）人は、申告しても所得税の還付はありません。"},{"id":"P-003","title":"公的年金には年末調整がない","status":"verified","sources":["NTA-KOUREI"],"text":"公的年金等は年末調整が行われないため、確定申告で1年間の税金を精算します。"},{"id":"P-004","title":"公的年金等控除額と、年金の雑所得","status":"verified","sources":["NTA-1600","NTA-ARAMASHI-NENKIN"],"text":"年金の雑所得＝公的年金等の収入金額−公的年金等控除額。控除額は12月31日の年齢（65歳以上か）、年金の収入、年金以外の合計所得金額（1,000万円以下／2,000万円以下／超）で決まります。","unsure":"1円未満の端数の扱いは出典に書かれていないため、1円未満を切り捨てた目安として表示します。","params":{"tables":{"65+":[{"upTo":3300000,"fixed":[1100000,1000000,900000]},{"upTo":4100000,"rate":0.25,"add":[275000,175000,75000]},{"upTo":7700000,"rate":0.15,"add":[685000,585000,485000]},{"upTo":10000000,"rate":0.05,"add":[1455000,1355000,1255000]},{"upTo":null,"fixed":[1955000,1855000,1755000]}],"under65":[{"upTo":1300000,"fixed":[600000,500000,400000]},{"upTo":4100000,"rate":0.25,"add":[275000,175000,75000]},{"upTo":7700000,"rate":0.15,"add":[685000,585000,485000]},{"upTo":10000000,"rate":0.05,"add":[1455000,1355000,1255000]},{"upTo":null,"fixed":[1955000,1855000,1755000]}]},"otherIncomeColumns":[10000000,20000000],"example":{"age65":true,"income":3500000,"otherIncome":5000000,"zatsu":2350000}}},{"id":"P-005","title":"総所得金額等（このノートで足し合わせる範囲）","status":"unverified","sources":["NTA-1120","NTA-1600"],"text":"年金の雑所得＋年金以外の雑所得＋事業所得（収入−経費）＋給与所得（源泉徴収票の「給与所得控除後の金額」）を足した額を、医療費控除の『総所得金額等』の目安にします。","unsure":"株式・土地などの分離課税の所得、青色申告特別控除、損失の繰越しなどは入れていません。当てはまる人は作成コーナーの計算で確かめてください。"},{"id":"S-001","title":"セルフメディケーション税制の控除額","status":"verified","sources":["NTA-1129","NTA-1131"],"text":"（特定一般用医薬品等購入費−保険金などで補填される額）−12,000円。最高88,000円。通常の医療費控除とはどちらか一方だけ。一定の取組（健康診断など）をした人が対象。","params":{"floor":12000,"max":88000}},{"id":"B-001","title":"収支内訳書（一般用）の欄","status":"verified","sources":["NTA-SHUSHI-FORM"],"text":"科目ごとの金額を、収支内訳書（一般用）1ページ目の欄（①売上（収入）金額〜㉑所得金額）にあてはめます。","params":{"lines":[["1","①","売上（収入）金額",["売上","売上高","売上金額","収入","事業収入","売上（収入）金額"]],["2","②","家事消費",["家事消費","自家消費"]],["3","③","その他の収入",["その他の収入","雑収入","雑収益"]],["5","⑤","期首商品（製品）棚卸高",["期首棚卸高","期首商品棚卸高"]],["6","⑥","仕入金額（製品製造原価）",["仕入","仕入高","仕入金額","製品製造原価"]],["8","⑧","期末商品（製品）棚卸高",["期末棚卸高","期末商品棚卸高"]],["11","⑪","給料賃金",["給料賃金","給料","給与","賃金","アルバイト代"]],["12","⑫","外注工賃",["外注工賃","外注費","外注"]],["13","⑬","減価償却費",["減価償却費"]],["14","⑭","貸倒金",["貸倒金","貸倒損失"]],["15","⑮","地代家賃",["地代家賃","家賃","地代","賃借料"]],["16","⑯","利子割引料",["利子割引料","支払利息","利息"]],["i","イ","租税公課",["租税公課","税金","印紙税"]],["ro","ロ","荷造運賃",["荷造運賃","送料","運賃","発送費"]],["ha","ハ","水道光熱費",["水道光熱費","光熱費","電気代","水道代","ガス代"]],["ni","ニ","旅費交通費",["旅費交通費","交通費","旅費"]],["ho","ホ","通信費",["通信費","電話代","インターネット代"]],["he","ヘ","広告宣伝費",["広告宣伝費","広告費","宣伝費"]],["to","ト","接待交際費",["接待交際費","交際費","接待費"]],["chi","チ","損害保険料",["損害保険料","保険料"]],["ri","リ","修繕費",["修繕費","修理代"]],["nu","ヌ","消耗品費",["消耗品費","消耗品","事務用品費"]],["ru","ル","福利厚生費",["福利厚生費"]],["re","レ","雑費",["雑費"]]],"freeSlots":["ヲ","ワ","カ","ヨ","タ"]}},{"id":"N-001","title":"基礎控除（令和8年分）","status":"verified","sources":["NTA-1199","NENCHO-R8-CHANGES"],"params":{"brackets":[[4890000,1040000],[6550000,670000],[23500000,620000],[24000000,480000],[24500000,320000],[25000000,160000],[null,0]],"salaryOnly":[[6655556,1040000],[8500000,670000],[25450000,620000]]},"text":"合計所得金額489万円以下は104万円、655万円以下は67万円、2,350万円以下は62万円。令和8年12月1日施行、令和8年分から（令和10年分以後は変わります）。"},{"id":"N-002","title":"給与所得控除の最低額（令和8年分）","status":"verified","sources":["NTA-1410","NENCHO-R8-CHANGES"],"params":{"minimum":740000},"text":"給与の収入が少ない人の給与所得控除は最低74万円（令和7年分は65万円）。"},{"id":"N-003","title":"扶養親族などの所得の条件（令和8年分）","status":"verified","sources":["NTA-1180","NENCHO-R8-CHANGES","NENCHO-R8-KOJO"],"params":{"dependent":620000,"dependentSalary":1360000,"tokuteiMin":620000,"tokuteiMax":1230000,"spouseSpecialMax":1330000,"student":890000},"text":"扶養親族・同一生計配偶者は合計所得金額62万円以下（給与だけなら収入136万円以下）。特定親族（19歳以上23歳未満）は62万円超123万円以下。"},{"id":"N-004","title":"特定親族特別控除","status":"verified","sources":["NTA-1177","NENCHO-R8-KOJO"],"params":{"max":630000},"text":"生計を一にする19歳以上23歳未満の親族で、合計所得金額が62万円超123万円以下の人がいるとき。控除額は最高63万円で、その人の所得で決まります。"},{"id":"N-005","title":"年末調整の対象","status":"verified","sources":["NTA-2665"],"text":"扶養控除等（異動）申告書を年末調整の日までに勤務先へ出している人が対象。給与が2,000万円を超える人などは対象外。"},{"id":"N-006","title":"給与所得者で確定申告が必要な人","status":"verified","sources":["NTA-1900","NTA-NENCHO-KAKUTEI"],"text":"給与が2,000万円超、給与以外の所得が20万円超、2か所以上から給与 など。"},{"id":"N-007","title":"開業の届出と青色申告の申請","status":"verified","sources":["NTA-2090","NTA-2070"],"text":"個人事業の開廃業等届出書は、開業した年分の確定申告期限まで。青色申告承認申請書は、青色にしたい年の3月15日まで（1月16日以後に開業したときは開業から2か月以内）。"},{"id":"N-008","title":"青色申告特別控除と白色の記帳","status":"verified","sources":["NTA-2072","NTA-2080"],"text":"青色: 複式簿記などの条件で55万円（e-Taxか電子帳簿でさらに65万円）、それ以外は10万円。白色も記帳と保存が必要（帳簿7年、書類5年）。"},{"id":"N-009","title":"給与所得控除額と給与所得の金額（令和8年分）","status":"公式","sources":["NTA-1410","NENCHO-R8-CHANGES"],"params":{"table":[[2200000,"fixed",740000],[3600000,"rate",0.3,80000],[6600000,"rate",0.2,440000],[8500000,"rate",0.1,1100000],[null,"fixed",1950000]],"special":[[741000,"zero"],[2191000,"minus",740000],[2193000,"flat",1451000],[2196000,"flat",1453000],[2200000,"flat",1456000]],"round4000Below":6600000},"text":"給与の収入（源泉徴収票の支払金額。2枚以上あるときは合計）から給与所得控除額を引いた額が給与所得。令和8年分は最低74万円。69万1千円以上220万円未満は特別の表。660万円未満は所得税法別表第五（このノートは4千円単位で計算する目安）。","unsure":"660万円未満は別表第五の表と1,000円未満の違いが出ることがあります。源泉徴収票の「給与所得控除後の金額」が書いてあればそれが正しい額です。"},{"id":"P-006","title":"所得金額調整控除（給与と年金の両方がある人）","status":"verified","sources":["KC-CHOSEI","NTA-1411"],"params":{"cap":100000,"base":100000},"text":"給与所得控除後の給与等の金額（10万円まで）＋公的年金等に係る雑所得の金額（10万円まで）−10万円 を、給与所得から引く。"},{"id":"P-007","title":"公的年金等に係る申告不要制度の3つの条件","status":"verified","sources":["KC-FUYOU-SEIDO","NTA-1600"],"params":{"pensionMax":4000000,"otherIncomeMax":200000},"text":"公的年金等の収入金額が400万円以下、公的年金等の全部が源泉徴収の対象、公的年金等に係る雑所得以外の所得金額が20万円以下。還付を受けるには申告書の提出が要る。申告不要でも住民税の申告が要る場合がある。"},{"id":"P-008","title":"家内労働者等の必要経費の最低保障（令和8年分は69万円）","status":"verified","sources":["NENCHO-R8-CHANGES","KISO-R8-QA","KC-SILVER","KC-KANAI","KC-KANAI-NYURYOKU"],"params":{"minimum":690000,"withSalaryNone":true},"text":"家内労働者等（シルバー人材センターの会員などを含む）の事業所得・雑所得は、必要経費が最低額に満たないとき最低額（令和8年分は69万円。令和7年分は65万円）まで必要経費にできる。給与の収入金額が最低額以上あるときは使えない。最低額未満のときは、最低額から給与所得控除額を引いた額と実際の必要経費の高い方。最低額は事業所得・雑所得の収入金額が限度。雑所得で受けるときは、支払者の欄の末尾に「（措法27）」と入力する。","note":"令和8年度税制改正で、必要経費に算入する金額の最低保障額が65万円から69万円に引き上げられた（令和8年分から）。国税庁「令和8年分 年末調整のしかた Ⅰ 昨年と比べて変わった点」と「令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&A」による"},{"id":"K-001","title":"給与所得者が確定申告をしなければならない場合（副業など）","status":"verified","sources":["NTA-1900","KC-KYUYO-HITSUYO"],"params":{"salaryMax":20000000,"otherIncomeMax":200000,"selfMax":1500000},"text":"給与の年間収入金額が2,000万円を超える人。給与を1か所から受け、全部が源泉徴収の対象で、給与所得・退職所得以外の所得の合計が20万円を超える人。給与を2か所以上から受け、全部が源泉徴収の対象で、年末調整されなかった給与の収入金額と給与所得・退職所得以外の所得の合計が20万円を超える人（所得控除の合計を引いた額が150万円以下で、ほかの所得が20万円以下なら不要）。確定申告をすれば税金が戻る人は、出すことができる。"},{"id":"K-002","title":"ふるさと納税: ワンストップ特例と寄附金控除","status":"公式","sources":["NTA-1155","SOUMU-FURU-NAGARE","KC-FURU-NYURYOKU","FURU-1007"],"params":{"maxCities":5,"floor":2000,"limitRate":0.4,"deadlineMonthDay":"01-10"},"text":"確定申告が不要な給与所得者等で、寄附先が5団体以内なら、ワンストップ特例の申請書を寄附先ごとに出せる（提出期限は寄附の翌年1月10日必着）。確定申告をする人は、ワンストップ分も含めて「寄附金控除」に入れる（ワンストップの申請は無効になる）。所得税の寄附金控除は、寄附の合計（総所得金額等の40%まで）から2,000円を引いた額。","unsure":"期限の1月10日は自治体の案内で確かめる。住民税の控除額はこのノートでは計算しない"},{"id":"K-003","title":"住宅ローン控除（1年目）の確定申告と必要書類","status":"公式","sources":["NTA-1211-1","NTA-KURASHI-HOME","KC-JUTAKU","NTA-1210"],"params":{},"text":"控除を受ける最初の年分は確定申告で受ける。主な添付書類: 住宅借入金等特別控除額の計算明細書、住宅取得資金に係る借入金の年末残高等証明書（調書方式の金融機関で適用申請書を出した場合は不要）、家屋の登記事項証明書（計算明細書に不動産番号を書けば省略できる）、工事請負契約書または売買契約書の写し。控除額は年末残高等をもとに決まり、住宅の種類・入居年で違うため、このノートでは計算しない。","unsure":"控除の要件・限度額は住宅の種類と入居年で違う。作成コーナーの入力と国税庁の案内で確かめる"},{"id":"K-004","title":"業務に係る雑所得の書類の保存","status":"verified","sources":["NTA-2080-COPY","KC-SHIRO-KICHO"],"params":{"recordMin":3000000,"years":5},"text":"業務に係る雑所得がある人で、前々年分の業務に係る雑所得の収入金額が300万円を超える人は、現金預金取引等関係書類を5年間保存する。前々年分の収入が1,000万円を超える人が確定申告書を出すときは、収支内訳書などの添付が要る。"},{"id":"K-005","title":"副業分の住民税の徴収方法","status":"公式","sources":["KC-JUMIN-CHOSHU","ETAX-FAQ-JUMIN","CITY-FUTSU-BUNKYO","NTA-TEBIKI-JUMIN"],"params":{},"text":"給与・公的年金等以外の所得にかかる住民税は、作成コーナーの「財産債務調書、住民税等に関する事項」画面で「特別徴収（給与から天引き）」か「自分で納付」を選べる（例外があり、選んだとおりにならないことがある。市区町村に確かめる）。","unsure":"例外の扱いは市区町村ごとに違う"},{"id":"K-006","title":"事業所得と業務に係る雑所得の区分","status":"要確認","sources":["NTA-ZATSU-KUBUN","KC-JIGYO","KC-ZATSU-KEISAN"],"params":{"ref":3000000},"text":"副業の収入が事業所得か業務に係る雑所得かは、営利性・継続性・帳簿書類の保存などの実態で決まる。このノートは区分を判定しない。","unsure":"通達の本文を直接確認できていない（検索の要約）。国税庁の案内で確かめる"}],"dates":[{"id":"refund-start","title":"還付申告（税金が戻るだけの申告）を出せるようになる","date":"2027-01-01","kind":"公式","for":["all"],"source":"NTA-2030"},{"id":"nenkin-etax-reg","title":"ねんきんネットで源泉徴収票の『電子送付』を登録しておく（マイナポータル連携で自動入力したい人）","date":"2027-01-08","kind":"目安","for":["pension"],"source":"NTA-MNP","note":"国税庁の案内は『申告する年の1月上旬まで』。間に合わなければ、ねんきんネットで再交付申請（3〜5営業日）。"},{"id":"pension-slip","title":"公的年金等の源泉徴収票が届く","date":"2027-01-31","kind":"目安","for":["pension"],"docKind":"公的年金等の源泉徴収票","source":"SHOTOKU-226","note":"法律上の交付期限は翌年1月31日。届く日は発行元によって違います。"},{"id":"salary-slip","title":"給与の源泉徴収票が届く","date":"2027-01-31","kind":"目安","for":["salary"],"docKind":"給与所得の源泉徴収票","source":"SHOTOKU-226","note":"法律上の交付期限は翌年1月31日。"},{"id":"socins-notice","title":"介護保険料・後期高齢者医療保険料・国民健康保険料の『納付済額』の通知","date":null,"kind":"要確認","for":["pension"],"docKind":"社会保険料の納付済額のお知らせ","source":"NTA-1130","note":"送られる時期・方法は市区町村によって違います。年金から引かれた分は源泉徴収票に載り、口座振替・納付書で払った分は別に集めます。"},{"id":"iryou-notice","title":"健康保険の『医療費のお知らせ』（医療費通知）","date":null,"kind":"要確認","for":["medical"],"docKind":"医療費のお知らせ","source":"NTA-IRYOU-INPUT","note":"送られる時期は健康保険（保険者）によって違います。"},{"id":"mnp-iryou","title":"マイナポータルで1年分の医療費通知情報が取れるようになる","date":"2027-02-09","kind":"公式","for":["medical"],"source":"NTA-MNP","note":"毎年2月9日以降。自費・市販薬・交通費・整骨院などは載らない場合があります。"},{"id":"filing-period","title":"令和8年分の確定申告の期間（相談と受付）","date":"2027-02-16","dateEnd":"2027-03-15","kind":"公式","for":["all"],"source":"NTA-KAIJO","note":"会場で相談する場合はLINEで事前予約。還付申告だけなら1月1日から出せます。"},{"id":"life-ins","title":"生命保険料控除証明書が届く（年末調整・確定申告用）","date":"2026-10-20","kind":"目安","for":["salary","pension"],"docKind":"生命保険料控除証明書","source":"INS-DATES","note":"保険会社によって違います（10月中旬〜下旬が多い）。来年分の目安。"},{"id":"quake-ins","title":"地震保険料控除証明書が届く","date":"2026-10-15","kind":"目安","for":["salary","pension"],"docKind":"地震保険料控除証明書","source":"INS-DATES","note":"損害保険会社によって違います。"},{"id":"kokunen","title":"国民年金保険料の控除証明書が届く","date":"2026-11-05","kind":"目安","for":["salary"],"docKind":"社会保険料（国民年金保険料）控除証明書","source":"NENKIN-KOJO","note":"1〜9月に納付した人は10月下旬〜11月上旬に順次（日本年金機構）。"},{"id":"housing-2nd","title":"住宅ローン控除（2年目以降）の申告書が税務署から届く","date":"2026-11-20","kind":"目安","for":["housing"],"docKind":"給与所得者の住宅借入金等特別控除申告書","source":"NTA-NENCHO-FORMS","note":"書面は入居2年目の11月下旬頃（証明書方式は10月下旬頃）、e-Taxは毎年11月中旬頃。"},{"id":"receipts-keep","title":"令和8年分の医療費の領収書を保管しておく期間のめやす","date":"2032-03-15","kind":"目安","for":["medical"],"source":"NTA-1120","note":"確定申告期限等から5年。期限後に出した場合などの起点は要確認。迷ったら長めに保管。"},{"id":"nencho-certs","title":"年末調整に使う控除証明書（生命保険・地震保険・国民年金など）が届きそろう","date":"2026-11-10","kind":"目安","for":["salary"],"source":"NENCHO-R8-KOJO","note":"届いたら、勤務先に出す保険料控除申告書に添えます"},{"id":"nencho-submit","title":"年末調整の申告書を勤務先へ出す","date":null,"kind":"要確認","for":["salary"],"source":"NENCHO-R8","note":"締め切りは勤務先が決めます。勤務先の案内で確かめてください"},{"id":"nencho-dec","title":"年末調整（その年最後の給与などで1年分の税金を精算）","date":"2026-12-01","dateEnd":"2026-12-31","kind":"目安","for":["salary"],"source":"NENCHO-R8-CHANGES"},{"id":"kaigyo-deadline","title":"令和8年に開業した人の開業届（個人事業の開廃業等届出書）の期限","date":"2027-03-15","kind":"公式","for":["business"],"source":"NTA-2090","note":"開業した年分の確定申告期限まで"},{"id":"aoiro-deadline","title":"令和9年分から青色申告にしたい人の申請（青色申告承認申請書）の期限","date":"2027-03-15","kind":"公式","for":["business"],"source":"NTA-2090","note":"1月16日以後に開業した人は、開業から2か月以内"},{"id":"onestop-deadline","title":"ふるさと納税のワンストップ特例の申請書が、寄附先の自治体に届く期限","date":"2027-01-10","kind":"目安","for":["all"],"source":"FURU-1007","note":"寄附の翌年1月10日必着（自治体の案内の一例）。期限後でも確定申告をすれば控除を受けられます。"},{"id":"furusato-cert","title":"ふるさと納税の寄附金受領証明書が届く（確定申告に使う）","date":null,"kind":"要確認","for":["all"],"source":"SOUMU-FURU-NAGARE","docKind":"寄附金受領証明書","note":"届く時期・方法は自治体によって違います。"},{"id":"housing-loan-cert","title":"住宅ローンの年末残高等証明書が金融機関から届く（1年目は確定申告に使う）","date":null,"kind":"要確認","for":["housing"],"source":"NTA-1211-1","docKind":"住宅借入金の年末残高等証明書","note":"届く時期は金融機関によって違います。調書方式の金融機関で適用申請書を出した人は要りません。"}],"flow":[{"id":"iryou","label":"医療費控除","route":"kakutei","sources":["NTA-NENCHO-KAKUTEI","NTA-1120"],"text":"年末調整では受けられません。確定申告（還付申告）が必要です。"},{"id":"furusato","label":"ふるさと納税（寄附金控除）","route":"depends","sources":["NTA-1155"],"text":"確定申告をしない会社員で、寄附先が5団体以内ならワンストップ特例で済みます。6団体以上、または医療費控除などで確定申告をする場合は、ワンストップ分も含めて全額を確定申告に書きます（ワンストップの申請は無効になります）。"},{"id":"housing1","label":"住宅ローン控除（1年目）","route":"kakutei","sources":["NTA-1210","NTA-NENCHO-FORMS"],"text":"最初の年は確定申告で受けます。"},{"id":"housing2","label":"住宅ローン控除（2年目以降）","route":"nencho","sources":["NTA-NENCHO-FORMS"],"text":"会社員は、税務署から届く申告書（と年末残高等証明書など）を会社に出して年末調整で受けます。"},{"id":"hoken","label":"生命保険料・地震保険料・社会保険料・小規模企業共済等掛金（iDeCoなど）","route":"nencho","sources":["NTA-1140","NTA-1145","NTA-1130"],"text":"会社員は保険料控除申告書で年末調整に入れられます（出し忘れたら確定申告で受けられます）。"},{"id":"fuyou","label":"配偶者・扶養・障害者などの控除","route":"nencho","sources":["NTA-NENCHO-FORMS"],"text":"会社員は扶養控除等（異動）申告書・基礎控除申告書兼配偶者控除等申告書などで年末調整に入れます。"},{"id":"other20","label":"給与の収入が2,000万円を超える／給与以外の所得が20万円を超える など","route":"kakutei","sources":["NTA-1900"],"text":"確定申告が必要です（No.1900の条件）。"},{"id":"pension","label":"公的年金（年末調整はありません）","route":"pension","sources":["NTA-KOUREI","NTA-FUYOU"],"text":"年金には年末調整がありません。申告不要制度の条件に当てはまれば申告は不要ですが、医療費控除などで税金を戻すには確定申告が必要です。"}],"docKinds":["公的年金等の源泉徴収票","給与所得の源泉徴収票","医療費の領収書","医療費のお知らせ","通院の交通費メモ","社会保険料の納付済額のお知らせ","生命保険料控除証明書","地震保険料控除証明書","社会保険料（国民年金保険料）控除証明書","給与所得者の住宅借入金等特別控除申告書","おむつ使用証明書","障害者控除対象者認定書","寄附金受領証明書","去年の申告書の控え","その他"],"forms":[{"id":"iryou-shukei","name":"医療費集計フォーム（Ver.3.1）","kind":"bundled","format":"xlsx","source":"NTA-SHUKEI","why":"公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。作成コーナーで読み込む様式。"},{"id":"selfmed-meisai","name":"セルフメディケーション税制の明細書","kind":"bundled","format":"print","source":"NTA-SELFMED-FORM","why":"公共データ利用規約（第1.0版）で加工・再配布ができる（NTA-COPY）。PDFは様式の画像1枚で、変更の制限も無い。画像の上に入力した内容を重ねて印刷する。"},{"id":"shushi","name":"収支内訳書（一般用）","kind":"link","format":"pdf","source":"NTA-SHUSHI-FORM","why":"国税庁のPDFに『変更不可』の設定が付いているため、このノートでは様式そのものに書き込まない。公式ページから取得し、このノートの『転記メモ』を見ながら書くか、作成コーナーで作る。"},{"id":"iryou-meisai","name":"医療費控除の明細書","kind":"link","format":"pdf","source":"NTA-YOSHIKI-R07","why":"作成コーナーでは医療費集計フォームで足りるため同梱しない。書面で出す人は公式ページから取得する。"}],"kcGuide":{"basis":"NTA-R7-NENKIN-GUIDE","basisYear":"令和7年分","note":"令和8年分の作成コーナーは2027年1月以降に公開されます。画面の名前や順番が変わることがあります。","screens":[{"id":"start","title":"作成開始","text":"作成コーナーのトップで「作成開始」を押し、提出方法（e-Tax か、印刷して提出か）を選びます。「作成する申告書等の選択」で「所得税」を選びます。"},{"id":"income-select","title":"「申告する所得の選択等」画面","text":"生年月日を入れ、申告する所得にチェックを入れて「次へ」。"},{"id":"income-input","title":"「収入・所得の入力」画面","text":"選んだ所得を順に押して入力し、「次へ」。"},{"id":"pension","title":"「公的年金等の入力」画面","text":"「＋公的年金等を入力する」を押し、源泉徴収票の金額を入れて「入力内容の確認」→「入力終了」。支払者が厚生労働省の源泉徴収票なら「はい」を選びます。"},{"id":"deduct1","title":"「控除の入力（1/2）」画面","text":"社会保険料控除・生命保険料控除・医療費控除などを入力します。年金から引かれた社会保険料は、年金の入力で入っています。"},{"id":"deduct2","title":"「控除の入力（2/2）」画面","text":"配偶者・扶養・障害者の控除などを入力して「次へ」。"},{"id":"result","title":"「計算結果の確認」画面","text":"計算された金額を確かめて「次へ」。還付なら「還付方法等の入力」、納付なら「納付方法等の入力」に進みます。"},{"id":"resident","title":"「財産債務調書、住民税等に関する事項」画面","text":"当てはまる所を入力して「次へ」。"},{"id":"basic","title":"「基本情報の入力」画面","text":"住所・氏名などを入力して「次へ」。"},{"id":"mynumber","title":"「マイナンバーの入力」画面","text":"マイナンバーはこの画面で直接入力します（このノートには書きません）。"},{"id":"send","title":"送信または印刷","text":"e-Tax なら「送信前の申告内容確認」→送信→「送信結果の確認」。印刷して出すなら「申告書等印刷」。"}]},"changes":[{"id":"kiso","tools":["all"],"t":"基礎控除が上がりました","s":"合計所得金額489万円以下の人は104万円になりました（改正前は所得に応じて95万・88万・68万円）。489万円を超える人も、段階的に上がっています。","src":["NENCHO-R8-CHANGES","NTA-1199"]},{"id":"kyuyo","tools":["nenmatsu","fukugyo","nenkin","shinkoku"],"t":"給与所得控除の最低額が74万円に","s":"給与の収入が220万円以下の人は、給与所得控除が74万円（令和7年分は65万円）。パートや再雇用の給与がある人に関係します。","src":["NENCHO-R8-CHANGES","NTA-1410"]},{"id":"fuyou","tools":["all"],"t":"扶養・配偶者に入れる人の所得の条件が62万円以下に","s":"扶養親族や同一生計配偶者の所得の条件が62万円以下（改正前は58万円以下。給与だけなら収入136万円以下）になりました。","src":["NENCHO-R8-CHANGES","NTA-1180"]},{"id":"kanai","tools":["nenkin","kojin","fukugyo","shinkoku"],"t":"シルバー人材センターの配分金などの必要経費の最低額が69万円に","s":"家内労働者等の特例で、必要経費の最低保障が69万円（改正前は65万円）になりました。","src":["NENCHO-R8-CHANGES"]},{"id":"seiho","tools":["nenmatsu","fukugyo"],"t":"23歳未満の扶養親族がいる人の生命保険料控除","s":"令和8・9年分は、23歳未満の扶養親族がいる人の一般生命保険料控除の上限が6万円になりました。","src":["NENCHO-R8-CHANGES"]},{"id":"ok-jusho","tools":["okuyami"],"t":"住所・氏名の変更登記が義務になりました（2026年4月1日から）","s":"家や土地の登記名義人は、住所や氏名が変わってから2年以内に変更の登記をすることになりました。相続で名義人になった人も対象です。","src":["OK-MOJ-JUSHO"]},{"id":"ok-izoku","tools":["okuyami"],"t":"遺族厚生年金の見直しが決まりました（2028年4月から）","s":"2025年の年金制度改正で、子のない配偶者の遺族厚生年金の受け取り方（男女の差をなくす・60歳未満は原則5年の有期給付など）が2028年4月から変わります。","src":["OK-MHLW-IZOKU"]},{"id":"ok-zouyo","tools":["okuyami"],"t":"2027年1月から、相続税に足す生前贈与の期間が延び始めます","s":"2027年1月1日以後に亡くなった方から、相続税の計算に足す生前贈与が「亡くなる前3年」より長くなります（段階的に7年へ）。相続税がかかる家だけに関係します。","src":["OK-NTA-4152","OK-NTA-4161"]},{"id":"ok-touki","tools":["okuyami"],"t":"2024年3月以前の相続の登記の期限（2027年3月31日）が近づきました","s":"親や祖父母の名義のままの家・土地がある家は、確かめてください。","src":["OK-MOJ-TOUKI"]},{"id":"ok-akiya","tools":["okuyami"],"t":"空き家の3,000万円特例は、2027年12月31日までの売却が対象です","s":"延ばすかどうかは2026年12月時点で決まっていません。2024年からは、相続人が3人以上だと控除が2,000万円になり、売ったあとに買主が取り壊す場合も対象になっています。","src":["OK-MLIT-AKIYA"]}],"texts":{"kcOpen":"令和9年1月","nextYearLabel":"令和9年","kcBasis":"令和7年分","filingKeep":"5年"},"okuyami":{"asOf":"2026-12-11","asOfLabel":"2026年（令和8年）12月11日時点","toukiStart":"2024-04-01","toukiOld":"2027-03-31","akiyaEnd":"2027-12-31","note":"手続きの期限・窓口・書類は、上の日付の時点で国などが公表している内容です。翌年版でこのファイル（rules/<年>.json の okuyami）を見直します。","deadlines":[{"id":"zouyo","date":"2027-01-01","t":"生前贈与の加算の期間が延び始める","s":"2027年1月1日以後に亡くなった方から、相続税の計算に足す生前贈与の期間が、亡くなる前3年から段階的に延びます（2031年1月1日以後は7年）。相続税がかかる家だけに関係します。","tool":"souzoku","src":["OK-NTA-4152","OK-NTA-4161"]},{"id":"touki","date":"2027-03-31","t":"2024年3月までに相続した家・土地の相続登記の期限","s":"相続登記の義務化（2024年4月1日）より前に相続した不動産も対象です。親や祖父母の名義のままの家・土地は、2027年3月31日までに相続登記が要ります（それより後に知った場合は、知った日から3年）。","src":["OK-MOJ-TOUKI"]},{"id":"akiya","date":"2027-12-31","t":"空き家の3,000万円特例：いまの特例の売却の期限","s":"いまの特例は2027年12月31日までに売った物が対象です。延ばすかどうかは、2026年12月時点では要望の段階で決まっていません。","tool":"souzoku","src":["OK-MLIT-AKIYA"]},{"id":"jusho","date":"2028-03-31","t":"2026年3月までに住所や名前が変わった登記名義人の、住所等変更登記の期限","s":"2026年4月1日から住所・氏名の変更登記が義務になりました（変わってから2年以内）。それより前の変更は2028年3月31日までです。","src":["OK-MOJ-JUSHO"]},{"id":"izoku","date":"2028-04-01","t":"遺族厚生年金の見直しが始まる","s":"子のない60歳未満の配偶者の受け取り方（原則5年の有期給付など）が変わります。いま受けている方は原則として変わりません。","src":["OK-MHLW-IZOKU"]}]}});
 /* ---- app/app.js ---- */
 /* 画面（ブラウザ用）の土台: 状態・保存・戻る/進む・前の状態・鍵・描画の共通部分。
  * データはこのパソコンのブラウザ（localStorage）と、保存したファイルにだけ残る。外部とは通信しない。 */
@@ -3149,8 +3674,8 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
     const w = $('#who');
     if (!V || !V.people.length) { w.innerHTML = ''; $('#tabs').innerHTML = ''; $('#tabs').style.display = 'none'; updateTop(); return; }
     const rs = SN.rules.get(Y);
-    w.innerHTML = '<label class="row" style="margin:0"><span>だれの分</span><select id="sel-filer" aria-label="申告する人">' + peopleOptions(P) + '</select></label><label class="row" style="margin:0"><span>何年分</span><select id="sel-year" aria-label="年">' + yearsList().map((y) => '<option value="' + y + '"' + (y === Y ? ' selected' : '') + '>' + U.wareki(y) + '分（' + y + '）</option>').join('') + '</select></label>';
-    $('#ruleinfo').textContent = ' · 規則: ' + (rs ? rs.label + '（確認日 ' + rs.verifiedOn + '）' : U.wareki(Y) + '分は未収録');
+    if (SN.app.whoHTML) w.innerHTML = SN.app.whoHTML(); else w.innerHTML = '<label class="row" style="margin:0"><span>だれの分</span><select id="sel-filer" aria-label="申告する人">' + peopleOptions(P) + '</select></label><label class="row" style="margin:0"><span>何年分</span><select id="sel-year" aria-label="年">' + yearsList().map((y) => '<option value="' + y + '"' + (y === Y ? ' selected' : '') + '>' + U.wareki(y) + '分（' + y + '）</option>').join('') + '</select></label>';
+    $('#ruleinfo').textContent = SN.app.ruleInfo ? SN.app.ruleInfo() : ' · 規則: ' + (rs ? rs.label + '（確認日 ' + rs.verifiedOn + '）' : U.wareki(Y) + '分は未収録');
     const tabs = SN.steps.visibleTabs(V, F(false)); const lab = Object.fromEntries(SN.steps.TABS);
     const nav = $('#tabs'); nav.style.display = ''; nav.innerHTML = tabs.map((t) => '<button data-tab="' + t + '"' + (t === TAB ? ' aria-current="page"' : '') + '>' + E(lab[t]) + '</button>').join('');
     updateTop();
@@ -3472,11 +3997,12 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
   const S = () => A.state(); const $ = A.$, $$ = A.$$;
   const num = (v) => { if (v === '' || v == null) return null; const n = U.parseYen(v); if (n == null) throw new Error('数字で入れてください: ' + v); return n; };
   function msg(sel, html) { const e = $(sel); if (e) e.innerHTML = html; }
-  const FIELDS = { medical: ['payee', 'note'], transport: ['facility', 'carrier', 'note'], selfmed: ['payee', 'drug', 'note'], documents: ['issuer', 'location', 'note'], pension: ['issuer', 'note'], socialIns: ['note'], bizIncome: ['account'], bizExpense: ['account'] };
+  const FIELDS = { medical: ['payee', 'note'], transport: ['facility', 'carrier', 'note'], selfmed: ['payee', 'drug', 'note'], documents: ['issuer', 'location', 'note'], pension: ['issuer', 'note'], socialIns: ['note'], bizIncome: ['account'], bizExpense: ['account'], okItem: ['owner', 'memo'], okExtra: ['title', 'owner', 'memo'] };
   function findItem(list, id) { const f = A.F(false); if (!f) return null; const arr = M.getList(f, list); return arr ? arr.find((x) => x.id === id) : null; }
   // ---- 行の操作（右クリック・長押し・「操作」ボタン、どれからでも同じ）
   async function rowAction(kind, list, id) {
     const { V, Y, P } = S(); const it = findItem(list, id); if (!it) return;
+    if (SN.app.rowActs && SN.app.rowActs[list] && kind !== 'maskrow') return SN.app.rowActs[list](kind, id, it);
     const desc = M.describe(list, it);
     if (kind === 'delete') { A.mutate(desc + 'の削除', () => M.softDelete(V, Y, P, list, id)); A.render(); A.toast(desc + 'を消しました（上の「戻る」か、設定のゴミ箱で戻せます）', 4500); return; }
     if (kind === 'dup') { A.mutate(desc + 'の複製', () => M.duplicate(V, Y, P, list, id)); A.render(); A.toast(desc + 'を複製しました'); return; }
@@ -3521,11 +4047,15 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
     if (ctx.sel) { items.push('<div class="hd">選んだ文字「' + E(ctx.sel.text.slice(0, 16)) + (ctx.sel.text.length > 16 ? '…' : '') + '」を伏せる</div>'); [['all', 'この番号を全部伏せる'], ['keep2', '下2桁を残して伏せる'], ['keep4', '下4桁を残して伏せる'], ['none', '伏せない']].forEach(([k, l]) => items.push('<button role="menuitem" data-m-mask="' + k + '">' + l + '</button>')); }
     if (ctx.row) {
       const [list] = ctx.row.split(':'); if (items.length) items.push('<div class="sep"></div>');
+      const more = SN.app.rowMenu && SN.app.rowMenu[list];
+      if (more) { items.push.apply(items, more(ctx.row.split(':')[1])); if (FIELDS[list] && FIELDS[list].length) items.push('<button role="menuitem" data-m-row="maskrow">この行の文字を伏せる…</button>'); }
+      else {
       if (list === 'medical') items.push('<button role="menuitem" data-m-row="cat">分類（区分）を直す</button>');
       if (['medical', 'transport', 'selfmed', 'documents'].includes(list)) items.push('<button role="menuitem" data-m-row="who">だれの分かを変える</button>');
       items.push('<button role="menuitem" data-m-row="dup">複製する</button>');
       if (FIELDS[list] && FIELDS[list].length) items.push('<button role="menuitem" data-m-row="maskrow">この行の文字を伏せる…</button>');
       items.push('<button role="menuitem" data-m-row="delete">削除する（ゴミ箱へ・戻せます）</button>');
+      }
     }
     if (!items.length) return false;
     items.push('<div class="sep"></div><button role="menuitem" data-m-close>閉じる</button>');
@@ -3802,7 +4332,7 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
     const ids = [all.yomikata].concat(all.mine, all.others).map((c) => c.id);
     if (!tb.ch || !ids.includes(tb.ch)) tb.ch = (all.mine[0] || all.others[0]).id;
     const btn = (c) => '<button type="button" class="tocb" data-act="tbch" data-ch="' + E(c.id) + '"' + (c.id === tb.ch ? ' aria-current="true"' : '') + '>' + E(c.t) + '</button>';
-    let h = '<h2>手引き</h2><div class="noprint"><p>申告などの進め方を、やさしい言葉でまとめました。どれも国の資料（出典）にもとづきます。</p>' + modeBar() +
+    let h = '<h2>手引き</h2><div class="noprint"><p>' + E(SN.tool.tebikiIntro || '申告などの進め方を、やさしい言葉でまとめました。どれも国の資料（出典）にもとづきます。') + '</p>' + modeBar() +
       '<label class="tb-q"><span class="l">さがす（言葉を入れると、その言葉がある所が出ます）</span><input id="tb-q" type="search" autocomplete="off" placeholder="例: 扶養、10万円、収支内訳書" value="' + E(tb.q) + '"></label><div id="tb-results" aria-live="polite">' + resultsHTML() + '</div></div>';
     h += '<div class="tb-layout"><nav class="tb-toc noprint" aria-label="手引きの章"><p class="l">あなたに関係する手引き</p>' + all.mine.map(btn).join('') + (all.others.length ? '<p class="l">ほかの手引き</p>' + all.others.map(btn).join('') : '') + '<p class="l">画面の説明</p>' + btn(all.yomikata) + '</nav>';
     h += '<div id="tb-body"><p class="noprint row"><button class="btn" data-act="tbprint" data-lockok>この章を印刷（' + (m === 'long' ? '詳しい版' : '簡潔版') + '）</button></p>' + TB.chapterHTML(V, Y, P, tb.ch, m, { query: tb.ch === 'yougo' ? tb.q : '' }) + '</div></div>';
@@ -4303,6 +4833,13 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
       ASK.map(([id]) => '<div class="card okmsg" id="pick-' + id + '" hidden><h3>' + E(T[id].name) + 'を使います</h3><p class="big">' + E(T[id].intro) + '</p><ol class="steps"><li>配布の zip（<b>' + E(zip(id)) + '</b>）を「すべて展開」します。</li><li>中の <b>' + E(file(id)) + '</b> をダブルクリックして開きます。</li><li>最初の画面で呼び名を入れて「はじめる」を押します。</li></ol><p class="muted">' + E(MORE[id]) + '</p></div>').join('') +
       '<div class="roles" role="group" aria-labelledby="q-which">' + ASK.map(([id, q, h]) => '<button class="btn" data-choose="' + id + '"><b>' + E(q) + '</b><small>' + E(h) + '</small></button>').join('') + '</div>' + '</div>';
   }
+  // 確定申告ではない手続き（家族が亡くなったとき）は、選ぶボタンとは別の枠にして、申告の選び方に混ぜない
+  function okuyamiBox() {
+    const o = T.okuyami;
+    return '<div class="card" id="okuyami-link"><h3>家族が亡くなったとき</h3><p>確定申告とは別のノートです。亡くなったあとの役所・年金・銀行などの手続きを、期限の近い順に1つずつ進めます。</p>' +
+      '<div class="card okmsg" id="pick-okuyami" hidden><h3>' + E(o.name) + 'を使います</h3><p class="big">' + E(o.intro) + '</p><ol class="steps"><li>配布の zip（<b>' + E(zip('okuyami')) + '</b>）を「すべて展開」します。</li><li>中の <b>' + E(file('okuyami')) + '</b> をダブルクリックして開きます。</li><li>最初の画面で呼び名を入れて「はじめる」を押します。</li></ol><p class="muted">配布は、公開ページ <b>github.com/proofgauge/okuyami-note</b> の「Releases」にあります。</p></div>' +
+      '<p class="row"><button class="btn sec" data-okuyami="1" aria-controls="pick-okuyami" aria-expanded="false">おくやみノートを使うには</button></p></div>';
+  }
   function mine() {
     const { V } = A.state(); if (!V || !V.people.length) return '';
     const c = M.contents(V); const rows = [];
@@ -4317,17 +4854,258 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
     return h + '<div class="row"><button class="btn" data-act="savejson">ファイルに保存（ほかのノートで開く用）</button></div></div>';
   }
   function chooser() {
-    return '<h2>どのノートを使えばいいか</h2><p class="big">' + E(SN.tool.intro) + '<b>入れた内容は、このパソコンの中だけに残ります。</b></p>' + cards() +
+    return '<h2>どのノートを使えばいいか</h2><p class="big">' + E(SN.tool.intro) + '<b>入れた内容は、このパソコンの中だけに残ります。</b></p>' + cards() + okuyamiBox() +
       '<div class="card"><h3>前の「申告ノート」（v0.3 まで）で作ったファイルを持っている人</h3><p>「保存したファイルを開く」で開くと、入っている記録に合うノートを案内します。ファイルは書き換えません。</p><p class="row"><button class="btn sec" data-act="open">保存したファイルを開く</button></p></div>' + mine();
   }
   Object.assign(A.parts, { welcome: chooser, home: chooser });
   // 選んだ結果は、選ぶボタンの上（すぐ下の位置）に出す。画面はいちばん上に戻し、上の帯が何も隠さないようにする。
   function revealBelowTop() { window.scrollTo({ top: 0, behavior: 'auto' }); }
   document.addEventListener('click', (ev) => {
+    const k = ev.target.closest('button[data-okuyami]'); if (k) { ev.preventDefault(); const el = $('#pick-okuyami'); if (el) { el.hidden = !el.hidden; k.setAttribute('aria-expanded', String(!el.hidden)); } return; }
+  });
+  document.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-choose]'); if (!b) return; ev.preventDefault();
     for (const [id] of ASK) { const el = $('#pick-' + id); if (el) el.hidden = id !== b.dataset.choose; }
     const t = $('#pick-' + b.dataset.choose); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); revealBelowTop(); }
   });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ---- app/app10.js ---- */
+/* おくやみノートの画面: はじめに（亡くなった方と日付）・質問（1画面に1問）・今日やること・やること一覧・窓口と持ち物・書類のそろえ方・近い締め切り・設定の差し替え
+ * 変更はすべて A.mutate を通す（戻る・進む・自動保存）。入れた文字は M.checkStr で番号を伏せる。 */
+(function (G) {
+  'use strict';
+  const SN = G.SN; if (SN.tool.id !== 'okuyami') return;
+  const U = SN.util, M = SN.model, A = SN.app, OK = SN.okuyami; const E = U.esc;
+  const $ = (s, r) => (r || document).querySelector(s); const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const today = () => U.todayISO();
+  const RS = () => { const r = SN.rules.get(SN.rules.years().slice(-1)[0]); return (r && r.okuyami) || {}; };
+  const S = () => A.state();
+  const F = () => { const { V, Y, P } = S(); return V && P ? M.filing(V, Y, P, false) : null; };
+  const O = () => { const f = F(); return (f && f.okuyami) || {}; };
+  const detail = () => { const { V } = S(); return (V && V.settings.guideDetail) === 'long' ? 'long' : 'short'; };
+  let qOpen = false, qi = 0; const open = new Set(); let showNa = false;
+  const md = (d) => d ? OK.md(d, true) : '';
+  const wd = (d) => d ? '（' + '日月火水木金土'[new Date(d + 'T00:00:00').getDay()] + '）' : '';
+  function leftBadge(x) {
+    if (x.done) return '<span class="badge b-ok">済み</span>';
+    if (x.left == null) return x.b === 'soon' ? '<span class="badge b-warn">すぐ</span>' : '';
+    if (x.left < 0) return x.ap === 'maybe' ? '<span class="badge b-mut">当てはまるなら、期限（' + E(md(x.date)) + '）を過ぎています</span>' : '<span class="badge b-ng">期限を ' + (-x.left) + ' 日過ぎています</span>';
+    if (x.left === 0) return '<span class="badge b-ng">今日まで</span>';
+    return '<span class="badge ' + (x.left <= 7 ? 'b-warn' : 'b-mut') + '">あと ' + x.left + ' 日</span>';
+  }
+  const offs = (p) => p.o.map((k) => (OK.OFFICES[k] || [k])[0]).join('・');
+  const srcs = (keys) => { const l = (keys || []).map((k) => SN.rules.source(SN.rules.years().slice(-1)[0], k)).filter(Boolean); return l.length ? '<div class="src"><span class="badge b-mut">国の資料</span> ' + l.map((s) => '<a href="' + E(s.url) + '" target="_blank" rel="noopener noreferrer">' + E(s.title) + '</a>' + (s.via ? ' <small class="via">（' + E(s.via) + '）</small>' : '')).join(' ／ ') + '</div>' : ''; };
+
+  // ---- 上の帯: 亡くなった方の名前と、制度の時点
+  A.whoHTML = function () {
+    const { V, P } = S(); const o = O();
+    const sel = V.people.length > 1 ? '<label class="row" style="margin:0"><span>だれの手続き</span><select id="ok-who" aria-label="亡くなった方">' + A.peopleOptions(P) + '</select></label>' : '<span class="okwho">' + E(A.short(P)) + 'さんの手続き</span>';
+    return sel + (o.death ? '<span class="muted okday"> 亡くなった日 ' + E(md(o.death)) + '</span>' : '');
+  };
+  A.ruleInfo = () => ' · ' + (RS().asOfLabel || '') + 'の制度';
+
+  // ---- はじめに
+  A.parts.welcome = function () {
+    return '<h2>おくやみノート</h2><div class="card hi"><p class="big">' + E(SN.tool.intro) + '</p><p>入れた内容は、このパソコン（スマホ）の中と、保存したファイルにだけ残ります。外には送りません。</p></div>' +
+      '<div class="card" id="ok-start"><h3>はじめに、3つだけ入れてください</h3>' +
+      '<label><span class="l">亡くなった方の呼び名（例: 父、母、夫）</span><input id="ok-name" maxlength="20" autocomplete="off" placeholder="父"></label>' +
+      '<label><span class="l">亡くなった日</span><input id="ok-death" type="date" max="' + today() + '"></label>' +
+      '<label><span class="l">亡くなったことを知った日（同じ日なら空けたまま）</span><input id="ok-known" type="date" max="' + today() + '"></label>' +
+      '<p id="ok-err" class="warn" role="alert"></p><p class="row"><button class="btn big" data-oa="start">はじめる</button></p></div>' +
+      '<p class="row"><button class="btn sec" data-act="open">保存したファイルを開く</button><button class="btn sec" data-act="demo">練習用の家族（架空）で見てみる</button></p>' +
+      '<p class="muted"><a href="#" data-oa="menseki">このノートについて（免責）</a></p>';
+  };
+  function start() {
+    const name = ($('#ok-name').value || '').trim() || '亡くなった方'; const death = $('#ok-death').value; const known = $('#ok-known').value || '';
+    const err = $('#ok-err');
+    if (!death) { err.textContent = '亡くなった日を入れてください（カレンダーから選べます）'; $('#ok-death').focus(); return; }
+    if (death > today()) { err.textContent = '亡くなった日が今日より後になっています'; return; }
+    if (known && known < death) { err.textContent = '知った日が、亡くなった日より前になっています'; return; }
+    const y = +death.slice(0, 4); const { V } = S();
+    const make = (v) => { const p = M.addPerson(v, { label: name, relation: 'other' }); const f = M.filing(v, y, p.id, true); OK.ensure(f); Object.assign(f.okuyami, { death, known: known || null, started: true, answers: {}, qi: 0 }); v.settings.year = y; v.settings.filer = p.id; return p; };
+    if (V && V.people.length) { let p; A.mutate('亡くなった方を足す', () => { p = make(V); }); A.set({ Y: y, P: p.id }); }
+    else { const v = M.newVault(); M.useMask(v.settings.mask); const p = make(v); A.set({ V: v, Y: y, P: p.id }); A.saveNow(); }
+    qOpen = true; qi = 0; A.setTab('home');
+  }
+  // ---- 質問（1画面に1問）
+  const Q = OK.QUESTIONS;
+  const answered = (a) => Q.filter((q) => a[q.k] != null).length;
+  function qHTML() {
+    const a = O().answers || {}; const q = Q[qi];
+    let h = '<h2>質問 ' + (qi + 1) + ' / ' + Q.length + '</h2><div class="card hi okq"><h3>' + E(q.t) + '</h3>' + (q.help ? '<p class="muted">' + E(q.help) + '</p>' : '');
+    if (q.multi) {
+      const ex = a.ex || {};
+      h += '<div class="okopts">' + q.opts.map(([v, t]) => '<label class="okopt"><input type="checkbox" name="okex" value="' + v + '"' + (ex[v] ? ' checked' : '') + '> ' + E(t) + '</label>').join('') + '</div><p class="row"><button class="btn big" data-oa="ansmulti">これで決める</button><button class="btn sec" data-oa="ans" data-v="unknown">わからない</button></p>';
+    } else {
+      h += '<div class="okopts">' + q.opts.map(([v, t]) => '<button class="btn okbig' + (a[q.k] === v ? ' on' : '') + '" data-oa="ans" data-v="' + v + '" aria-pressed="' + (a[q.k] === v) + '">' + E(t) + '</button>').join('') +
+        '<button class="btn sec okbig' + (a[q.k] === 'unknown' ? ' on' : '') + '" data-oa="ans" data-v="unknown">わからない</button></div>';
+    }
+    h += '</div><p class="row"><button class="btn sec" data-oa="qprev"' + (qi === 0 ? ' disabled' : '') + '>← 前の質問</button><button class="btn sec" data-oa="qskip">あとで答える →</button><button class="btn sec" data-oa="qclose">質問を閉じる</button></p>' +
+      '<p class="muted">わからない物は「わからない」で大丈夫です。その手続きは「当てはまるかも」として一覧に残ります。</p>';
+    return h;
+  }
+  function answer(v) {
+    const q = Q[qi];
+    A.mutate('質問「' + q.t.slice(0, 14) + '…」の答え', () => { const f = OK.ensure(F()); const a = f.okuyami.answers = f.okuyami.answers || {}; if (q.multi) { if (v === 'unknown') a.ex = { unknown: true }; else { const ex = {}; $$('input[name=okex]:checked').forEach((el) => { ex[el.value] = true; }); a.ex = ex; } } else a[q.k] = v; f.okuyami.qi = qi + 1; });
+    nextQ();
+  }
+  function nextQ() { qi++; if (qi >= Q.length) { qOpen = false; A.toast('質問は終わりです。今日やることを出しました'); } A.render(); G.scrollTo(0, 0); }
+
+  // ---- 今日やること
+  function card(x, small) {
+    const p = x.p; const lst = p.custom ? 'okExtra' : 'okItem';
+    return '<div class="card okitem st-' + x.status + (x.ap === 'maybe' ? ' maybe' : '') + '"' + A.rowAttrs(lst, x.id, p.t) + '><div class="okhead"><button class="okchk" data-oa="done" data-id="' + E(x.id) + '" aria-pressed="' + !!x.done + '" aria-label="' + E(p.t) + 'を済みにする">' + (x.done ? '✓' : '') + '</button><div class="okt"><b>' + E(p.t) + '</b> ' + leftBadge(x) +
+      '<div class="muted">' + E(x.text || '') + (x.date ? wd(x.date) : '') + (p.custom ? '' : ' ／ ' + E(offs(p))) + (x.owner ? ' ／ 担当: ' + E(x.owner) : '') + (x.ap === 'maybe' ? ' ／ <span class="yo">当てはまるかも（質問が未回答）</span>' : '') + '</div></div>' +
+      (small ? '' : A.opsBtn(lst, x.id)) + '</div>' + (small ? '<p class="row"><button class="btn small sec" data-oa="more" data-id="' + E(x.id) + '">くわしく</button></p>' : itemBody(x)) + '</div>';
+  }
+  function itemBody(x) {
+    const p = x.p; const isOpen = open.has(x.id); const long = detail() === 'long';
+    let h = '<p class="row"><button class="btn small sec" data-oa="toggle" data-id="' + E(x.id) + '" aria-expanded="' + isOpen + '">' + (isOpen ? 'とじる' : 'くわしく（持ち物・手順）') + '</button></p>';
+    if (!isOpen) return h;
+    h += '<div class="okbody">';
+    if (p.why) h += '<p>' + E(p.why) + '</p>';
+    if (p.who) h += '<p><b>誰が:</b> ' + E(p.who) + '</p>';
+    if (p.off) h += '<p><b>使う書類:</b> ' + E(p.off) + '</p>';
+    if (p.docs && p.docs.length) h += '<p><b>持ち物:</b></p><ul>' + p.docs.map((k) => '<li>' + E((OK.DOCS[k] || {}).t || k) + '</li>').join('') + '</ul>';
+    if (p.l && p.l.length) h += '<p><b>手順:</b></p><ol>' + (long ? p.l : p.l.slice(0, 2)).map((s) => '<li>' + E(s) + '</li>').join('') + '</ol>' + (!long && p.l.length > 2 ? '<p class="muted">残りの手順は「詳しい版」で出ます（設定または手引きで切り替え）。</p>' : '');
+    if (long && p.miss && p.miss.length) h += '<div class="tb-miss"><b>よくある間違い</b><ul>' + p.miss.map((s) => '<li>' + E(s) + '</li>').join('') + '</ul></div>';
+    if (x.status === 'late' && p.late) h += '<p class="okmsg">期限を過ぎたとき: ' + E(p.late) + '</p>';
+    else if (x.status === 'late') h += '<p class="okmsg">期限を過ぎていても、多くの手続きはまだできます。窓口に聞いてください。</p>';
+    if (p.link === 'nenkin') h += '<p class="okmsg">年金の方の申告は「年金ノート」で準備できます。このノートで保存したファイルを、年金ノートでそのまま開けます。</p>';
+    if (p.link === 'souzoku') h += '<p class="okmsg">相続税がかかるかの目安は相続ノートで（準備中）。</p>';
+    h += '<label><span class="l">担当（する人）</span><input data-okf="owner" data-id="' + E(x.id) + '" value="' + E(x.owner) + '" maxlength="20" placeholder="例: 長女"></label>' +
+      '<label><span class="l">メモ（電話した日・番号・聞いたこと）</span><textarea data-okf="memo" data-id="' + E(x.id) + '" rows="2" maxlength="400">' + E(x.memo) + '</textarea></label>';
+    h += '<p class="row">' + (p.custom ? '<button class="btn small sec ng" data-oa="delx" data-id="' + E(x.id) + '">この用事を消す（ゴミ箱へ）</button>' : '<button class="btn small sec" data-oa="na" data-id="' + E(x.id) + '">' + (x.userNa ? '関係あるに戻す' : 'うちには関係ない') + '</button>') + '</p>';
+    h += srcs(p.src) + '</div>';
+    return h;
+  }
+  A.parts.home = function () {
+    if (qOpen) return qHTML();
+    const f = F(); const o = O(); const t = today();
+    if (!o.death) return '<h2>今日やること</h2><div class="card"><p>亡くなった日が入っていません。「設定」で入れてください。</p><button class="btn" data-tab-go="settings">設定へ</button></div>';
+    const days = OK.diffDays(o.death, t) + 1; const pr = OK.progress(f, t); const top = OK.today3(f, t, 3); const a = o.answers || {}; const n = answered(a);
+    let h = '<h2>今日やること</h2><p class="okmeta">' + E(A.short(S().P)) + 'さんが亡くなって <b>' + days + ' 日目</b> ／ 済んだ手続き <b>' + pr.done + ' / ' + pr.total + '</b></p>';
+    if (n < Q.length) h += '<div class="card hi"><h3>質問に答えると、関係する手続きだけになります（' + n + ' / ' + Q.length + '問）</h3><p>年金・健康保険・家や土地のことなど、はい・いいえで答えます。わからない物は「わからない」で大丈夫です。</p><button class="btn big" data-oa="qopen">質問に答える</button></div>';
+    const early = OK.visible(OK.list(f, t)).filter((x) => !x.done && (x.b === 'soon' || x.b === 'd7'));
+    if (days >= 8 && early.length) h += '<div class="card" id="ok-early"><h3>最初の数日の物は、もう済んでいますか？</h3><p>亡くなってから日がたっています。死亡診断書・葬儀・死亡届など「すぐ」「7日以内」の物（' + early.length + '件）が済んでいれば、まとめて済みにできます（あとで「戻る」で取り消せます）。</p><button class="btn sec" data-oa="earlydone">すぐ・7日以内の物は済んだ</button></div>';
+    if (!top.length) h += '<div class="card okdone"><h3>出ている手続きは全部済みました</h3><p>おつかれさまでした。「やること一覧」で、関係ないにした物も見直せます。</p></div>';
+    else h += '<p class="muted">期限の近い順に3つです。済んだら □ を押します。</p>' + top.map((x) => card(x, true)).join('');
+    h += '<p class="row"><button class="btn" data-tab-go="okyaru">やること一覧（全部）</button><button class="btn sec" data-tab-go="okmado">窓口と持ち物</button></p>';
+    const dl = OK.deadlines(t).filter((d) => d.left >= 0).slice(0, 2);
+    if (dl.length) h += '<div class="card"><h3>近い締め切り（制度）</h3><ul>' + dl.map((d) => '<li><b>' + E(md(d.date)) + '</b> ' + E(d.t) + '</li>').join('') + '</ul><button class="btn small sec" data-tab-go="ok2027">くわしく</button></div>';
+    h += '<div class="card"><h3>ほかのノート</h3><ul><li>亡くなった方の所得税の申告（準確定申告）の準備は「年金ノート」でできます。保存したファイルをそのまま開けます。</li><li>相続税がかかるかの目安は相続ノートで（準備中）。</li></ul></div>';
+    h += '<p class="muted okfoot">' + E((RS().asOfLabel || '') + 'の制度で作っています。') + ' <a href="#" data-oa="menseki">このノートについて（免責）</a></p>';
+    return h;
+  };
+  // ---- やること一覧
+  A.parts.okyaru = function () {
+    const f = F(); const t = today(); const all = OK.list(f, t); const l = showNa ? all : OK.visible(all); const hidden = all.length - OK.visible(all).length;
+    let h = '<h2>やること一覧</h2><p class="muted">期限ごとに並べています。右クリック・長押し・「操作 ▾」でも、済み・担当・関係ないを付けられます。</p>' + SN.app5.modeBarHTML();
+    h += '<p class="row noprint"><button class="btn small sec" data-oa="qopen">質問に答え直す</button><button class="btn small sec" data-oa="shownna" aria-pressed="' + showNa + '">' + (showNa ? '関係ない物を隠す' : '関係ない物も出す（' + hidden + '件）') + '</button><button class="btn small sec" data-oa="print">印刷</button></p>';
+    for (const [b, title, desc] of OK.BUCKETS) {
+      const items = l.filter((x) => x.b === b); if (!items.length) continue;
+      h += '<section class="okbucket"><h3>' + E(title) + ' <small class="muted">' + items.filter((x) => x.done).length + ' / ' + items.length + ' 済み</small></h3>' + (desc ? '<p class="muted">' + E(desc) + '</p>' : '') + items.map((x) => (x.na ? '<div class="okna">' : '') + card(x) + (x.na ? '</div>' : '')).join('') + '</section>';
+    }
+    h += '<div class="card noprint" id="ok-add"><h3>一覧に無い用事を自分で足す</h3><label><span class="l">用事（例: 菩提寺に連絡する）</span><input id="okx-title" maxlength="60"></label><label><span class="l">いつごろ</span><select id="okx-b">' + OK.BUCKETS.map(([b, tt]) => '<option value="' + b + '"' + (b === 'm1' ? ' selected' : '') + '>' + E(tt) + '</option>').join('') + '</select></label><button class="btn" data-oa="addx">足す</button></div>';
+    return h;
+  };
+  // ---- 窓口と持ち物
+  A.parts.okmado = function () {
+    const f = F(); const offs2 = OK.byOffice(f, today());
+    let h = '<h2>窓口と持ち物</h2><p class="muted">同じ窓口の用事は、まとめて1回で済ませると楽です。印刷して持って行けます。</p><p class="row noprint"><button class="btn sec" data-oa="print">印刷</button></p>';
+    for (const o of offs2) h += '<div class="card okoff"><h3>' + E(o.name) + ' <small class="muted">残り ' + o.left + ' 件</small></h3>' + (o.help ? '<p class="muted">' + E(o.help) + '</p>' : '') + '<p><b>する用事</b></p><ul>' + o.items.map((x) => '<li class="' + (x.done ? 'done' : '') + '">' + (x.done ? '✓ ' : '□ ') + E(x.p.t) + (x.date ? ' <small>（' + E(md(x.date)) + 'まで）</small>' : '') + '</li>').join('') + '</ul>' + (o.docs.length ? '<p><b>持ち物</b></p><ul>' + o.docs.map((k) => '<li>□ ' + E((OK.DOCS[k] || {}).t || k) + '</li>').join('') + '<li>□ 行く人の本人確認書類（運転免許証など）</li></ul>' : '') + '</div>';
+    if (!offs2.length) h += '<div class="card"><p>窓口に行く用事はありません。</p></div>';
+    return h;
+  };
+  // ---- 書類のそろえ方
+  A.parts.okshorui = function () {
+    const f = F(); const l = OK.docUse(f, today());
+    let h = '<h2>書類のそろえ方</h2><p class="muted">使う手続きの数が、要る数の目安です。取った数を記録できます。</p>';
+    for (const x of l) {
+      const need = x.use.filter((u) => !u.done).length;
+      h += '<div class="card okdoc"><h3>' + E(x.d.t) + '</h3>' + (x.d.where ? '<p><b>取る所:</b> ' + E(x.d.where) + '</p>' : '') + (x.d.how ? '<p>' + E(x.d.how) + '</p>' : '') +
+        '<p><b>使う手続き（' + x.use.length + '）:</b> ' + x.use.map((u) => E(u.p.t)).join('、') + '</p>' +
+        '<div class="row okcount"><span>取った数: <b>' + x.got + '</b> 通</span><button class="btn small sec" data-oa="doc" data-k="' + x.k + '" data-d="-1" aria-label="' + E(x.d.t) + 'を1つ減らす"' + (x.got ? '' : ' disabled') + '>−</button><button class="btn small" data-oa="doc" data-k="' + x.k + '" data-d="1" aria-label="' + E(x.d.t) + 'を1つ増やす">＋</button>' + (need && x.got < need && x.k !== 'kyougi' ? ' <small class="muted">まだ済んでいない手続き ' + need + ' 件</small>' : '') + '</div>' + srcs(x.d.src) + '</div>';
+    }
+    return h;
+  };
+  // ---- 近い締め切り
+  A.parts.ok2027 = function () {
+    const l = OK.deadlines(today());
+    let h = '<h2>近い締め切り（2027年〜2028年）</h2><p class="muted">' + E(RS().asOfLabel || '') + 'に決まっている、制度の締め切りと変わることです。</p>';
+    for (const d of l) h += '<div class="card okdl' + (d.left < 0 ? ' past' : '') + '"><h3><span class="okdate">' + E(md(d.date)) + wd(d.date) + '</span> ' + E(d.t) + ' ' + (d.left == null ? '' : d.left < 0 ? '<span class="badge b-mut">過ぎました</span>' : '<span class="badge b-warn">あと ' + d.left + ' 日</span>') + '</h3><p>' + E(d.s) + '</p>' + (d.tool === 'souzoku' ? '<p class="okmsg">相続税・売るときの税金の目安は相続ノートで（準備中）。</p>' : '') + srcs(d.src) + '</div>';
+    h += '<p><a href="#" data-oa="henko">前年からの変更点（手引き）</a></p>';
+    return h;
+  };
+  // ---- 設定: 家族（医療費）・提出済みの鍵の札を外し、亡くなった方の札を足す
+  const s0 = A.parts.settings;
+  A.parts.settings = function () {
+    const h = s0(); const i = h.indexOf('<div class="card'); const head = i < 0 ? h : h.slice(0, i); const rest = i < 0 ? '' : h.slice(i);
+    const cards = rest.split(/(?=<div class="card)/).filter((c) => !/<h3>(家族|提出済みにして鍵をかける|使う人)/.test(c));
+    const o = O();
+    const me = '<div class="card" id="ok-person"><h3>亡くなった方</h3><label><span class="l">呼び名</span><input data-okp="label" maxlength="20" value="' + E(A.short(S().P)) + '"></label>' +
+      '<label><span class="l">亡くなった日</span><input type="date" data-okd="death" value="' + E(o.death || '') + '" max="' + today() + '"></label>' +
+      '<label><span class="l">亡くなったことを知った日（同じ日なら空ける）</span><input type="date" data-okd="known" value="' + E(o.known || '') + '" max="' + today() + '"></label>' +
+      '<p class="row"><button class="btn sec" data-oa="qopen">質問に答え直す</button><button class="btn sec" data-oa="addperson">別の方の手続きも始める</button></p></div>';
+    return head + me + cards.join('');
+  };
+  // ---- 右クリック・長押しのメニュー
+  A.rowMenu = {
+    okItem: (id) => { const x = OK.list(F(), today()).find((y) => y.id === id) || {}; return ['<button role="menuitem" data-m-row="done">' + (x.done ? '済みを外す' : '済みにする') + '</button>', '<button role="menuitem" data-m-row="owner">担当を決める…</button>', '<button role="menuitem" data-m-row="na">' + (x.userNa ? '関係あるに戻す' : 'うちには関係ない') + '</button>']; },
+    okExtra: () => ['<button role="menuitem" data-m-row="done">済みにする・外す</button>', '<button role="menuitem" data-m-row="owner">担当を決める…</button>', '<button role="menuitem" data-m-row="delete">削除する（ゴミ箱へ・戻せます）</button>']
+  };
+  const rowAct = (list) => async (kind, id, it) => {
+    const nm = list === 'okExtra' ? it.title : (OK.proc(id) || {}).t;
+    if (kind === 'done') return toggleDone(id);
+    if (kind === 'na') return toggleNa(id);
+    if (kind === 'delete') { const { V, Y, P } = S(); A.mutate('「' + nm + '」の削除', () => M.softDelete(V, Y, P, 'okExtra', id)); A.render(); A.toast('消しました（「戻る」か設定のゴミ箱で戻せます）', 4500); return; }
+    if (kind === 'owner') { const r = await A.ask('担当を決める', '<p>' + E(nm) + '</p><label><span class="l">する人</span><input name="owner" maxlength="20" value="' + E(it.owner || '') + '"></label>', [{ label: 'これにする', value: 'ok' }, { label: 'やめる', value: '', sec: true }]); if (!r) return; setField(list, id, 'owner', r.form.owner || ''); A.render(); }
+  };
+  A.rowActs = { okItem: rowAct('okItem'), okExtra: rowAct('okExtra') };
+  function findIn(f, id) { return (f.okItem || []).find((x) => x.id === id) || (f.okExtra || []).find((x) => x.id === id); }
+  function nameOfItem(id) { const f = F(); const x = (f.okExtra || []).find((y) => y.id === id); return x ? x.title : (OK.proc(id) || {}).t || ''; }
+  function toggleDone(id) { let on; A.mutate('「' + nameOfItem(id) + '」の済み', () => { const f = OK.ensure(F()); const x = findIn(f, id); x.done = x.done ? null : today(); on = !!x.done; }); A.render(); A.toast(on ? '済みにしました（「戻る」で取り消せます）' : '済みを外しました'); }
+  function toggleNa(id) { let on; A.mutate('「' + nameOfItem(id) + '」の関係ない', () => { const f = OK.ensure(F()); const x = findIn(f, id); x.na = !x.na; on = x.na; }); A.render(); A.toast(on ? '関係ないにしました。「関係ない物も出す」で見られます' : '一覧に戻しました'); }
+  function setField(list, id, k, v) { A.mutate('「' + nameOfItem(id) + '」の' + (k === 'owner' ? '担当' : 'メモ'), () => { const f = OK.ensure(F()); const x = findIn(f, id); x[k] = M.checkStr(v).slice(0, k === 'memo' ? 400 : 20); }); }
+  // ---- 押したとき
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('[data-oa]'); if (!b) return; ev.preventDefault(); const a = b.dataset.oa; const id = b.dataset.id;
+    if (a === 'start') return start();
+    if (a === 'menseki') { const d = $('#menseki'); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); const s = d.querySelector('summary'); if (s) s.focus(); } return; }
+    if (a === 'henko') return SN.app5.go('henko');
+    if (a === 'print') return G.print();
+    if (a === 'qopen') { const n = answered(O().answers || {}); qi = n < Q.length ? Q.findIndex((q) => (O().answers || {})[q.k] == null) : 0; qOpen = true; A.setTab('home'); return; }
+    if (a === 'qclose') { qOpen = false; A.render(); return; }
+    if (a === 'qprev') { qi = Math.max(0, qi - 1); A.render(); return; }
+    if (a === 'qskip') return nextQ();
+    if (a === 'ans') return answer(b.dataset.v);
+    if (a === 'ansmulti') return answer('multi');
+    if (a === 'earlydone') { const t = today(); const ids = OK.visible(OK.list(F(), t)).filter((x) => !x.done && (x.b === 'soon' || x.b === 'd7')).map((x) => x.id); A.mutate('すぐ・7日以内の物の済み', () => { const f = OK.ensure(F()); for (const i of ids) findIn(f, i).done = t; }); A.render(); A.toast(ids.length + '件を済みにしました（「戻る」で取り消せます）'); return; }
+    if (a === 'done') return toggleDone(id);
+    if (a === 'na') return toggleNa(id);
+    if (a === 'more') { open.add(id); A.setTab('okyaru'); const el = document.querySelector('[data-row$=":' + id + '"]'); if (el) el.scrollIntoView({ block: 'start' }); return; }
+    if (a === 'toggle') { if (open.has(id)) open.delete(id); else open.add(id); A.render(); const el = document.querySelector('[data-row$=":' + id + '"]'); if (el) el.scrollIntoView({ block: 'nearest' }); return; }
+    if (a === 'shownna') { showNa = !showNa; A.render(); return; }
+    if (a === 'delx') return A.rowActs.okExtra('delete', id, findIn(F(), id));
+    if (a === 'addx') { const t = ($('#okx-title').value || '').trim(); if (!t) { A.toast('用事を書いてください'); $('#okx-title').focus(); return; } const bk = $('#okx-b').value; A.mutate('用事「' + t.slice(0, 12) + '」を足す', () => { const f = OK.ensure(F()); f.okExtra.push({ id: U.uid('x'), title: M.checkStr(t).slice(0, 60), b: bk, done: null, owner: '', memo: '' }); }); A.render(); A.toast('足しました'); return; }
+    if (a === 'doc') { const k = b.dataset.k, d = +b.dataset.d; A.mutate((OK.DOCS[k] || {}).t + 'の数', () => { const f = OK.ensure(F()); f.okDocs[k] = Math.max(0, (f.okDocs[k] || 0) + d); }); A.render(); const nb = document.querySelector('[data-oa="doc"][data-k="' + k + '"][data-d="' + d + '"]'); if (nb) nb.focus(); return; }
+    if (a === 'addperson') { const r = await A.ask('別の方の手続きを始める', '<label><span class="l">呼び名</span><input name="label" maxlength="20"></label><label><span class="l">亡くなった日</span><input name="death" type="date" max="' + today() + '"></label>', [{ label: 'はじめる', value: 'ok' }, { label: 'やめる', value: '', sec: true }]); if (!r) return; if (!r.form.death) { A.toast('亡くなった日を入れてください'); return; }
+      const y = +r.form.death.slice(0, 4); let p; A.mutate('亡くなった方を足す', () => { const { V } = S(); p = M.addPerson(V, { label: r.form.label || '亡くなった方', relation: 'other' }); const f = M.filing(V, y, p.id, true); OK.ensure(f); Object.assign(f.okuyami, { death: r.form.death, started: true }); V.settings.filer = p.id; V.settings.year = y; }); A.set({ Y: y, P: p.id }); qOpen = true; qi = 0; A.setTab('home'); return; }
+  });
+  document.addEventListener('change', (ev) => {
+    const el = ev.target;
+    if (el.id === 'ok-who') { const { V } = S(); const id = el.value; const y = +Object.keys(V.filings).find((yy) => V.filings[yy][id]) || S().Y; A.mutate('だれの手続きかの切り替え', () => { V.settings.filer = id; V.settings.year = y; }); A.set({ P: id, Y: y }); qOpen = false; A.render(); return; }
+    if (el.dataset.okf) { const id = el.dataset.id; const f = F(); const lst = (f.okExtra || []).some((x) => x.id === id) ? 'okExtra' : 'okItem'; setField(lst, id, el.dataset.okf, el.value); const v = findIn(F(), id)[el.dataset.okf]; if (v !== el.value) { el.value = v; A.toast('番号らしき文字を伏せました（設定で変えられます）'); } A.updateTop(); return; }
+    if (el.dataset.okd) { const k = el.dataset.okd; const v = el.value || null; if (k === 'death' && !v) { A.toast('亡くなった日は空にできません'); A.render(); return; } A.mutate(k === 'death' ? '亡くなった日' : '知った日', () => { const f = OK.ensure(F()); f.okuyami[k] = v; }); A.render(); A.toast('日付を変えました。期限も変わります'); return; }
+    if (el.dataset.okp) { const { V, P } = S(); A.mutate('呼び名', () => { const p = M.person(V, P); p.label = M.checkStr(el.value || '亡くなった方').slice(0, 20); }); A.render(); return; }
+  });
+  // ---- 免責: 画面の下の1か所だけ（おくやみノートの文に入れ替える。いつの制度かは rules から）
+  function menseki() { badge(); const d = $('#menseki'); if (!d) return; const ul = d.querySelector('ul'); if (ul) ul.innerHTML = SN.okuyamiGuide.mensekiLines().map((s) => '<li>' + E(s) + '</li>').join(''); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', menseki); else menseki();
+  // ---- 描いたあと: 上の札（年分）を「何月時点の制度」に
+  function badge() { const yb = document.querySelector('.yearbadge'); if (yb) { yb.textContent = (RS().asOfLabel || '').replace(/（.*?）/, '').replace(/\d+日時点$/, '時点') + 'の制度'; yb.title = 'この版が案内している手続きの時点。制度が変わると期限や窓口が変わることがあります'; } }
+  const prev = A.after; A.after = function () { if (prev) prev(); badge(); };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 </body>
