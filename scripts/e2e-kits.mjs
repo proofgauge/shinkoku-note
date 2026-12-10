@@ -88,7 +88,7 @@ try {
     const toc = await ev('[...document.querySelectorAll(".tb-toc [data-ch]")].map(b=>b.dataset.ch)');
     ok('手引きの目次: 一本道・書類・副業の所得と経費・副業の住民税・控除・年末調整・よくある間違い・質問・相談先・変更点', ['ippon-fukugyo', 'fk-shorui', 'fk-keihi', 'fk-jumin', 'fk-kojo', 'fk-nencho', 'fk-machigai', 'fk-faq', 'fk-soudan', 'henko'].every((c) => toc.includes(c)), J(toc));
     await click('[data-act=tbch][data-ch=fk-keihi]'); await sleep(150);
-    ok('手引き「副業の所得と経費」: 令和8年分は69万円（規則ファイルの年から埋まる）・年の文字の抜けなし', /令和8年分は69万円/.test(await text('#tb-body')) && !/\{\{/.test(await text('#tb-body')));
+    ok('手引き「副業の所得と経費」: 令和8年分は69万円（規則ファイルの年から埋まる）・年の文字の抜けなし', /令和8年分は69万円|令和8年分の最低額（69万円）/.test(await text('#tb-body')) && !/\{\{/.test(await text('#tb-body')));
     await click('[data-act=tbch][data-ch=ippon-fukugyo]'); await sleep(150);
     ok('手引き「一本道」: 申告期間は令和9年2月16日〜3月15日', /令和9年2月16日〜3月15日|令和9年3月15日/.test(await text('#tb-body')));
     await click('#tb-body button.yg'); await sleep(250);
