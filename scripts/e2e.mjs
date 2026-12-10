@@ -9,6 +9,8 @@ import fs from 'node:fs'; import path from 'node:path';
 import { setup, launch, connect, stopChrome, reporter, sleep, SN, TOOL, root } from './e2e-lib.mjs';
 // 年金ノートは画面の作りが違うので、専用のスクリプトで確かめる
 if (TOOL.id === 'nenkin') { await import('./e2e-nenkin.mjs'); process.exit(process.exitCode || 0); }
+if (TOOL.id === 'fukugyo' || TOOL.id === 'kojin') { await import('./e2e-kits.mjs'); process.exit(process.exitCode || 0); }
+if (TOOL.id === 'shinkoku') { await import('./e2e-chooser.mjs'); process.exit(process.exitCode || 0); }
 const env = await setup('e2e'); const { ok, done } = reporter();
 const T = TOOL.id; const IS_S = T === 'shinkoku', IS_I = T === 'iryouhi', IS_N = T === 'nenmatsu';
 const outDir = path.join(root, 'tests', 'e2e-out'); fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });

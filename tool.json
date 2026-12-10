@@ -2,16 +2,8 @@
  "tool": "shinkoku",
  "zip": [
   [
-   "examples/demo-household.json",
-   "examples/練習用の家族（架空）.json"
-  ],
-  [
-   "examples/business-example.json",
-   "examples/事業の取り込みの例.json"
-  ],
-  [
-   "examples/iryouhi-note-example.json",
-   "examples/医療費ノートで作ったファイルの例（架空）.json"
+   "tests/fixtures/v03-note.json",
+   "examples/v0.3の申告ノートのファイルの例（架空）.json"
   ]
  ]
 }

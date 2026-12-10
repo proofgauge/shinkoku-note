@@ -1,6 +1,6 @@
 'use strict';
 const test = require('node:test'); const assert = require('node:assert/strict');
-const SN = require('../src/index.js');
+const SN = require('./legacy.js')(require('../src/index.js'));
 test('届く時期: 状況に合わせて絞り、受け取った物は済みにする', () => {
   const v = SN.demo.build(); const P = v.settings.filer;
   const c = SN.checklist.items(v, 2026, P, '2026-12-09').items; const ids = c.map((i) => i.id);

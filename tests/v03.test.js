@@ -1,6 +1,6 @@
 /* v0.3: 手引き（簡潔版・詳しい版）・年末調整・用語集・期限カレンダー */
 const test = require('node:test'); const assert = require('node:assert/strict');
-const SN = require('../src/index.js'); const T = SN.tebiki, M = SN.model;
+const SN = require('./legacy.js')(require('../src/index.js')); const T = SN.tebiki, M = SN.model;
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 function inTool(id, fn) { SN.useTool(id); try { return fn(); } finally { SN.useTool('shinkoku'); } }
 function demo() { const v = SN.demo.build(); return { v, Y: 2026, P: v.settings.filer }; }

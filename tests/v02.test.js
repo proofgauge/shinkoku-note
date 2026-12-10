@@ -1,6 +1,6 @@
 'use strict';
 const test = require('node:test'); const assert = require('node:assert/strict');
-const SN = require('../src/index.js'); const M = SN.model, T = SN.tax;
+const SN = require('./legacy.js')(require('../src/index.js')); const M = SN.model, T = SN.tax;
 function setup(birthYear) { const v = M.newVault(); const a = M.addPerson(v, { label: '母', name: '国税 花子', birthYear: birthYear === undefined ? 1950 : birthYear }); v.settings.filer = a.id; return { v, a }; }
 test('公的年金等控除: 国税庁 No.1600 の計算例（65歳以上・他の所得500万円・年金350万円 → 雑所得 2,350,000円）', () => {
   assert.equal(3500000 - T.pensionDeduction(2026, 3500000, true, 5000000), 2350000);
