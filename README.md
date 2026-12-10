@@ -1,4 +1,6 @@
-# 申告ノート（shinkoku-note）v0.4
+# 申告ノート（shinkoku-note）v0.4 — 令和8年分（2026年分）対応
+
+> 年金をもらう人（退職した年・働きながらの人も）と、その申告を手伝う家族には、手引きを見ながら8つの段で終わらせる **年金ノート（nenkin-note）** があります。このノートのファイルもそのまま開けます。
 
 確定申告の準備を、毎年かんたんにするための道具です。
 年金のはがき、売上と経費、書類の置き場所、届く時期、作成コーナーの入力順を **1つのファイル** にまとめ、**来年はそのまま引き継げます**。
@@ -26,7 +28,7 @@ v0.4 から、使う人と時期に合わせて3つに分けました。保存�
 
 ## 使い始める
 
-1. 配布の zip（`shinkoku-note-v0.4.0.zip`）を「すべて展開」します。
+1. 配布の zip（`shinkoku-note-v0.4.1.zip`）を「すべて展開」します。
 2. 中の **`申告ノート.html` をダブルクリック** します（Edge・Chrome・Firefox などで開きます）。
 3. 「年金をもらっている／個人事業／親の申告を手伝う」から1つ選びます（あとで変えられます）。
 
@@ -72,7 +74,7 @@ v0.4 から、使う人と時期に合わせて3つに分けました。保存�
 
 ```
 npm test              # 単体テスト（node --test）
-npm run release       # site/ と release/shinkoku-note-v0.4.0.zip を作る
+npm run release       # site/ と release/shinkoku-note-v0.4.1.zip を作る
 npm run e2e           # zip を日本語・空白入りのフォルダに展開し、ヘッドレス Chrome で file:// から操作（通信なしも確認）
 npm run e2e:personas  # 使う人になって最初から使ってみる（docs/ux_trial/）
 node scripts/export-core.js ../iryouhi-note iryouhi    # 医療費ノートへ共通の中身を写す（年末調整ノートは nenmatsu）
