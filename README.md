@@ -20,7 +20,7 @@
 
 ## 使い始める
 
-1. 配布の zip（`shinkoku-note-v0.5.0.zip`）を「すべて展開」します。
+1. 配布の zip（`shinkoku-note-v0.5.1.zip`）を「すべて展開」します。
 2. 中の **`申告ノート.html` をダブルクリック** します（Edge・Chrome・Firefox などで開きます）。
 3. あてはまる物を押して、使うノートを確かめます。
 
@@ -38,7 +38,7 @@
 
 ```
 npm test              # 単体テスト（node --test）
-npm run release       # site/ と release/shinkoku-note-v0.5.0.zip を作る
+npm run release       # site/ と release/shinkoku-note-v0.5.1.zip を作る
 npm run e2e           # zip を日本語・空白入りのフォルダに展開し、ヘッドレス Chrome で file:// から操作（通信なしも確認）
 npm run e2e:personas  # 使う人になって最初から使ってみる（docs/ux_trial/）
 node scripts/export-core.js ../nenkin-note nenkin    # ほかのノートへ共通の中身を写す（fukugyo・kojin・iryouhi・nenmatsu も同じ）

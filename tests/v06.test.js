@@ -29,7 +29,7 @@ test('家内労働者の特例: 給与がなければ最低額（収入が限度
   assert.equal(calc({ zatsuWork: [zat(800000, 20000, 'kanai', true)] }).expense, 690000);
   assert.equal(calc({ zatsuWork: [zat(300000, 20000, 'kanai', true)] }).expense, 300000);
   const a = calc({ salaries: [sal(700000)], zatsuWork: [zat(500000, 10000, 'kanai', true)] }); assert.equal(a.expense, 10000); assert.ok(a.notes.some((n) => /使えません/.test(n)));
-  const b = calc({ salaries: [sal(400000, 'none')], zatsuWork: [zat(500000, 10000, 'kanai', true)] }); assert.equal(b.expense, 290000); assert.equal(b.shotoku, 210000); assert.ok(b.notes.some((n) => /要確認/.test(n)));
+  const b = calc({ salaries: [sal(400000, 'none')], zatsuWork: [zat(500000, 10000, 'kanai', true)] }); assert.equal(b.expense, 290000); assert.equal(b.shotoku, 210000); assert.ok(!b.notes.some((n) => /要確認/.test(n)));
   assert.equal(calc({ zatsuWork: [zat(800000, 20000, 'gyomu', true)] }).expense, 20000);
 });
 test('副業ノートの判定: 副業20万円超 → 必要／20万円以下 → 不要（住民税の案内）／給与なし・副業の答えなし → まだ分からない', () => withTool('fukugyo', () => {
@@ -97,7 +97,7 @@ test('v0.3 の申告ノートのファイルは、副業ノート・個人事業
 
 test('申告ノート v0.5: 「どのノートを使えばいいか」の小さな画面（画面は2つ、手引きは持たない）', () => withTool('shinkoku', () => {
   assert.deepEqual(SN.tool.tabs, ['home', 'settings']); assert.deepEqual(SN.tool.chapters, []);
-  assert.equal(SN.tool.id, 'shinkoku'); assert.equal(SN.tool.version, '0.5.0');
+  assert.equal(SN.tool.id, 'shinkoku'); assert.equal(SN.tool.version, '0.5.1');
   for (const t of ['nenkin', 'fukugyo', 'kojin', 'iryouhi', 'nenmatsu']) assert.ok(SN.TOOLS[t] && SN.TOOLS[t].version, t + ' の道具がある');
 }));
 test('申告ノート v0.5: v0.3 のファイルは消えずに読め、中身ぶんだけ合うノートを案内できる', () => withTool('shinkoku', () => {
@@ -113,3 +113,20 @@ test('申告ノート v0.5: v0.3 のファイルは消えずに読め、中身�
   }
 }));
 
+
+test('家内労働者等の特例の最低額（令和8年分）: 規則・計算・手引きが69万円でそろい、「要確認」は出さない', () => {
+  const r = SN.rules.rule(2026, 'P-008');
+  assert.equal(r.params.minimum, 690000); assert.equal(r.status, 'verified'); assert.ok(!r.unsure);
+  for (const k of ['NENCHO-R8-CHANGES', 'KISO-R8-QA']) assert.ok(r.sources.includes(k), k);
+  assert.equal(SN.rules.fill(2026, '{{家内労働者の最低額}}'), '69万円');
+  const M = SN.model;
+  for (const t of ['nenkin', 'fukugyo']) { const was = SN.tool.id; SN.useTool(t);
+    const v = M.newVault(); const p = M.addPerson(v, { label: 'a' });
+    for (const c of SN.tebiki.CH) { if (!SN.tool.chapters.includes(c.id)) continue;
+      for (const mode of ['short', 'long']) { const h = SN.tebiki.chapterHTML(v, 2026, p.id, c.id, mode).replace(/<[^>]+>/g, ' ');
+        const i = h.indexOf('家内労働者'); if (i < 0) continue;
+        const seg = h.slice(i, i + 700);
+        assert.ok(!/読み替え/.test(seg), t + ' ' + c.id + ' に読み替えの注記');
+      } }
+    SN.useTool(was); }
+});
