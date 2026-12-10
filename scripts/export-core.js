@@ -13,7 +13,7 @@ const core = path.join(path.resolve(dest), 'core');
 fs.rmSync(core, { recursive: true, force: true }); fs.mkdirSync(core, { recursive: true });
 const copyDir = (rel, filter) => { const from = path.join(SRC, rel); for (const f of fs.readdirSync(from)) { const p = path.join(from, f); if (fs.statSync(p).isFile() && (!filter || filter(f))) { fs.mkdirSync(path.join(core, rel), { recursive: true }); fs.copyFileSync(p, path.join(core, rel, f)); } } };
 copyDir('src'); copyDir('app'); copyDir('rules'); copyDir('schema');
-copyDir('scripts', (f) => ['build.js', 'release.js', 'paths.js', 'e2e-lib.mjs', 'e2e.mjs', 'e2e-personas.mjs', 'sources.js', 'demo.js'].includes(f));
+copyDir('scripts', (f) => ['build.js', 'release.js', 'paths.js', 'e2e-lib.mjs', 'e2e.mjs', 'e2e-nenkin.mjs', 'e2e-personas.mjs', 'sources.js', 'demo.js'].includes(f));
 if (SN.tool.nta) copyDir('templates');
 let rev = 'unknown'; try { rev = cp.execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: SRC }).toString().trim(); } catch (e) { /* */ }
 const note = ['# core（共通の中身の写し）', '',
